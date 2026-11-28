@@ -78,7 +78,7 @@ async function Articles({ searchParams }: Pick<Props, "searchParams">) {
           defaultValue={q}
           placeholder={t("searchHelp")}
           aria-label={t("searchHelp")}
-          className="kashi-btn h-14 w-full border border-border bg-surface ps-12 pe-5 text-base shadow-[var(--shadow-soft)] outline-none focus:border-accent focus:ring-4 focus:ring-[var(--ring)]"
+          className="h-14 w-full rounded-xl border border-border bg-surface ps-12 pe-5 text-base shadow-[var(--shadow-soft)] outline-none focus:border-accent focus:ring-4 focus:ring-[var(--ring)]"
         />
       </form>
       {results ? (

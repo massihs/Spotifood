@@ -1144,7 +1144,7 @@ function StationView({
           >
             {followed ? t("following") : t("follow")}
           </button>
-          <span className="kashi-btn inline-flex items-center gap-2 border border-white/20 px-3 py-1 text-xs font-bold [--cut:5px]">
+          <span className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-3 py-1 text-xs font-bold">
             <span className={cn("size-2 rounded-full bg-red-500", on && "animate-pulse")} />
             {t("live")}
           </span>
@@ -1390,7 +1390,7 @@ function NowPanel({ ctx, s, live, close }: { ctx: Ctx; s: Station; live: Live | 
             <button
               type="button"
               onClick={() => ctx.lib.toggleFollow(s.slug)}
-              className="kashi-btn mt-4 h-8 border border-white/50 px-4 text-sm font-bold [--cut:5px] hover:scale-105 hover:border-white"
+              className="mt-4 h-8 rounded-xl border border-white/50 px-4 text-sm font-bold hover:scale-105 hover:border-white"
             >
               {ctx.lib.followed.includes(s.slug) ? t("following") : t("follow")}
             </button>
@@ -1623,7 +1623,7 @@ function PlayerBar({
         </div>
       </div>
       <div className="flex items-center justify-end gap-2">
-        <span className="kashi-btn me-1 inline-flex items-center gap-1.5 border border-white/20 px-2 py-0.5 text-[11px] font-bold [--cut:5px]">
+        <span className="me-1 inline-flex items-center gap-1.5 rounded-xl border border-white/20 px-2 py-0.5 text-[11px] font-bold">
           <span className={cn("size-1.5 rounded-full bg-red-500", on && "animate-pulse")} />
           {t("live")}
         </span>

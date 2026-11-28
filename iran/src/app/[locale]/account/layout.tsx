@@ -8,7 +8,7 @@ export const metadata: Metadata = { robots: { index: false } };
 export default function AccountLayout({ children }: LayoutProps<"/[locale]/account">) {
   return (
     <AreaMessages area="account">
-      <div className="min-h-dvh bg-gradient-to-b from-accent-soft/60 to-bg to-40%">
+      <div className="relative min-h-dvh bg-bg">
         <header className="mx-auto flex w-full max-w-5xl items-center justify-between px-4 py-5 sm:px-6">
           <Logo />
           <LanguageSwitcher />

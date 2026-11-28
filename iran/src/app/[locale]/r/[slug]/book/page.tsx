@@ -65,7 +65,7 @@ async function Book({ params, searchParams }: Pick<Props, "params" | "searchPara
 
   return (
     <div data-brand={place.brandColor}>
-      <header className="relative h-56 overflow-hidden bg-gradient-to-br from-accent to-accent-hover text-white sm:h-64">
+      <header className="brand-tile relative h-56 overflow-hidden text-white sm:h-64">
         {listing?.cover ? (
           <img
             src={listing.cover.lg}

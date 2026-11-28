@@ -20,10 +20,7 @@ export function PlaceInitials({ name, className }: { name: string; className?: s
   return (
     <span
       aria-hidden="true"
-      className={cn(
-        "grid size-full place-items-center bg-gradient-to-br from-accent to-accent-hover font-black text-accent-fg",
-        className,
-      )}
+      className={cn("brand-tile grid size-full place-items-center font-black text-accent-fg", className)}
     >
       {initialsOf(name)}
     </span>

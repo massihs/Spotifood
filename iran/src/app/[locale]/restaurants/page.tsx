@@ -40,10 +40,10 @@ export default async function RestaurantsPage({ params, searchParams }: Props) {
     <div className="min-h-dvh bg-bg">
       <SiteHeader active="restaurants" />
       <main>
-        <section className="relative overflow-hidden bg-gradient-to-b from-accent-soft/70 to-bg">
+        <section className="relative overflow-hidden bg-bg">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -end-40 -top-40 size-[30rem] rounded-full bg-accent/15 blur-3xl"
+            className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-80 text-accent opacity-20"
           />
           <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-1 sm:px-6 sm:pt-14 sm:pb-6">
             <span className="kashi-btn kashi-frame hidden items-center gap-2 px-3 py-1 text-xs font-medium text-fg-muted [--cut:5px] [--kashi-fill:var(--surface)] sm:inline-flex">

@@ -1,5 +1,10 @@
-import { forwardRef, type ReactNode } from "react";
-import type { LucideIcon, LucideProps } from "lucide-react";
+import {
+  forwardRef,
+  type ForwardRefExoticComponent,
+  type ReactNode,
+  type RefAttributes,
+  type SVGProps,
+} from "react";
 import { cn } from "@/lib/cn";
 
 /**
@@ -9,8 +14,14 @@ import { cn } from "@/lib/cn";
  * colour by default). Each takes the same props as the library icons it replaces.
  */
 
+export type LucideProps = Omit<SVGProps<SVGSVGElement>, "ref"> & {
+  size?: number | string;
+  absoluteStrokeWidth?: boolean;
+};
+export type LucideIcon = ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>;
+
 /** Points of a regular octagon (flat sides up), as an SVG path. */
-function oct(cx: number, cy: number, r: number) {
+export function oct(cx: number, cy: number, r: number) {
   const a = r * 0.4142;
   const p = [
     [cx - a, cy - r],
@@ -26,7 +37,7 @@ function oct(cx: number, cy: number, r: number) {
 }
 
 /** The eight-pointed star (khatam): two squares, one turned 45°. */
-function star(cx: number, cy: number, r: number) {
+export function star(cx: number, cy: number, r: number) {
   const s = r * 0.7071;
   const pts: [number, number][] = [];
   for (let i = 0; i < 16; i++) {
@@ -39,7 +50,7 @@ function star(cx: number, cy: number, r: number) {
 }
 
 /** The small filled diamond accent. */
-const dot = (cx: number, cy: number, r = 1.4) => (
+export const dot = (cx: number, cy: number, r = 1.4) => (
   <path
     className="kashi-dot"
     d={`M${cx} ${cy - r}L${cx + r} ${cy}L${cx} ${cy + r}L${cx - r} ${cy}z`}
@@ -48,7 +59,7 @@ const dot = (cx: number, cy: number, r = 1.4) => (
   />
 );
 
-function icon(name: string, body: ReactNode): LucideIcon {
+export function icon(name: string, body: ReactNode): LucideIcon {
   const Icon = forwardRef<SVGSVGElement, LucideProps>(function Icon(
     {
       size = 24,
@@ -87,7 +98,7 @@ function icon(name: string, body: ReactNode): LucideIcon {
   return Icon as unknown as LucideIcon;
 }
 
-const p = (d: string) => <path d={d} />;
+export const p = (d: string) => <path d={d} />;
 
 export const Plus = icon("plus", p("M12 5v14M5 12h14"));
 export const Minus = icon("minus", p("M5 12h14"));
@@ -163,8 +174,8 @@ export const Star = icon("star", p(star(12, 12, 10)));
 export const Sparkles = icon(
   "sparkles",
   <>
-    {p("M10 3.5l1.9 4.6L16.5 10l-4.6 1.9L10 16.5l-1.9-4.6L3.5 10l4.6-1.9z")}
-    {dot(18, 17.5, 2.6)}
+    <path d={star(11, 13, 8.5)} fill="currentColor" stroke="none" />
+    {dot(19.5, 4.5, 1.8)}
   </>,
 );
 export const Phone = icon(

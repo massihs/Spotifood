@@ -129,11 +129,8 @@ async function MusicContent({ params }: { params: Params }) {
               ) : null}
             </Card>
           ) : (
-            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-[#0b3b24] p-6 text-white sm:p-8">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -end-16 -top-16 size-64 rounded-full bg-white/10 blur-2xl"
-              />
+            <div className="brand-tile relative overflow-hidden rounded-3xl p-6 text-white sm:p-8">
+              <div aria-hidden="true" className="hidden" />
               <p className="relative text-2xl font-bold tracking-tight sm:text-3xl">{t("heroTitle")}</p>
               <p className="relative mt-2 max-w-xl opacity-85">{t("heroBody")}</p>
             </div>

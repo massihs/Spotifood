@@ -38,7 +38,7 @@ export function MoveTableButton({
             );
         });
       }}
-      className="kashi-btn h-8 border border-border-strong bg-surface px-2 text-xs [--cut:5px]"
+      className="h-8 rounded-xl border border-border-strong bg-surface px-2 text-xs"
       aria-label={t("floor.moveTo")}
     >
       <option value="">{t("floor.moveTo")}</option>

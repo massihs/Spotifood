@@ -37,7 +37,7 @@ export default function DashboardIndex() {
     <div className="min-h-dvh bg-bg">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-accent/10 to-transparent"
+        className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-72 text-accent opacity-[0.1]"
       />
       <Suspense
         fallback={
@@ -190,7 +190,7 @@ function VenueCard({ v, t, tw, locale }: { v: WorkspaceVenue; t: T; tw: TW; loca
         style={{ background: "var(--brand-gradient)" }}
         aria-hidden="true"
       >
-        <div className="absolute inset-0 [background-image:radial-gradient(rgba(255,255,255,.35)_1px,transparent_1px)] [background-size:12px_12px] opacity-40" />
+        <div className="hidden" />
       </div>
       <span className="absolute end-4 top-4 flex flex-wrap justify-end gap-1.5">
         {v.status === "suspended" ? (

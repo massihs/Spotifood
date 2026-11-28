@@ -1,5 +1,5 @@
 /**
- * Category icon library: 80 keys (lucide icon names) in 5 groups, plus the default icon of each
+ * Category icon library: 80 keys (icon names) in 5 groups, plus the default icon of each
  * category template. Pure data, shared by the server (validation) and the UI (rendering).
  */
 export const CATEGORY_ICON_GROUPS = {

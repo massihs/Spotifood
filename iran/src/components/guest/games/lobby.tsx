@@ -79,7 +79,7 @@ export function GamesLobby({
 
   return (
     <div className="space-y-6">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent to-accent-hover p-5 text-accent-fg">
+      <section className="brand-tile relative overflow-hidden rounded-3xl p-5 text-accent-fg">
         <Dices className="absolute -end-4 -bottom-6 size-32 opacity-15" aria-hidden="true" />
         <p className="text-sm font-semibold opacity-90">{t("backgammon")}</p>
         <h2 className="mt-1 text-2xl font-extrabold">{t("heroTitle")}</h2>

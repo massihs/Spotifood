@@ -113,10 +113,7 @@ export function KioskWelcome({ brand, onStart }: { brand: KioskBrand; onStart: (
       style={{ background: "var(--brand-gradient)" }}
     >
       <div className="landing-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -end-32 -top-32 size-[28rem] rounded-full bg-white/10 blur-2xl"
-        aria-hidden="true"
-      />
+      <div className="hidden" aria-hidden="true" />
       <div className="relative flex flex-col items-center text-center">
         <Logo brand={brand} className="size-24 rounded-[1.75rem] text-4xl shadow-2xl ring-4 ring-white/40" />
         <h1 className="mt-6 text-4xl font-black tracking-tight text-balance drop-shadow-sm sm:text-6xl">

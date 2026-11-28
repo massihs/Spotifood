@@ -47,7 +47,7 @@ export function CoverPicker({
         <p className="text-xs text-fg-muted">{t("coverHint")}</p>
       </div>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
-        <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-accent to-accent-hover ring-1 ring-border sm:w-72">
+        <div className="brand-tile relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-2xl ring-1 ring-border sm:w-72">
           {shown ? <img src={shown} alt="" className="absolute inset-0 size-full object-cover" /> : null}
           <span className="kashi-btn absolute start-2 top-2 bg-black/60 px-2.5 py-1 text-xs font-bold text-white [--cut:5px]">
             {t(`coverMode.${preview ? "upload" : choices.mode}`)}

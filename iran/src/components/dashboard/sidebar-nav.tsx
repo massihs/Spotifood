@@ -63,46 +63,14 @@ function toggleCollapsed(key: string) {
   window.dispatchEvent(new Event(COLLAPSE_EVENT));
 }
 
-/** Icon tile colors, by the item's last path segment (static class names for Tailwind). */
-const TONES: Record<string, string> = {
-  violet: "bg-tone-violet/15 text-tone-violet",
-  sky: "bg-tone-sky/15 text-tone-sky",
-  amber: "bg-tone-amber/20 text-tone-amber",
-  rose: "bg-tone-rose/15 text-tone-rose",
-  teal: "bg-tone-teal/15 text-tone-teal",
-  orange: "bg-tone-orange/15 text-tone-orange",
-  emerald: "bg-tone-emerald/15 text-tone-emerald",
-  fuchsia: "bg-tone-fuchsia/15 text-tone-fuchsia",
-  indigo: "bg-tone-indigo/20 text-tone-indigo",
-  lime: "bg-tone-lime/15 text-tone-lime",
-};
-const BY_SEGMENT: Record<string, keyof typeof TONES> = {
-  kitchen: "orange",
-  delivery: "sky",
-  reservations: "fuchsia",
-  pos: "emerald",
-  orders: "sky",
-  floor: "teal",
-  menu: "rose",
-  inventory: "amber",
-  customers: "fuchsia",
-  reports: "indigo",
-  branches: "lime",
-  payments: "emerald",
-  invoices: "sky",
-  tables: "violet",
-  music: "fuchsia",
-  team: "teal",
-  settings: "indigo",
-  restaurants: "sky",
-  users: "teal",
-  plans: "amber",
-  audit: "rose",
-};
-const ORDER = Object.keys(TONES);
-export function toneOf(item: NavItem, index: number) {
-  const seg = item.href.split("/").filter(Boolean).pop() ?? "";
-  return TONES[BY_SEGMENT[seg] ?? ORDER[index % ORDER.length]!]!;
+/**
+ * Icons sit in ink, not in a rainbow of tinted tiles: only the screen you are on takes the
+ * brand colour.
+ */
+export function toneOf(_item?: NavItem, _index?: number) {
+  void _item;
+  void _index;
+  return "text-sidebar-muted group-hover:text-sidebar-fg";
 }
 
 function Badge({ n, className }: { n?: number; className?: string }) {
@@ -188,7 +156,7 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                     <span
                       className={cn(
                         "grid size-8 shrink-0 place-items-center rounded-lg transition-transform group-hover:scale-105 [&_svg]:size-[18px]",
-                        active ? "bg-accent text-accent-fg shadow-accent" : toneOf(item, i),
+                        active ? "bg-accent text-accent-fg" : toneOf(item, i),
                       )}
                       aria-hidden="true"
                     >

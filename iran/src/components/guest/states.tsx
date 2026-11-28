@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 export function GuestSkeleton() {
   return (
     <div aria-busy="true">
-      <div className="h-44 bg-gradient-to-b from-accent-soft to-bg px-4 pt-16">
+      <div className="h-44 bg-accent-soft px-4 pt-16">
         <div className="flex items-center gap-3.5">
           <div className="size-16 animate-pulse rounded-2xl bg-surface-3" />
           <div className="space-y-2">

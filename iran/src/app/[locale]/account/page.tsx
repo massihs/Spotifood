@@ -261,10 +261,10 @@ async function Account({ searchParams }: Pick<Props, "searchParams">) {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <div className="space-y-5">
           {/* Hero: calories of the day */}
-          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-accent-soft via-surface to-surface p-5 shadow-[var(--shadow-soft)] sm:p-6">
+          <section className="relative overflow-hidden rounded-3xl bg-surface p-5 shadow-[var(--shadow-soft)] ring-1 ring-border sm:p-6">
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -end-16 -top-16 size-56 rounded-full bg-accent/10 blur-2xl"
+              className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-40 text-accent opacity-20"
             />
             <div className="relative flex flex-col items-center gap-6 sm:flex-row">
               <Ring

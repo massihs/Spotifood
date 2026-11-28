@@ -26,7 +26,7 @@ export function ErrorScreen({
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-bg px-5">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/2 size-[36rem] -translate-x-1/2 rounded-full bg-accent/15 blur-3xl"
+        className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-80 text-accent opacity-25"
       />
       <header className="relative mx-auto w-full max-w-lg py-6">
         <Link href="/" aria-label="Spotifood" className="inline-block">

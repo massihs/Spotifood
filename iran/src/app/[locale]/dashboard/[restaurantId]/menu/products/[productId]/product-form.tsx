@@ -347,7 +347,7 @@ export function ProductForm({
                     defaultChecked={values.tags.includes(tag)}
                     className="peer sr-only"
                   />
-                  <span className="kashi-btn inline-flex h-8 items-center border border-border px-3 text-sm [--cut:5px] peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-text peer-focus-visible:ring-4 peer-focus-visible:ring-[var(--ring)]">
+                  <span className="inline-flex h-8 items-center rounded-xl border border-border px-3 text-sm peer-checked:border-accent peer-checked:bg-accent-soft peer-checked:text-accent-text peer-focus-visible:ring-4 peer-focus-visible:ring-[var(--ring)]">
                     {t(`tags.${tag}`)}
                   </span>
                 </label>

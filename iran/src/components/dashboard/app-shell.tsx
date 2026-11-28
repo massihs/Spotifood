@@ -139,10 +139,9 @@ export async function AppShell({
 
       {/* Desktop sidebar */}
       <div className="on-dark relative hidden overflow-hidden border-e border-sidebar-border bg-sidebar lg:block print:hidden">
-        {/* Brand glow behind the logo. */}
+        {/* The girih lattice behind the logo. */}
         <div
-          className="brand-glow pointer-events-none absolute -start-20 -top-24 size-72 rounded-full blur-3xl"
-          style={{ background: "var(--brand-gradient)" }}
+          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-48 text-accent opacity-[0.13]"
           aria-hidden="true"
         />
         <aside className="relative flex flex-col lg:sticky lg:top-0 lg:h-dvh">
@@ -172,7 +171,7 @@ export async function AppShell({
       <div className="relative min-w-0">
         {/* Soft brand wash at the top of every page. */}
         <div
-          className="brand-wash pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent-soft/80 to-transparent print:hidden"
+          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-56 text-accent opacity-[0.07] print:hidden"
           aria-hidden="true"
         />
         {/* Top bar */}

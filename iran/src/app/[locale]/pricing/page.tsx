@@ -30,13 +30,10 @@ export default async function PricingPage({ params, searchParams }: Props) {
     <div className="min-h-dvh bg-bg">
       <SiteHeader active="pricing" />
       <main className="relative overflow-hidden">
+        <div aria-hidden="true" className="hidden" />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-[26rem] bg-gradient-to-b from-accent-soft/80 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute start-1/2 -top-40 size-[36rem] -translate-x-1/2 rounded-full bg-accent/10 blur-3xl"
+          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-96 text-accent opacity-20"
         />
         <div className="relative mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
           <p className="kashi-btn kashi-frame mx-auto w-fit px-3.5 py-1 text-xs font-bold text-accent-text shadow-[var(--shadow-soft)] [--cut:5px] [--kashi-fill:var(--surface)]">

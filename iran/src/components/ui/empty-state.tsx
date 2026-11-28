@@ -31,10 +31,10 @@ export function EmptyState({
         className,
       )}
     >
-      {/* A faint dotted field behind the icon, in the venue's colour. */}
+      {/* A faint girih lattice behind the icon, in the venue's colour. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-32 [background-image:radial-gradient(var(--accent)_1px,transparent_1px)] [mask-image:linear-gradient(to_bottom,black,transparent)] [background-size:14px_14px] opacity-[0.07]"
+        className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-32 text-accent opacity-[0.12] [--girih-size:36px]"
       />
       <span
         aria-hidden="true"

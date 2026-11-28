@@ -250,7 +250,7 @@ export function LogoForm({
         {!disabled ? (
           <div className="flex flex-wrap gap-2">
             <ActionForm form={form}>
-              <label className="kashi-btn inline-flex h-10 cursor-pointer items-center gap-2 border border-border bg-surface px-4 text-sm font-medium focus-within:ring-4 focus-within:ring-[var(--ring)] hover:bg-surface-2">
+              <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-medium focus-within:ring-4 focus-within:ring-[var(--ring)] hover:bg-surface-2">
                 <ImageUp className="size-4" aria-hidden="true" />
                 {t("settings.logoUpload")}
                 <input

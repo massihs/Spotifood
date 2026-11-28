@@ -48,6 +48,19 @@ export const TONE_TILE = {
   lime: "bg-tone-lime/15 text-tone-lime",
 } as const;
 export type Tone = keyof typeof TONE_TILE;
+/** The same tones as plain icon colour, without a tile behind. */
+export const TONE_TEXT: Record<Tone, string> = {
+  violet: "text-tone-violet",
+  sky: "text-tone-sky",
+  amber: "text-tone-amber",
+  rose: "text-tone-rose",
+  teal: "text-tone-teal",
+  orange: "text-tone-orange",
+  emerald: "text-tone-emerald",
+  fuchsia: "text-tone-fuchsia",
+  indigo: "text-tone-indigo",
+  lime: "text-tone-lime",
+};
 const TONE_GLOW: Record<Tone, string> = {
   violet: "bg-tone-violet",
   sky: "bg-tone-sky",

@@ -243,7 +243,7 @@ export function CalorieSetup({
       <div
         className={cn(
           "rounded-2xl p-4 transition-opacity",
-          needs ? "bg-gradient-to-br from-accent-soft to-surface-2" : "bg-surface-2 opacity-60",
+          needs ? "bg-accent-soft" : "bg-surface-2 opacity-60",
         )}
         aria-live="polite"
       >

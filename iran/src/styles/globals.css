@@ -66,16 +66,20 @@
   --info-soft: oklch(0.965 0.025 237);
 
   /* Tones: icon tiles, charts, categories. */
-  --tone-violet: oklch(0.58 0.2 292);
-  --tone-sky: oklch(0.62 0.15 237);
-  --tone-amber: oklch(0.74 0.16 70);
-  --tone-rose: oklch(0.62 0.2 12);
-  --tone-teal: oklch(0.62 0.12 190);
-  --tone-orange: oklch(0.68 0.18 45);
-  --tone-emerald: oklch(0.62 0.15 158);
-  --tone-fuchsia: oklch(0.6 0.22 338);
-  --tone-indigo: oklch(0.55 0.19 268);
-  --tone-lime: oklch(0.72 0.17 128);
+  /* Accent tones: the colours of Persian tilework, not a generic rainbow (names kept for the
+     classes that use them). lajevard (lapis), firuzeh (turquoise), za'faran (saffron),
+     anar (pomegranate), kashi green, hana (henna), pesteh (pistachio), zereshk (barberry),
+     sormeh (kohl ink), zeytun (olive). */
+  --tone-violet: oklch(0.52 0.13 262);
+  --tone-sky: oklch(0.62 0.1 205);
+  --tone-amber: oklch(0.72 0.14 78);
+  --tone-rose: oklch(0.56 0.17 25);
+  --tone-teal: oklch(0.58 0.08 175);
+  --tone-orange: oklch(0.62 0.14 48);
+  --tone-emerald: oklch(0.62 0.11 140);
+  --tone-fuchsia: oklch(0.52 0.15 8);
+  --tone-indigo: oklch(0.48 0.08 262);
+  --tone-lime: oklch(0.62 0.1 112);
 
   --shadow-color: 25 25% 18%;
 }
@@ -89,11 +93,10 @@
   --accent-soft: oklch(0.955 calc(var(--brand-c) * 0.2) var(--brand-h));
   --accent-soft-2: oklch(0.9 calc(var(--brand-c) * 0.4) var(--brand-h));
   --ring: oklch(var(--brand-l) var(--brand-c) var(--brand-h) / 0.3);
-  --brand-gradient: linear-gradient(
-    135deg,
-    oklch(var(--brand-l) var(--brand-c) var(--brand-h)),
-    oklch(calc(var(--brand-l) - 0.07) calc(var(--brand-c) * 1.05) calc(var(--brand-h) - 16))
-  );
+  /* Not a gradient any more: the brand colour with the girih lattice drawn over it. */
+  --girih-on-color: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='white' stroke-opacity='.17' stroke-width='1'%3E%3Cpath d='M14 14h20v20H14zM24 9.86L38.14 24 24 38.14 9.86 24zM14 14L0 0M34 14L48 0M34 34l14 14M14 34L0 48M24 9.86V0M38.14 24H48M24 38.14V48M9.86 24H0'/%3E%3C/svg%3E");
+  --brand-gradient:
+    var(--girih-on-color) 0 0 / 48px 48px, oklch(var(--brand-l) var(--brand-c) var(--brand-h));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -311,11 +314,15 @@
   --font-sans: var(--app-font);
   --font-display: var(--display-font);
   --font-mono: var(--font-mono-loaded), ui-monospace, monospace;
-  --radius-card: 1.25rem;
-  --shadow-soft: 0 1px 2px hsl(var(--shadow-color) / 0.05), 0 6px 18px -10px hsl(var(--shadow-color) / 0.12);
+  --radius-card: 0.875rem;
+  /* Tighter corners than the usual soft-rounded look; buttons and tiles get cut corners. */
+  --radius-xl: 0.625rem;
+  --radius-2xl: 0.75rem;
+  --radius-3xl: 1rem;
+  --shadow-soft: 0 1px 0 hsl(var(--shadow-color) / 0.07);
   --shadow-float: 0 22px 50px -14px hsl(var(--shadow-color) / 0.3);
   --shadow-float-sm: 0 10px 28px -12px hsl(var(--shadow-color) / 0.22);
-  --shadow-accent: 0 10px 24px -10px oklch(var(--brand-l) var(--brand-c) var(--brand-h) / 0.65);
+  --shadow-accent: 0 2px 0 oklch(calc(var(--brand-l) - 0.14) var(--brand-c) var(--brand-h));
   --shadow-accent-sm: 0 1px 2px oklch(var(--brand-l) var(--brand-c) var(--brand-h) / 0.3);
 }
 
@@ -684,33 +691,26 @@ dialog[open]::backdrop {
 /* Home page (app/[locale]/page.tsx). Colours go through custom properties: the CSS optimizer
    drops colour functions with var() written straight into a property. */
 .landing-hero {
-  --landing-glow: color-mix(in oklab, var(--accent) 55%, transparent);
-  --landing-glow-2: color-mix(in oklab, var(--accent) 25%, #facc15 20%);
-  --landing-glow-text: color-mix(in oklab, var(--accent) 45%, white);
-  background-color: #140b05;
-  background-image:
-    radial-gradient(60% 55% at 85% 0%, var(--landing-glow), transparent 70%),
-    radial-gradient(45% 50% at 0% 100%, var(--landing-glow-2), transparent 70%);
+  --landing-glow-text: color-mix(in oklab, var(--accent) 55%, white);
+  background-color: #17110c;
 }
+/* The hero's ground: a girih lattice in the brand colour, fading out towards the text. */
 .landing-grid {
-  background-image:
-    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, black, transparent);
+  background-color: var(--accent);
+  opacity: 0.3;
+  -webkit-mask:
+    var(--girih-mask) 0 0 / 56px 56px,
+    radial-gradient(ellipse 80% 75% at 15% 40%, black 10%, transparent 70%);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--girih-mask) 0 0 / 56px 56px intersect,
+    radial-gradient(ellipse 80% 75% at 15% 40%, black 10%, transparent 70%);
 }
 .landing-highlight {
-  --landing-hl-a: color-mix(in oklab, var(--accent) 60%, white);
-  --landing-hl-b: color-mix(in oklab, var(--accent) 70%, #facc15);
-  background-image: linear-gradient(90deg, var(--landing-hl-a), var(--landing-hl-b));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: color-mix(in oklab, var(--accent) 80%, white);
 }
 .landing-orb {
-  --landing-orb: color-mix(in oklab, var(--accent) 45%, transparent);
-  background: radial-gradient(closest-side, var(--landing-orb), transparent);
-  filter: blur(20px);
+  display: none;
 }
 @keyframes landing-float {
   50% {
@@ -851,4 +851,29 @@ dialog[open]::backdrop {
 }
 .kashi-tile .kashi-dot {
   fill: var(--kashi-dot-tile, currentColor);
+}
+
+/* ── Girih: the lattice of eight-pointed stars and crosses from Persian tilework ── */
+:root {
+  --girih-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='black' stroke-opacity='1' stroke-width='1'%3E%3Cpath d='M14 14h20v20H14zM24 9.86L38.14 24 24 38.14 9.86 24zM14 14L0 0M34 14L48 0M34 34l14 14M14 34L0 48M24 9.86V0M38.14 24H48M24 38.14V48M9.86 24H0'/%3E%3C/svg%3E");
+}
+/* An overlay drawn in the current text colour; set its strength with opacity. */
+.girih {
+  background-color: var(--girih-color, currentColor);
+  -webkit-mask: var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px);
+  mask: var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px);
+}
+/* Fades the lattice out downwards (for page and card headers). */
+.girih-fade {
+  -webkit-mask:
+    var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px),
+    linear-gradient(to bottom, black, transparent);
+  -webkit-mask-composite: source-in;
+  mask:
+    var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px) intersect,
+    linear-gradient(to bottom, black, transparent);
+}
+/* A brand-coloured block (covers, placeholders, banners): flat colour with the girih lattice. */
+.brand-tile {
+  background: var(--brand-gradient);
 }

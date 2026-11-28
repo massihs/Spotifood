@@ -22,7 +22,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
       <div className="relative flex min-h-dvh flex-col overflow-hidden px-5">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -end-40 -top-40 size-[28rem] rounded-full bg-accent/12 blur-3xl lg:hidden"
+          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-72 text-accent opacity-20 lg:hidden"
         />
         <header className="relative mx-auto flex w-full max-w-md items-center justify-between py-6">
           <Link href="/" aria-label="Spotifood">

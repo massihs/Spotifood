@@ -224,7 +224,7 @@ async function CustomerTab({
             name="q"
             defaultValue={q}
             placeholder={t("search")}
-            className="kashi-btn h-10 w-full border border-border-strong bg-surface ps-9 pe-3 text-sm"
+            className="h-10 w-full rounded-xl border border-border-strong bg-surface ps-9 pe-3 text-sm"
           />
           {segment !== "all" ? <input type="hidden" name="s" value={segment} /> : null}
         </form>

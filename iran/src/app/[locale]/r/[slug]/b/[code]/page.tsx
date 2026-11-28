@@ -97,7 +97,7 @@ async function Status({ params }: Pick<Props, "params">) {
     <div data-brand={place.brandColor}>
       {/* Pending bookings follow the restaurant's answer without a reload. */}
       {r.status === "pending" ? <AutoRefresh seconds={30} /> : null}
-      <header className="relative h-48 overflow-hidden bg-gradient-to-br from-accent to-accent-hover sm:h-56">
+      <header className="brand-tile relative h-48 overflow-hidden sm:h-56">
         {listing?.cover ? (
           <img src={listing.cover.lg} alt="" className="absolute inset-0 size-full object-cover" />
         ) : null}

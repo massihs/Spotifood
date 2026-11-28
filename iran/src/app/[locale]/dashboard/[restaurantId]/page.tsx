@@ -34,7 +34,7 @@ import { KpiCard } from "@/components/dashboard/kpi-card";
 import { OnlinePause } from "@/components/dashboard/online-pause";
 import { QuickAvailability } from "@/components/dashboard/quick-availability";
 import { buttonClasses } from "@/components/ui/button";
-import { Card, CardHeader, TONE_TILE, type Tone } from "@/components/ui/card";
+import { Card, CardHeader, TONE_TEXT, TONE_TILE, type Tone } from "@/components/ui/card";
 import { Link, redirect } from "@/i18n/navigation";
 import { homeScreen, screenAllowed, screenPath } from "@/lib/screens";
 import { cn } from "@/lib/cn";
@@ -378,9 +378,9 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
           <Link
             key={href}
             href={href}
-            className="group kashi-btn inline-flex h-10 shrink-0 items-center gap-2 border border-border bg-surface ps-1.5 pe-3.5 text-sm font-semibold whitespace-nowrap shadow-[var(--shadow-soft)] transition-[border-color,background-color,transform] hover:border-accent/40 hover:bg-accent-soft/40 active:scale-[0.97]"
+            className="group kashi-btn kashi-frame inline-flex h-10 shrink-0 items-center gap-2 ps-2.5 pe-3.5 text-sm font-semibold whitespace-nowrap transition-transform [--kashi-fill-hover:var(--accent-soft)] [--kashi-frame-color:var(--border)] active:scale-[0.97]"
           >
-            <span className={cn("grid size-7 place-items-center rounded-full", TONE_TILE[tone])}>
+            <span className={cn("grid size-6 place-items-center", TONE_TEXT[tone])}>
               <Icon className="size-4" aria-hidden="true" />
             </span>
             {label}
