@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { requireSuperAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listUsersForAdmin } from "@/server/modules/admin/service";
+import { SuperAdminToggle } from "./super-admin-toggle";
 
 export default function AdminUsersPage({ searchParams }: PageProps<"/[locale]/admin/users">) {
   return (
@@ -21,7 +22,8 @@ async function UsersTable({
 }: {
   searchParams: PageProps<"/[locale]/admin/users">["searchParams"];
 }) {
-  await requireSuperAdmin();
+  const me = await requireSuperAdmin();
+  const primary = (process.env.SEED_SUPERADMIN_EMAIL ?? "admin@spotifood.local").toLowerCase();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
   const [t, tc, format, rows] = await Promise.all([
@@ -51,6 +53,7 @@ async function UsersTable({
               <th className="px-5 py-3 text-end font-medium">{t("users.restaurants")}</th>
               <th className="px-5 py-3 text-start font-medium">{t("users.lastLogin")}</th>
               <th className="px-5 py-3 text-start font-medium">{tc("status")}</th>
+              <th className="px-5 py-3 text-end font-medium">{t("users.superAdmin")}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -73,6 +76,15 @@ async function UsersTable({
                   <Badge tone={u.status === "active" ? "success" : "neutral"}>
                     {t(`status.${u.status}`)}
                   </Badge>
+                </td>
+                <td className="px-5 py-3 text-end">
+                  {u.id === me.id ? (
+                    <span className="text-xs text-fg-subtle">{t("users.you")}</span>
+                  ) : u.isSuperAdmin && u.email.toLowerCase() === primary ? (
+                    <span className="text-xs text-fg-subtle">{t("users.primary")}</span>
+                  ) : u.isSuperAdmin || u.status === "active" ? (
+                    <SuperAdminToggle userId={u.id} name={u.fullName} isSuperAdmin={u.isSuperAdmin} />
+                  ) : null}
                 </td>
               </tr>
             ))}

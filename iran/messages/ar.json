@@ -592,7 +592,13 @@
       "lastLogin": "آخر دخول",
       "superAdmin": "مدير عام",
       "never": "أبدًا",
-      "searchPlaceholder": "الاسم أو البريد…"
+      "searchPlaceholder": "الاسم أو البريد…",
+      "grant": "تعيين مديرًا عامًا",
+      "revoke": "إلغاء",
+      "you": "أنت",
+      "primary": "الرئيسي",
+      "grantConfirm": "منح {name} صلاحيات المدير العام الكاملة (جميع المطاعم والمستخدمين والباقات والتحويلات)؟",
+      "revokeConfirm": "إلغاء صلاحيات المدير العام لـ {name}؟"
     },
     "status": {
       "active": "نشط",

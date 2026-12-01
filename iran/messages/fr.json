@@ -592,7 +592,13 @@
       "lastLogin": "Dernière connexion",
       "superAdmin": "Super admin",
       "never": "Jamais",
-      "searchPlaceholder": "Nom ou email…"
+      "searchPlaceholder": "Nom ou email…",
+      "grant": "Nommer super admin",
+      "revoke": "Retirer",
+      "you": "Vous",
+      "primary": "Principal",
+      "grantConfirm": "Donner à {name} un accès super admin complet (tous les restaurants, utilisateurs, forfaits et versements) ?",
+      "revokeConfirm": "Retirer l'accès super admin de {name} ?"
     },
     "status": {
       "active": "Actif",

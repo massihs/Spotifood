@@ -2,6 +2,8 @@
 
 import { refresh } from "next/cache";
 import { z } from "zod";
+import { eq } from "drizzle-orm";
+import { users } from "@/server/db/schema";
 import { db } from "@/server/db/client";
 import { requestMeta, requireSuperAdmin } from "@/server/auth/current";
 import { recordAudit } from "@/server/audit";
@@ -112,4 +114,34 @@ export async function endOfferAction(formData: FormData) {
   const admin = await requireSuperAdmin();
   await adminEndOffer(db, admin.id, z.uuid().parse(formData.get("restaurantId")));
   refresh();
+}
+
+/** The account named by SEED_SUPERADMIN_EMAIL is promoted again at every boot: it cannot be revoked here. */
+const primaryAdminEmail = () => (process.env.SEED_SUPERADMIN_EMAIL ?? "admin@spotifood.local").toLowerCase();
+
+export async function setSuperAdminAction(formData: FormData) {
+  const admin = await requireSuperAdmin();
+  const input = z
+    .object({ userId: z.uuid(), grant: z.enum(["1", "0"]) })
+    .parse({ userId: formData.get("userId"), grant: formData.get("grant") });
+  const grant = input.grant === "1";
+  // Nobody changes their own access (no locking oneself out, no self-promotion path).
+  if (input.userId === admin.id) return;
+  const { ip } = await requestMeta();
+  const changed = await db.transaction(async (tx) => {
+    const [target] = await tx.select().from(users).where(eq(users.id, input.userId)).for("update");
+    if (!target || target.isSuperAdmin === grant) return false;
+    if (grant && target.status !== "active") return false;
+    if (!grant && target.email.toLowerCase() === primaryAdminEmail()) return false;
+    await tx.update(users).set({ isSuperAdmin: grant }).where(eq(users.id, target.id));
+    await recordAudit(tx, {
+      action: grant ? "admin.superadmin_granted" : "admin.superadmin_revoked",
+      actorUserId: admin.id,
+      entityType: "user",
+      entityId: target.id,
+      ip,
+    });
+    return true;
+  });
+  if (changed) refresh();
 }

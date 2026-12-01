@@ -592,7 +592,13 @@
       "lastLogin": "آخرین ورود",
       "superAdmin": "مدیر کل",
       "never": "هرگز",
-      "searchPlaceholder": "نام یا ایمیل…"
+      "searchPlaceholder": "نام یا ایمیل…",
+      "grant": "تعیین به‌عنوان مدیر کل",
+      "revoke": "لغو دسترسی",
+      "you": "شما",
+      "primary": "اصلی",
+      "grantConfirm": "دسترسی کامل مدیر کل (همهٔ رستوران‌ها، کاربران، پلن‌ها و تسویه‌ها) به {name} داده شود؟",
+      "revokeConfirm": "دسترسی مدیر کل {name} لغو شود؟"
     },
     "status": {
       "active": "فعال",
