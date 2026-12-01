@@ -7,6 +7,7 @@ import { AreaMessages } from "@/i18n/area-messages";
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   referrer: "no-referrer",
+  manifest: "/menu.webmanifest",
   appleWebApp: { capable: true, title: "Spotifood", statusBarStyle: "default" },
 };
 

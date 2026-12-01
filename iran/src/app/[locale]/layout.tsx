@@ -105,6 +105,7 @@ const menuKufi = localFont({
 export const metadata: Metadata = {
   title: { default: "Spotifood", template: "%s · Spotifood" },
   applicationName: "Spotifood",
+  appleWebApp: { title: "Spotifood" },
   manifest: "/manifest.webmanifest",
   icons: {
     icon: [

@@ -1,15 +1,16 @@
 import type { MetadataRoute } from "next";
 
-/** Web app manifest: guests can add the menu to their home screen (no native app needed). */
+/** Web app manifest of the site and the dashboard: the home-screen shortcut opens the restaurant's dashboard.
+ * Guest pages (/table) link their own manifest, see menu.webmanifest. */
 export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Spotifood",
     short_name: "Spotifood",
-    description: "Menu, commande et paiement à table.",
-    start_url: "/table",
+    description: "Gestion du restaurant : commandes, caisse, cuisine, menu.",
+    id: "/dashboard",
+    start_url: "/dashboard",
     scope: "/",
     display: "standalone",
-    orientation: "portrait",
     background_color: "#ffffff",
     theme_color: "#ffffff",
     icons: [
