@@ -361,9 +361,30 @@
   line-height: 1.6;
   font-feature-settings: "kern", "calt";
 }
-/* Machine values (IDs, merchant codes, URLs) keep Latin digits. */
-.latin-digits {
+/* Machine values (IDs, merchant codes, URLs) keep Latin digits. Emails, web addresses and
+   passwords are typed as they will be sent: Latin digits, left to right (the placeholder keeps
+   the page's direction). */
+.latin-digits,
+input:is(
+  [type="email"],
+  [type="url"],
+  [type="password"],
+  [name="email"],
+  [autocomplete="email"],
+  [autocomplete="username"]
+),
+a[href^="mailto:"] {
   font-family: var(--font-sans-loaded), ui-sans-serif, system-ui, sans-serif;
+}
+input:is(
+    [type="email"],
+    [type="url"],
+    [type="password"],
+    [name="email"],
+    [autocomplete="email"],
+    [autocomplete="username"]
+  ):not(:placeholder-shown) {
+  direction: ltr;
 }
 
 html {
