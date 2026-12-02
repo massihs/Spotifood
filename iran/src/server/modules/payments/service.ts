@@ -336,7 +336,7 @@ export async function collectionTerms(
     const share = Math.min(shareOf(amountCents, platform.feeBps), amountCents * MAX_WAGE_SHARE);
     const wage = Math.floor(share / 100) * 100; // whole rials
     if (iban && wage >= MIN_WAGE_CENTS) {
-      wages = [{ iban, amountCents: wage, description: `Spotifood · ${label}` }];
+      wages = [{ iban, amountCents: wage, description: `Spotifood • ${label}` }];
       splitCents = wage;
     }
   }
@@ -538,7 +538,7 @@ export async function startOnlinePayment(
     config,
     input.provider,
     payment.amountCents,
-    `${guest.restaurant.name} · ${payment.orderNumbers.join(", ")}`,
+    `${guest.restaurant.name} • ${payment.orderNumbers.join(", ")}`,
   );
   payment.metadata = { ...payment.metadata, ...terms.metadata };
   try {
@@ -547,7 +547,7 @@ export async function startOnlinePayment(
       amountCents: payment.amountCents,
       currency: payment.currency,
       description:
-        `${guest.restaurant.name} · ${guest.table.label} · ${payment.orderNumbers.join(", ")}`.slice(0, 250),
+        `${guest.restaurant.name} • ${guest.table.label} • ${payment.orderNumbers.join(", ")}`.slice(0, 250),
       returnUrl: returnUrl.toString(),
       callbackUrl: callbackUrl.toString(),
       idempotencyKey: `create_${payment.id}`,
@@ -669,7 +669,7 @@ export async function startOnlineOrderPayment(
   returnUrl.searchParams.set("payment", payment.id);
   const callbackUrl = new URL(`/api/v1/payments/return/${input.provider}`, returnUrl.origin);
   callbackUrl.searchParams.set("payment", payment.id);
-  const label = `${found.restaurantName} · ${found.order.number}`;
+  const label = `${found.restaurantName} • ${found.order.number}`;
   const terms = await collectionTerms(db, rid, config, input.provider, payment.amountCents, label);
   payment.metadata = { ...payment.metadata, ...terms.metadata };
   try {

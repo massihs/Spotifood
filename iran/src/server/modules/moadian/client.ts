@@ -112,7 +112,7 @@ export function moadianClient(auth: MoadianAuth, f: typeof fetch = fetch) {
         referenceNumber: r.referenceNumber,
         status: r.status === "SUCCESS" ? "SUCCESS" : r.status === "FAILED" ? "FAILED" : "PENDING",
         error: r.data?.error?.length
-          ? r.data.error.map((e) => `${e.code ?? ""} ${e.message ?? ""}`.trim()).join(" · ")
+          ? r.data.error.map((e) => `${e.code ?? ""} ${e.message ?? ""}`.trim()).join(" • ")
           : null,
       }));
     },

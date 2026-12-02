@@ -27,7 +27,7 @@ export function PlayerTag({ p, className }: { p: Player; className?: string }) {
     <span className={cn("inline-flex min-w-0 items-center gap-1.5", className)}>
       <span className="truncate font-semibold">{p.name}</span>
       {p.table ? (
-        <span className="shrink-0 text-xs text-fg-muted">· {t("table", { table: p.table })}</span>
+        <span className="shrink-0 text-xs text-fg-muted">• {t("table", { table: p.table })}</span>
       ) : null}
       <span
         className="kashi-btn inline-flex shrink-0 items-center gap-0.5 bg-tone-amber/15 px-1.5 py-0.5 text-[11px] font-bold text-tone-amber [--cut:5px]"
@@ -115,7 +115,7 @@ export function GamesLobby({
                   <span className="min-w-0 flex-1 text-sm">
                     <PlayerTag p={c.white} />
                     <span className="block text-xs text-fg-muted">
-                      {t("vs")} {c.black?.name} · {c.score?.w ?? 0} – {c.score?.b ?? 0} ·{" "}
+                      {t("vs")} {c.black?.name} • {c.score?.w ?? 0} – {c.score?.b ?? 0} •{" "}
                       {t("toPoints", { n: c.target })}
                     </span>
                   </span>

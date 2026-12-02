@@ -214,8 +214,8 @@ export async function handleBotUpdate(
               .slice(0, 40)
               .map((p) =>
                 simple(p)
-                  ? [{ text: `➕ ${p.name} · ${money(p.priceCents)}`, callback_data: `a:${p.id}` }]
-                  : [{ text: `${p.name} · ${p.isAvailable ? t("onSite") : t("soldOut")}`, url: site }],
+                  ? [{ text: `➕ ${p.name} • ${money(p.priceCents)}`, callback_data: `a:${p.id}` }]
+                  : [{ text: `${p.name} • ${p.isAvailable ? t("onSite") : t("soldOut")}`, url: site }],
               ),
             [
               { text: t("back"), callback_data: "menu" },

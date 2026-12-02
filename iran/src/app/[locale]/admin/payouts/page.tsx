@@ -72,11 +72,11 @@ async function Payouts() {
                     <div className="min-w-0">
                       <p className="truncate font-semibold">{b.name}</p>
                       <p className="mt-1 text-xs text-fg-muted">
-                        {t("counts", { n: b.count })} · {t("collected")} {money(b.collectedCents, b.currency)}
+                        {t("counts", { n: b.count })} • {t("collected")} {money(b.collectedCents, b.currency)}
                       </p>
                       <p className="mt-0.5 text-xs text-fg-muted">
-                        {t("fee")} {money(b.feeCents, b.currency)} · {t("splitShort")}{" "}
-                        {money(b.splitCents, b.currency)} · {t("paidOut")} {money(b.paidOutCents, b.currency)}
+                        {t("fee")} {money(b.feeCents, b.currency)} • {t("splitShort")}{" "}
+                        {money(b.splitCents, b.currency)} • {t("paidOut")} {money(b.paidOutCents, b.currency)}
                       </p>
                       <p className="mt-2 text-lg font-bold tabular-nums">
                         {money(b.dueCents, b.currency)}{" "}
@@ -162,7 +162,7 @@ async function Payouts() {
                     <span className="min-w-0">
                       <span className="block truncate font-medium">{p.name}</span>
                       <span className="block text-xs text-fg-muted">
-                        {format.dateTime(p.paidAt, { dateStyle: "medium" })} ·{" "}
+                        {format.dateTime(p.paidAt, { dateStyle: "medium" })} •{" "}
                         <span dir="ltr">#{p.reference}</span>
                       </span>
                     </span>

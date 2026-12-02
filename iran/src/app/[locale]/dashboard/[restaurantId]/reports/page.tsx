@@ -425,7 +425,7 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
                       : null,
                   ]
                     .filter(Boolean)
-                    .join(" · ");
+                    .join(" • ");
                 return (
                   <Card>
                     <p className="border-b border-border px-4 py-3 text-sm text-fg-muted">
@@ -504,7 +504,7 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-sm">{e.description ?? "—"}</p>
                           <p className="text-xs text-fg-muted">
-                            {format.dateTime(e.paidAt, { dateStyle: "medium", timeZone: tz })} ·{" "}
+                            {format.dateTime(e.paidAt, { dateStyle: "medium", timeZone: tz })} •{" "}
                             {t(`methods.${e.method}`)}
                           </p>
                         </div>

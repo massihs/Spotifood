@@ -88,8 +88,8 @@ export function HelpEditor({ articles, canned }: { articles: Article[]; canned: 
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold">{a.title}</p>
                 <p className="text-xs text-fg-muted" dir="ltr" style={{ textAlign: "start" }}>
-                  {a.slug} · {a.audience}
-                  {a.published ? "" : " · draft"}
+                  {a.slug} • {a.audience}
+                  {a.published ? "" : " • draft"}
                 </p>
               </div>
               <button

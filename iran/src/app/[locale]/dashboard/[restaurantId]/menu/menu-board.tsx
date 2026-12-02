@@ -699,7 +699,8 @@ function ProductItem({
   return (
     <div className="group flex flex-wrap items-center gap-x-3 gap-y-2 bg-surface px-1 py-2.5 sm:flex-nowrap">
       {handle ?? <span className="w-1" />}
-      <Link href={href} className="shrink-0">
+      {/* Same destination as the name next to it: one link for screen readers and the keyboard. */}
+      <Link href={href} className="shrink-0" tabIndex={-1} aria-hidden="true">
         <Thumb p={p} className="size-14 rounded-xl" />
       </Link>
       <div className="min-w-0 flex-1">

@@ -1,4 +1,5 @@
 import { LogOut } from "@/components/icons";
+import { ChangePassword } from "./change-password";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { logoutAction } from "@/app/[locale]/(auth)/actions";
@@ -84,6 +85,7 @@ export async function AppShell({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <LanguageSwitcher />
         <ThemeToggle />
+        <ChangePassword />
         <form action={logoutAction}>
           <button
             type="submit"
@@ -111,6 +113,7 @@ export async function AppShell({
         <p className="truncate text-sm font-semibold">{user.fullName}</p>
         <p className="truncate text-xs text-fg-muted">{user.email}</p>
       </div>
+      <ChangePassword compact />
       <form action={logoutAction}>
         <button
           type="submit"
@@ -176,16 +179,18 @@ export async function AppShell({
         />
         {/* Top bar */}
         <header className="sticky top-0 z-30 border-b border-border/70 bg-surface/75 backdrop-blur-xl print:hidden">
-          <div className="flex h-16 items-center gap-3 px-4 sm:px-8">
-            <Link href="/dashboard" aria-label="Spotifood" className="lg:hidden">
+          <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-8">
+            {/* Phones: the header buttons leave little room, so the venue name takes the logo's place
+                (it still leads to the venue list). */}
+            <Link href="/dashboard" aria-label="Spotifood" className="max-sm:hidden lg:hidden">
               <LogoMark className="size-8" />
             </Link>
-            <div className="min-w-0 flex-1 lg:hidden">
+            <Link href="/dashboard" className="min-w-0 flex-1 lg:hidden">
               <p className="truncate text-sm font-semibold">{title}</p>
               {subtitle ? <p className="truncate text-xs text-fg-muted">{subtitle}</p> : null}
-            </div>
+            </Link>
             <NavTrail items={nav} />
-            <div className="ms-auto flex items-center gap-1.5">
+            <div className="ms-auto flex items-center gap-1 sm:gap-1.5">
               <LanguageSwitcher className="hidden lg:inline-flex" />
               <ThemeToggle className="max-lg:hidden" />
               <CommandPalette

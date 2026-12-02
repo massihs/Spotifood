@@ -69,6 +69,7 @@ export const CLIENT_NAMESPACES = {
   dashboard: [
     "alerts",
     "allergens",
+    "auth",
     "automations",
     "b2b",
     "billing",
@@ -137,6 +138,7 @@ export const CLIENT_NAMESPACES = {
   admin: [
     "admin",
     "alerts",
+    "auth",
     "common",
     "dateInput",
     "errorCodes",

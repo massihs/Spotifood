@@ -305,7 +305,9 @@
       "rate_limited": "Too many attempts. Please try again in a few minutes.",
       "validation": "Please check the form fields.",
       "password_too_short": "Password must be at least 10 characters.",
-      "unknown": "Something went wrong. Please try again."
+      "unknown": "Something went wrong. Please try again.",
+      "password_mismatch": "The two passwords do not match.",
+      "wrong_password": "The current password is incorrect."
     },
     "staff": {
       "subtitle": "Sign in with your team account: you land straight on the “{job}” screen.",
@@ -324,6 +326,16 @@
       "admin": "Platform administration",
       "logout": "Sign out",
       "loginLink": "Team member? Team space (spotifood.ir/pro)"
+    },
+    "changePassword": {
+      "title": "Change password",
+      "hint": "Other devices signed in to this account will be signed out.",
+      "current": "Current password",
+      "new": "New password",
+      "confirm": "Confirm new password",
+      "rule": "At least 10 characters.",
+      "save": "Save",
+      "done": "Password changed. Other devices have been signed out."
     }
   },
   "nav": {
@@ -448,7 +460,7 @@
     "seeAll": "See all",
     "nextBookings": "Next bookings",
     "noBookingsToday": "No more bookings today.",
-    "topProducts": "Best sellers · 7 days",
+    "topProducts": "Best sellers • 7 days",
     "noSales": "No sales yet this week.",
     "soldN": "{n} sold",
     "partyN": "{n} ppl",
@@ -598,7 +610,7 @@
       "primary": "Primary",
       "edit": "Edit access",
       "access": "Admin access",
-      "limitedAdmin": "Admin · {count} sections",
+      "limitedAdmin": "Admin • {count} sections",
       "accessTitle": "Admin access: {name}",
       "accessHint": "What this person can see and do in the Spotifood administration.",
       "modeNone": "No access",
@@ -625,9 +637,9 @@
     },
     "errors": {
       "title": "Server errors",
-      "subtitle": "{open} open · SMS alert {phone, select, on {on} other {off (ALERT_PHONE variable)}}",
+      "subtitle": "{open} open • SMS alert {phone, select, on {on} other {off (ALERT_PHONE variable)}}",
       "empty": "No error recorded.",
-      "seen": "{count, plural, one {# time} other {# times}} · first {first} · last {last}",
+      "seen": "{count, plural, one {# time} other {# times}} • first {first} • last {last}",
       "resolved": "Resolved",
       "resolve": "Mark resolved",
       "stack": "Technical details"
@@ -1027,7 +1039,7 @@
     "selected": "{count, plural, =0 {No table selected} one {# table selected} other {# tables selected}}",
     "table": "TABLE",
     "scan": "Scan to order",
-    "scanSub": "Menu · Order · Pay",
+    "scanSub": "Menu • Order • Pay",
     "back": "Back to tables",
     "qrDisabledNote": "QR disabled — will not be printed"
   },
@@ -1516,7 +1528,7 @@
     "unavailableBody": "This QR code is no longer valid. Please ask the restaurant staff for help.",
     "menuSoon": "Online ordering is coming very soon to this table.",
     "you": "Guest {n}",
-    "seatOf": "Table {table} · {who}",
+    "seatOf": "Table {table} • {who}",
     "search": "Search a dish, an ingredient…",
     "noResults": "No dish matches “{q}”.",
     "featured": "Featured",
@@ -1527,7 +1539,7 @@
     "pickExactly": "Choose {n} options",
     "pickUpTo": "{max, plural, one {Up to 1 choice} other {Up to # choices}}",
     "pickBetween": "Between {min} and {max} choices",
-    "add": "Add · {price}",
+    "add": "Add • {price}",
     "added": "Added to cart",
     "quantity": "Quantity",
     "decrease": "Remove one",
@@ -1570,7 +1582,7 @@
     "categoriesNav": "Menu categories",
     "allCategories": "All categories",
     "removeOne": "One less {name}",
-    "placeOrder": "Order · {price}",
+    "placeOrder": "Order • {price}",
     "orderNote": "A note for the kitchen?",
     "orderNotePlaceholder": "E.g. allergy, serve dishes together…",
     "orderPlaced": "Order sent to the kitchen!",
@@ -1597,7 +1609,7 @@
     "addMore": "Add more items",
     "items": "{count, plural, one {# item} other {# items}}",
     "discount": "{pct}% off",
-    "addToOrder": "Add to order · {price}",
+    "addToOrder": "Add to order • {price}",
     "removeItem": "Remove {name}",
     "trackTitle": "Order status",
     "menuTab": "Menu",
@@ -1711,7 +1723,7 @@
     "couponHint": "Got a code?",
     "waitingConfirm": "A waiter will approve your table. You can already browse the menu.",
     "tableRoom": "Room {label}",
-    "seatOfRoom": "Room {table} · {who}",
+    "seatOfRoom": "Room {table} • {who}",
     "tableBadgeRoom": "Room {table}",
     "roomService": "Room service",
     "roomServiceHint": "Your order is delivered to your room.",
@@ -1943,7 +1955,7 @@
     "max": "Maximum choices",
     "required": "Required",
     "optional": "Optional",
-    "rule": "{min, plural, =0 {Optional} other {Required}} · {max, plural, one {1 choice} other {up to # choices}}",
+    "rule": "{min, plural, =0 {Optional} other {Required}} • {max, plural, one {1 choice} other {up to # choices}}",
     "values": "Choices",
     "valueName": "Name",
     "delta": "Extra price",
@@ -2122,7 +2134,7 @@
     },
     "partDone": "Your part is ready — waiting for the other stations",
     "stationNext": {
-      "preparing": "Start · {station}",
+      "preparing": "Start • {station}",
       "ready": "{station} ready"
     },
     "focusOn": "Kitchen mode",
@@ -2153,7 +2165,7 @@
     "closeConfirm": "Free table {label}? Guests will need to scan the QR code again.",
     "forceConfirm": "This table still has orders in progress or unpaid. Free it anyway? (this is logged)",
     "closed": "Table {label} freed.",
-    "summary": "{free} free · {inProgress} in progress · {occupied} occupied",
+    "summary": "{free} free • {inProgress} in progress • {occupied} occupied",
     "move": "Move",
     "moveTo": "Move to…",
     "tableN": "Table {label}",
@@ -2171,19 +2183,19 @@
     "open": "Notifications ({count} unread)",
     "types": {
       "order": {
-        "created": "New order {number} · Table {table}",
-        "ready": "Order {number} ready · Table {table}",
-        "createdRoom": "New order {number} · Room {table}",
-        "readyRoom": "Order {number} ready · Room {table}"
+        "created": "New order {number} • Table {table}",
+        "ready": "Order {number} ready • Table {table}",
+        "createdRoom": "New order {number} • Room {table}",
+        "readyRoom": "Order {number} ready • Room {table}"
       },
       "payment": {
-        "received": "Payment received {amount} · Table {table}",
-        "requested": "Table {table} · Guest {client} wants to pay {amount} ({method, select, cash {cash} card {card} other {at the table}})",
-        "needs_review": "Payment to review · Table {table}",
-        "receivedRoom": "Payment received {amount} · Room {table}",
-        "requestedRoom": "Room {table} · Guest {client} wants to pay {amount} ({method, select, cash {cash} card {card} other {at the table}})",
-        "needs_reviewRoom": "Payment to review · Room {table}",
-        "receivedOnline": "Online payment received {amount} · order {number}"
+        "received": "Payment received {amount} • Table {table}",
+        "requested": "Table {table} • Guest {client} wants to pay {amount} ({method, select, cash {cash} card {card} other {at the table}})",
+        "needs_review": "Payment to review • Table {table}",
+        "receivedRoom": "Payment received {amount} • Room {table}",
+        "requestedRoom": "Room {table} • Guest {client} wants to pay {amount} ({method, select, cash {cash} card {card} other {at the table}})",
+        "needs_reviewRoom": "Payment to review • Room {table}",
+        "receivedOnline": "Online payment received {amount} • order {number}"
       },
       "stock": {
         "low": "{name} is running low ({quantity} {unit})"
@@ -2193,11 +2205,11 @@
         "callRoom": "Room {table}: {kind, select, bill {bill} water {water} waiter {waiter} housekeeping {housekeeping} towels {towels} reception {reception} other {{label}}}"
       },
       "reservation": {
-        "created": "New booking: {name} · {partySize} people",
+        "created": "New booking: {name} • {partySize} people",
         "cancelled": "Booking cancelled: {name}"
       },
       "feedback": {
-        "unhappy": "Unhappy guest ({rating}/5) · order {number}"
+        "unhappy": "Unhappy guest ({rating}/5) • order {number}"
       },
       "kpi": {
         "prep_slow": "Slow kitchen: {minutes} min on average over the last hour (target {goal} min)",
@@ -2214,14 +2226,14 @@
         "rise": "{name} went up {percent}%: {count} dish(es) now exceed the food-cost target"
       },
       "report": {
-        "daily": "Today's report: {amount} · {count} orders"
+        "daily": "Today's report: {amount} • {count} orders"
       },
       "marketplace": {
-        "order": "New trade order from {name} · {amount} (no. {number})"
+        "order": "New trade order from {name} • {amount} (no. {number})"
       },
       "station": {
-        "ready": "{name} ready · order {number} · table {table}",
-        "readyRoom": "{name} ready · order {number} · room {table}"
+        "ready": "{name} ready • order {number} • table {table}",
+        "readyRoom": "{name} ready • order {number} • room {table}"
       },
       "support": {
         "reply": "Support replied: {name}"
@@ -2283,7 +2295,7 @@
     "confirmCollected": "Confirm payment collected",
     "collect": "Collect",
     "collectTable": "Collect the whole table {label}",
-    "collectFor": "Collect · {name}",
+    "collectFor": "Collect • {name}",
     "collectedSoFar": "Collected so far: {amount}",
     "onlineInProgress": "Online payment in progress: {amount}",
     "cancelPending": "Cancel",
@@ -2503,7 +2515,7 @@
       "upNext": "Up next",
       "stations": "Stations",
       "noStations": "No station is on air yet.",
-      "stationMeta": "Radio · {count} songs",
+      "stationMeta": "Radio • {count} songs",
       "liveStation": "Live radio station",
       "minutes": "{count} min",
       "titleCol": "Title",
@@ -2575,7 +2587,7 @@
       "radioOff": "Radio off",
       "subscribers": "{count} subscribers",
       "subscriptions": "Subscriptions",
-      "subscriptionsHint": "Activate a subscription (30 days) once payment is received. Weekly: {weekly} · Monthly: {monthly} per month.",
+      "subscriptionsHint": "Activate a subscription (30 days) once payment is received. Weekly: {weekly} • Monthly: {monthly} per month.",
       "pendingCount": "{count} pending",
       "noSubscriptions": "No request yet.",
       "until": "until {date}",
@@ -2657,7 +2669,7 @@
       "open": "Open till",
       "float": "Opening float",
       "openSince": "Till open since {time}",
-      "salesLine": "Sales: {sales} · cash in drawer: {cash}",
+      "salesLine": "Sales: {sales} • cash in drawer: {cash}",
       "payIn": "Pay in",
       "payOut": "Pay out",
       "close": "Close till",
@@ -2685,14 +2697,14 @@
     "zone": "Delivery zone",
     "deliveryNeedsPhone": "Enter the customer phone for a delivery.",
     "deliveryFee": "Delivery fee",
-    "accountInfo": "Owed: {balance} · credit left: {available}",
+    "accountInfo": "Owed: {balance} • credit left: {available}",
     "densityPhotos": "With photos",
     "densityCompact": "Compact",
     "tableNRoom": "Room {label}",
     "quickCash": "Cash (exact)",
     "quickCard": "Card (paid)",
     "quickCardTerminal": "Card → terminal",
-    "keysHint": "Keyboard: digits = quantity · Enter = charge · Del = last line · / = search",
+    "keysHint": "Keyboard: digits = quantity • Enter = charge • Del = last line • / = search",
     "multiplierClear": "Clear the quantity",
     "customerDisplay": "Open the customer display (2nd screen)",
     "sendToTerminal": "Send to the terminal",
@@ -2880,7 +2892,7 @@
     "newCampaign": "Text your customers",
     "people": "{count} people",
     "messagePlaceholder": "e.g. 20% off this weekend with code NOWRUZ",
-    "smsParts": "{chars} characters · {parts} SMS",
+    "smsParts": "{chars} characters • {parts} SMS",
     "send": "Send",
     "sending": "Sending…",
     "confirmSend": "Send this SMS to {count} people?",
@@ -2932,7 +2944,7 @@
   },
   "reports": {
     "title": "Reports & accounting",
-    "periodLabel": "{from} – {to} · {days} days",
+    "periodLabel": "{from} – {to} • {days} days",
     "exportCsv": "Export CSV",
     "presets": {
       "today": "Today",
@@ -2986,8 +2998,8 @@
     "channels": "Sales channels",
     "channel": {
       "qr": "QR order",
-      "pos_takeaway": "Till · takeaway",
-      "pos_table": "Till · table"
+      "pos_takeaway": "Till • takeaway",
+      "pos_table": "Till • table"
     },
     "providers": {
       "cash": "Cash",
@@ -3236,7 +3248,7 @@
   },
   "branches": {
     "title": "Branches",
-    "subtitle": "{count} branches · group overview",
+    "subtitle": "{count} branches • group overview",
     "newBranch": "New branch",
     "branchName": "Branch name",
     "branchNamePlaceholder": "e.g. {name} – Downtown",
@@ -3422,7 +3434,7 @@
       "editBooking": "Booking",
       "call": "Call",
       "phone": "Mobile",
-      "known": "Known guest · {bookings, plural, one {# booking} other {# bookings}}",
+      "known": "Known guest • {bookings, plural, one {# booking} other {# bookings}}",
       "noShows": "{n, plural, one {# no-show} other {# no-shows}}",
       "duration": "Length",
       "minutes": "{n} min",
@@ -3486,7 +3498,7 @@
       "noShow": "No-show",
       "cancel": "Cancel booking",
       "cancelConfirm": "Cancel this booking?",
-      "seatedSince": "Seated at {time} · {count} guests",
+      "seatedSince": "Seated at {time} • {count} guests",
       "free": "Free table",
       "walkIn": "Walk-in",
       "walkInNamePlaceholder": "Name (optional)",
@@ -3531,7 +3543,7 @@
     "tableReady": "Your table is ready! Please come in.",
     "youAreNext": "You are next",
     "ahead": "{count} ahead of you",
-    "forPeople": "{count} people · {name}",
+    "forPeople": "{count} people • {name}",
     "status": {
       "pending": "Awaiting confirmation",
       "confirmed": "Confirmed",
@@ -3934,7 +3946,7 @@
     "days": "{n} days",
     "goal": "Goal {n}",
     "chartCaption": "Calories per day",
-    "avgOf": "Average · {what}",
+    "avgOf": "Average • {what}",
     "avgHint": "Average over {n, plural, =0 {no day with meals} one {# day with meals} other {# days with meals}}.",
     "favourites": "Your favourite dishes",
     "times": "{n, plural, one {# time} other {# times}}",
@@ -4069,7 +4081,7 @@
     "goal_gain": "Gain weight",
     "resultTitle": "Your daily needs",
     "kcalPerDay": "kcal / day",
-    "details": "Resting energy {bmr} kcal · expenditure {tdee} kcal · BMI {bmi}",
+    "details": "Resting energy {bmr} kcal • expenditure {tdee} kcal • BMI {bmi}",
     "fillAll": "Fill in sex, age, weight and height.",
     "save": "Save and see my diary",
     "error": "Check the values.",
@@ -4210,7 +4222,7 @@
     "line": "Description",
     "amount": "Amount",
     "lineLabel": "{plan} plan — {months, plural, one {# month} other {# months}}",
-    "paidWith": "Paid with Zarinpal · reference {ref} · card {card}",
+    "paidWith": "Paid with Zarinpal • reference {ref} • card {card}",
     "paidManual": "Settled with Spotifood.",
     "limits": {
       "tables": "{count, plural, one {# table} other {Up to # tables}}",
@@ -4442,7 +4454,7 @@
     "payOnDelivery": "Pay on delivery.",
     "payAtPickup": "Pay at pickup.",
     "belowMin": "Minimum order for this zone: {amount}",
-    "place": "Order · {total}",
+    "place": "Order • {total}",
     "statusTitle": "Order {number}",
     "cancelled": "This order was cancelled by the restaurant.",
     "call": "Call the restaurant",
@@ -4818,7 +4830,7 @@
       "received": "Received",
       "issued": "Issued",
       "party": "Drawer / payee",
-      "ref": "Sayad · no. · bank",
+      "ref": "Sayad • no. • bank",
       "statusLabel": "Status",
       "none": "No cheques.",
       "hint": "Each status change posts its entry: cleared → bank, bounced → bounced cheques, issued cheque cleared → bank.",
@@ -4873,7 +4885,7 @@
     "receivablesHint": "What customers on account owe (house accounts and trade customers), by age: payments settle the oldest sales first.",
     "cashTitle": "Cash by account",
     "cashHint": "Till, bank, cards and online payments: in, out and balance.",
-    "pack": "Accountant's pack (ZIP) · {from} → {to}",
+    "pack": "Accountant's pack (ZIP) • {from} → {to}",
     "packHint": "Journal, trial balance, VAT per month and season, invoices with their tax id: CSV files Excel, Sepidar or Hamkaran open as they are."
   },
   "dateInput": {
@@ -4969,7 +4981,7 @@
     },
     "record": "Record the payment",
     "balance": "Owed",
-    "limitTerms": "Limit {limit} · {days} d",
+    "limitTerms": "Limit {limit} • {days} d",
     "noAccount": "Pays on order",
     "overdueDays": "{days} d late",
     "edit": "Edit",
@@ -4980,11 +4992,11 @@
   "workspace": {
     "logout": "Sign out",
     "hello": "Hello {name}",
-    "summary": "{venues, plural, one {# venue} other {# venues}} · {live, plural, =0 {no order in progress} one {# order in progress} other {# orders in progress}}",
+    "summary": "{venues, plural, one {# venue} other {# venues}} • {live, plural, =0 {no order in progress} one {# order in progress} other {# orders in progress}}",
     "teamSpace": "Team space",
     "adminHint": "Restaurants, plans, users and platform health.",
     "noVenueHint": "Your account is not linked to any active venue. Ask your manager to add you in Team.",
-    "planTrial": "{plan} trial · {days} d",
+    "planTrial": "{plan} trial • {days} d",
     "planExpired": "{plan} expired",
     "today": "Today",
     "live": "In progress",
@@ -5006,7 +5018,7 @@
       "budgetHint": "at average purchase cost",
       "runningOut": "Running out soon",
       "runningOutHint": "within {n} days",
-      "printTitle": "Shopping list · {n} days",
+      "printTitle": "Shopping list • {n} days",
       "item": "Item",
       "inStock": "In stock",
       "perDay": "Per day",
@@ -5148,7 +5160,7 @@
       "person": "Person",
       "rate": "Hourly rate",
       "shifts": "{n} shifts",
-      "late": "{n} late · {min} min",
+      "late": "{n} late • {min} min",
       "missed": "{n} absence(s)",
       "onTime": "On time",
       "punctuality": "Punctuality",
@@ -5175,7 +5187,7 @@
       "save": "Save"
     },
     "text": {
-      "title": "{name} · today's report",
+      "title": "{name} • today's report",
       "revenue": "Takings: {amount} ({orders} orders)",
       "up": "▲ +{pct}% vs last week",
       "down": "▼ −{pct}% vs last week",
@@ -5213,7 +5225,7 @@
       "birthday": "Birthdays (30 d)",
       "winback": "Win-backs (30 d)",
       "new_dish": "New dishes (30 d)",
-      "line": "{sent} texts · {guests} guests back · {orders} orders within 7 days"
+      "line": "{sent} texts • {guests} guests back • {orders} orders within 7 days"
     },
     "hint": "Amounts = orders placed within 7 days after a text. {known} guests have a birthday on file."
   },
@@ -5300,7 +5312,7 @@
       "accepted": "Accepted",
       "failed": "Refused"
     },
-    "export": "Export for a provider (JSON) · {from} → {to}",
+    "export": "Export for a provider (JSON) • {from} → {to}",
     "invoice": "Invoice",
     "taxId": "Tax id",
     "state": "Status",
@@ -5402,7 +5414,7 @@
     "inbox": "Inbox",
     "inboxTitle": "Support",
     "inboxSubtitle": "Restaurants' questions, live. Your answer shows in the restaurant's dashboard and notification bell.",
-    "counts": "{open} open · {unread} unread",
+    "counts": "{open} open • {unread} unread",
     "filters": {
       "open": "Open",
       "pending": "Waiting",

@@ -102,7 +102,7 @@ async function Pro() {
                       {s.jobName ?? (isJob(s.job) ? tj(`${s.job}.name`) : tr(s.role))}
                     </span>
                     <span className="mt-1 block truncate text-xs text-fg-subtle">
-                      {visible ? visible.map((x) => tn(x)).join(" · ") : t("allScreens")}
+                      {visible ? visible.map((x) => tn(x)).join(" • ") : t("allScreens")}
                     </span>
                   </span>
                   <ArrowLeft className="size-5 shrink-0 text-fg-subtle ltr:rotate-180" aria-hidden="true" />

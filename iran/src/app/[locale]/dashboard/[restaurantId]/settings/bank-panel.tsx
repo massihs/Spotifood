@@ -76,7 +76,7 @@ export function BankPanel({
                   {bankName(account.bankCode, locale) ?? t("bankUnknown")}
                   {account.cardLast4 ? (
                     <>
-                      {" · "}
+                      {" • "}
                       <span dir="ltr">{maskCard(account.cardLast4)}</span>
                     </>
                   ) : null}

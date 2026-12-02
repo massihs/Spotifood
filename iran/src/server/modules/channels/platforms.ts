@@ -176,7 +176,7 @@ export async function createPlatformOrder(db: Database, ctx: RestaurantContext, 
     lines,
     note: [`${label} #${input.externalRef}`, input.customerName, input.note]
       .filter(Boolean)
-      .join(" · ")
+      .join(" • ")
       .slice(0, 500),
     idempotencyKey: `plt_${input.platform}_${createHash("sha256").update(input.externalRef).digest("hex").slice(0, 32)}`,
   });

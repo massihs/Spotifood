@@ -65,6 +65,17 @@ export async function registerOwner(db: Database, input: SignupInput, meta: { ip
   }
 }
 
+/** Changes the password after checking the current one. Returns false when it does not match. */
+export async function changePassword(db: Database, userId: string, current: string, next: string) {
+  const [user] = await db.select().from(users).where(eq(users.id, userId));
+  if (!user || !(await verifyPassword(user.passwordHash, current))) return false;
+  await db
+    .update(users)
+    .set({ passwordHash: await hashPassword(next) })
+    .where(eq(users.id, userId));
+  return true;
+}
+
 /** Returns the user when credentials are valid. Same timing & answer for unknown email or bad password. */
 export async function authenticate(db: Database, input: LoginInput) {
   const user = await findUserByEmail(db, input.email);

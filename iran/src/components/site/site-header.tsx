@@ -65,7 +65,8 @@ export async function SiteHeader({
             <span className="max-[420px]:sr-only">{t("nav.restaurants")}</span>
           </Link>
           <LanguageSwitcher className="hidden sm:inline-flex" />
-          <ThemeToggle className="max-[380px]:hidden" />
+          {/* Phones: room for the restaurateurs' sign-in instead of the theme switch. */}
+          <ThemeToggle className="max-sm:hidden" />
           <Link
             href="/account"
             aria-label={t("nav.account")}
@@ -76,7 +77,7 @@ export async function SiteHeader({
           </Link>
           <Link
             href="/login"
-            className="kashi-btn hidden h-9 items-center px-4 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:inline-flex"
+            className="kashi-btn inline-flex h-9 items-center px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:px-4"
           >
             {t("ctaSecondary")}
           </Link>

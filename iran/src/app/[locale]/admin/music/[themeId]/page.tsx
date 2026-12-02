@@ -47,9 +47,9 @@ async function AdminTheme({ params }: Pick<PageProps<"/[locale]/admin/music/[the
         <div className="min-w-0 flex-1">
           <h1 className="text-2xl font-semibold tracking-tight">{theme.name}</h1>
           <p className="text-sm text-fg-muted">
-            {t("trackCount", { count: tracks.length })} ·{" "}
+            {t("trackCount", { count: tracks.length })} •{" "}
             <span className="tabular-nums">{fmtDuration(total)}</span>
-            {theme.description ? ` · ${theme.description}` : ""}
+            {theme.description ? ` • ${theme.description}` : ""}
           </p>
         </div>
         <ThemeFlags id={theme.id} isActive={theme.isActive} radioEnabled={theme.radioEnabled} />

@@ -61,7 +61,10 @@ export function SignupForm() {
   };
   return (
     <form action={action} className="space-y-4" noValidate>
-      <FormError code={state.error === "validation" ? undefined : state.error} />
+      {/* Field-level errors (validation, email already used) show under their field, not twice. */}
+      <FormError
+        code={state.error === "validation" || state.error === "email_taken" ? undefined : state.error}
+      />
       <Field
         label={t("restaurantName")}
         name="restaurantName"

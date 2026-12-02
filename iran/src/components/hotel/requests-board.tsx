@@ -176,10 +176,10 @@ export function RequestsBoard({
                             >
                               <Clock className="size-3.5" aria-hidden="true" />
                               <span dir="ltr">{clock(r.createdAt)}</span>
-                              {r.status !== "done" ? <span>· {t("ago", { min: wait })}</span> : null}
+                              {r.status !== "done" ? <span>• {t("ago", { min: wait })}</span> : null}
                               {r.status === "done" && r.doneAt ? (
                                 <span>
-                                  · {t("doneAt")} <span dir="ltr">{clock(r.doneAt)}</span>
+                                  • {t("doneAt")} <span dir="ltr">{clock(r.doneAt)}</span>
                                 </span>
                               ) : null}
                             </p>
@@ -196,7 +196,7 @@ export function RequestsBoard({
                             {t("takenBy", { name: r.takenBy })}
                             {r.takenAt ? (
                               <span>
-                                ·{" "}
+                                •{" "}
                                 {t("respondedIn", {
                                   min: Math.max(
                                     0,

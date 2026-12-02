@@ -274,7 +274,7 @@ export async function startCheckout(db: Database, ctx: RestaurantContext, raw: u
       paymentId: pay!.id,
       amountCents,
       currency,
-      description: `Spotifood · ${plan.name} · ${input.months} · ${ctx.restaurant.name}`.slice(0, 250),
+      description: `Spotifood • ${plan.name} • ${input.months} • ${ctx.restaurant.name}`.slice(0, 250),
       returnUrl: new URL(`/dashboard/${ctx.restaurant.id}/billing`, base).toString(),
       callbackUrl: callback.toString(),
       idempotencyKey: `billing_${pay!.id}`,

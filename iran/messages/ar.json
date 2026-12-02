@@ -305,7 +305,9 @@
       "rate_limited": "محاولات كثيرة. حاول مجددًا بعد بضع دقائق.",
       "validation": "يرجى التحقق من حقول النموذج.",
       "password_too_short": "يجب أن تتكون كلمة المرور من 10 أحرف على الأقل.",
-      "unknown": "حدث خطأ. حاول مرة أخرى."
+      "unknown": "حدث خطأ. حاول مرة أخرى.",
+      "password_mismatch": "كلمتا المرور غير متطابقتين.",
+      "wrong_password": "كلمة المرور الحالية غير صحيحة."
     },
     "staff": {
       "subtitle": "سجّل الدخول بحساب الفريق: تصل مباشرة إلى شاشة «{job}».",
@@ -324,6 +326,16 @@
       "admin": "إدارة المنصة",
       "logout": "تسجيل الخروج",
       "loginLink": "من الموظفين؟ دخول الموظفين (spotifood.ir/pro)"
+    },
+    "changePassword": {
+      "title": "تغيير كلمة المرور",
+      "hint": "سيتم تسجيل خروج الأجهزة الأخرى المتصلة بهذا الحساب.",
+      "current": "كلمة المرور الحالية",
+      "new": "كلمة المرور الجديدة",
+      "confirm": "تأكيد كلمة المرور الجديدة",
+      "rule": "10 أحرف على الأقل.",
+      "save": "حفظ",
+      "done": "تم تغيير كلمة المرور. تم تسجيل خروج الأجهزة الأخرى."
     }
   },
   "nav": {
@@ -448,7 +460,7 @@
     "seeAll": "عرض الكل",
     "nextBookings": "الحجوزات القادمة",
     "noBookingsToday": "لا حجوزات أخرى اليوم.",
-    "topProducts": "الأكثر مبيعًا · ٧ أيام",
+    "topProducts": "الأكثر مبيعًا • ٧ أيام",
     "noSales": "لا مبيعات بعد هذا الأسبوع.",
     "soldN": "{n} مُباع",
     "partyN": "{n} أشخاص",
@@ -598,7 +610,7 @@
       "primary": "الرئيسي",
       "edit": "تعديل الصلاحية",
       "access": "صلاحية الإدارة",
-      "limitedAdmin": "مدير · {count} أقسام",
+      "limitedAdmin": "مدير • {count} أقسام",
       "accessTitle": "صلاحية الإدارة: {name}",
       "accessHint": "ما يمكن لهذا الشخص رؤيته وفعله في إدارة سبوتيفود.",
       "modeNone": "بلا صلاحية",
@@ -625,9 +637,9 @@
     },
     "errors": {
       "title": "أخطاء الخادم",
-      "subtitle": "{open} مفتوحة · تنبيه SMS {phone, select, on {مفعّل} other {معطّل (المتغير ALERT_PHONE)}}",
+      "subtitle": "{open} مفتوحة • تنبيه SMS {phone, select, on {مفعّل} other {معطّل (المتغير ALERT_PHONE)}}",
       "empty": "لا توجد أخطاء مسجلة.",
-      "seen": "{count} مرة · الأولى {first} · الأخيرة {last}",
+      "seen": "{count} مرة • الأولى {first} • الأخيرة {last}",
       "resolved": "تمت المعالجة",
       "resolve": "تعليم كمعالج",
       "stack": "تفاصيل تقنية"
@@ -1027,7 +1039,7 @@
     "selected": "{count, plural, =0 {لم يتم تحديد أي طاولة} one {تم تحديد طاولة واحدة} other {تم تحديد # طاولة}}",
     "table": "طاولة",
     "scan": "امسح للطلب",
-    "scanSub": "القائمة · الطلب · الدفع",
+    "scanSub": "القائمة • الطلب • الدفع",
     "back": "العودة إلى الطاولات",
     "qrDisabledNote": "QR معطّل — لن تتم طباعته"
   },
@@ -1516,7 +1528,7 @@
     "unavailableBody": "رمز QR هذا لم يعد صالحًا. يرجى طلب المساعدة من موظفي المطعم.",
     "menuSoon": "سيتوفر الطلب عبر الإنترنت قريبًا جدًا لهذه الطاولة.",
     "you": "الضيف {n}",
-    "seatOf": "طاولة {table} · {who}",
+    "seatOf": "طاولة {table} • {who}",
     "search": "ابحث عن طبق أو مكوّن…",
     "noResults": "لا يوجد طبق يطابق «{q}».",
     "featured": "مختارات",
@@ -1527,7 +1539,7 @@
     "pickExactly": "اختر {n} خيارات",
     "pickUpTo": "{max, plural, one {حتى اختيار واحد} other {حتى # اختيارات}}",
     "pickBetween": "بين {min} و{max} اختيارات",
-    "add": "إضافة · {price}",
+    "add": "إضافة • {price}",
     "added": "أُضيف إلى السلة",
     "quantity": "الكمية",
     "decrease": "إنقاص واحد",
@@ -1570,7 +1582,7 @@
     "categoriesNav": "فئات القائمة",
     "allCategories": "كل الأقسام",
     "removeOne": "واحد أقل: {name}",
-    "placeOrder": "اطلب · {price}",
+    "placeOrder": "اطلب • {price}",
     "orderNote": "ملاحظة للمطبخ؟",
     "orderNotePlaceholder": "مثل حساسية، تقديم الأطباق معًا…",
     "orderPlaced": "تم إرسال الطلب إلى المطبخ!",
@@ -1597,7 +1609,7 @@
     "addMore": "إضافة أصناف أخرى",
     "items": "{count, plural, other {# صنف}}",
     "discount": "خصم {pct}٪",
-    "addToOrder": "أضف إلى الطلب · {price}",
+    "addToOrder": "أضف إلى الطلب • {price}",
     "removeItem": "حذف {name}",
     "trackTitle": "حالة الطلب",
     "menuTab": "القائمة",
@@ -1711,7 +1723,7 @@
     "couponHint": "هل لديك رمز؟",
     "waitingConfirm": "سيوافق النادل على طاولتك قريبًا. يمكنك تصفح القائمة الآن.",
     "tableRoom": "الغرفة {label}",
-    "seatOfRoom": "الغرفة {table} · {who}",
+    "seatOfRoom": "الغرفة {table} • {who}",
     "tableBadgeRoom": "الغرفة {table}",
     "roomService": "خدمة الغرف",
     "roomServiceHint": "يُوصَل طلبك إلى غرفتك.",
@@ -1943,7 +1955,7 @@
     "max": "الحد الأقصى للاختيارات",
     "required": "إلزامي",
     "optional": "اختياري",
-    "rule": "{min, plural, =0 {اختياري} other {إلزامي}} · {max, plural, one {اختيار واحد} other {حتى # اختيارات}}",
+    "rule": "{min, plural, =0 {اختياري} other {إلزامي}} • {max, plural, one {اختيار واحد} other {حتى # اختيارات}}",
     "values": "الاختيارات",
     "valueName": "الاسم",
     "delta": "سعر إضافي",
@@ -2122,7 +2134,7 @@
     },
     "partDone": "جزؤك جاهز — بانتظار الأقسام الأخرى",
     "stationNext": {
-      "preparing": "ابدأ · {station}",
+      "preparing": "ابدأ • {station}",
       "ready": "{station} جاهز"
     },
     "focusOn": "وضع المطبخ",
@@ -2153,7 +2165,7 @@
     "closeConfirm": "تحرير الطاولة {label}؟ سيحتاج الضيوف إلى مسح رمز QR مجددًا.",
     "forceConfirm": "لا تزال لهذه الطاولة طلبات جارية أو غير مدفوعة. هل تريد تحريرها رغم ذلك؟ (سيتم تسجيل الإجراء)",
     "closed": "تم تحرير الطاولة {label}.",
-    "summary": "{free} متاحة · {inProgress} قيد التنفيذ · {occupied} مشغولة",
+    "summary": "{free} متاحة • {inProgress} قيد التنفيذ • {occupied} مشغولة",
     "move": "نقل",
     "moveTo": "نقل إلى…",
     "tableN": "الطاولة {label}",
@@ -2171,19 +2183,19 @@
     "open": "الإشعارات ({count} غير مقروءة)",
     "types": {
       "order": {
-        "created": "طلب جديد {number} · طاولة {table}",
-        "ready": "الطلب {number} جاهز · طاولة {table}",
-        "createdRoom": "طلب جديد {number} · الغرفة {table}",
-        "readyRoom": "الطلب {number} جاهز · الغرفة {table}"
+        "created": "طلب جديد {number} • طاولة {table}",
+        "ready": "الطلب {number} جاهز • طاولة {table}",
+        "createdRoom": "طلب جديد {number} • الغرفة {table}",
+        "readyRoom": "الطلب {number} جاهز • الغرفة {table}"
       },
       "payment": {
-        "received": "تم استلام دفع {amount} · طاولة {table}",
-        "requested": "طاولة {table} · العميل {client} يريد دفع {amount} ({method, select, cash {نقدًا} card {بطاقة} other {على الطاولة}})",
-        "needs_review": "دفع يحتاج إلى مراجعة · طاولة {table}",
-        "receivedRoom": "تم استلام دفع {amount} · الغرفة {table}",
-        "requestedRoom": "الغرفة {table} · العميل {client} يريد دفع {amount} ({method, select, cash {نقدًا} card {بطاقة} other {على الطاولة}})",
-        "needs_reviewRoom": "دفع يحتاج إلى مراجعة · الغرفة {table}",
-        "receivedOnline": "تم استلام دفع إلكتروني {amount} · الطلب {number}"
+        "received": "تم استلام دفع {amount} • طاولة {table}",
+        "requested": "طاولة {table} • العميل {client} يريد دفع {amount} ({method, select, cash {نقدًا} card {بطاقة} other {على الطاولة}})",
+        "needs_review": "دفع يحتاج إلى مراجعة • طاولة {table}",
+        "receivedRoom": "تم استلام دفع {amount} • الغرفة {table}",
+        "requestedRoom": "الغرفة {table} • العميل {client} يريد دفع {amount} ({method, select, cash {نقدًا} card {بطاقة} other {على الطاولة}})",
+        "needs_reviewRoom": "دفع يحتاج إلى مراجعة • الغرفة {table}",
+        "receivedOnline": "تم استلام دفع إلكتروني {amount} • الطلب {number}"
       },
       "stock": {
         "low": "{name} على وشك النفاد ({quantity} {unit})"
@@ -2193,11 +2205,11 @@
         "callRoom": "الغرفة {table}: {kind, select, bill {فاتورة} water {ماء} waiter {نادل} housekeeping {تنظيف الغرفة} towels {مناشف} reception {الاستقبال} other {{label}}}"
       },
       "reservation": {
-        "created": "حجز جديد: {name} · {partySize}",
+        "created": "حجز جديد: {name} • {partySize}",
         "cancelled": "إلغاء حجز: {name}"
       },
       "feedback": {
-        "unhappy": "زبون غير راضٍ ({rating}/5) · الطلب {number}"
+        "unhappy": "زبون غير راضٍ ({rating}/5) • الطلب {number}"
       },
       "kpi": {
         "prep_slow": "المطبخ بطيء: متوسط {minutes} دقيقة في الساعة الأخيرة (الهدف {goal} دقيقة)",
@@ -2214,14 +2226,14 @@
         "rise": "ارتفع {name} بنسبة {percent}٪: {count} طبق يتجاوز هدف تكلفة المكونات"
       },
       "report": {
-        "daily": "تقرير اليوم: {amount} · {count} طلبات"
+        "daily": "تقرير اليوم: {amount} • {count} طلبات"
       },
       "marketplace": {
-        "order": "New trade order from {name} · {amount} (no. {number})"
+        "order": "New trade order from {name} • {amount} (no. {number})"
       },
       "station": {
-        "ready": "{name} جاهز · الطلب {number} · الطاولة {table}",
-        "readyRoom": "{name} جاهز · الطلب {number} · الغرفة {table}"
+        "ready": "{name} جاهز • الطلب {number} • الطاولة {table}",
+        "readyRoom": "{name} جاهز • الطلب {number} • الغرفة {table}"
       },
       "support": {
         "reply": "رد الدعم: {name}"
@@ -2283,7 +2295,7 @@
     "confirmCollected": "تأكيد التحصيل",
     "collect": "تحصيل",
     "collectTable": "تحصيل الطاولة {label} بالكامل",
-    "collectFor": "تحصيل · {name}",
+    "collectFor": "تحصيل • {name}",
     "collectedSoFar": "المحصّل حتى الآن: {amount}",
     "onlineInProgress": "دفع إلكتروني قيد التنفيذ: {amount}",
     "cancelPending": "إلغاء",
@@ -2503,7 +2515,7 @@
       "upNext": "Up next",
       "stations": "Stations",
       "noStations": "No station is on air yet.",
-      "stationMeta": "راديو · {count} أغنية",
+      "stationMeta": "راديو • {count} أغنية",
       "liveStation": "محطة راديو مباشرة",
       "minutes": "{count} دقيقة",
       "titleCol": "العنوان",
@@ -2575,7 +2587,7 @@
       "radioOff": "Radio off",
       "subscribers": "{count} subscribers",
       "subscriptions": "Subscriptions",
-      "subscriptionsHint": "Activate a subscription (30 days) once payment is received. Weekly: {weekly} · Monthly: {monthly} per month.",
+      "subscriptionsHint": "Activate a subscription (30 days) once payment is received. Weekly: {weekly} • Monthly: {monthly} per month.",
       "pendingCount": "{count} pending",
       "noSubscriptions": "No request yet.",
       "until": "until {date}",
@@ -2657,7 +2669,7 @@
       "open": "Open till",
       "float": "Opening float",
       "openSince": "Till open since {time}",
-      "salesLine": "Sales: {sales} · cash in drawer: {cash}",
+      "salesLine": "Sales: {sales} • cash in drawer: {cash}",
       "payIn": "Pay in",
       "payOut": "Pay out",
       "close": "Close till",
@@ -2685,14 +2697,14 @@
     "zone": "منطقة التوصيل",
     "deliveryNeedsPhone": "أدخل رقم العميل للتوصيل.",
     "deliveryFee": "رسوم التوصيل",
-    "accountInfo": "المستحق: {balance} · الرصيد المتاح: {available}",
+    "accountInfo": "المستحق: {balance} • الرصيد المتاح: {available}",
     "densityPhotos": "مع الصور",
     "densityCompact": "مضغوط",
     "tableNRoom": "Table {label}",
     "quickCash": "نقداً (المبلغ بالضبط)",
     "quickCard": "بطاقة (مدفوع)",
     "quickCardTerminal": "بطاقة ← الجهاز",
-    "keysHint": "لوحة المفاتيح: الأرقام = الكمية · Enter = الدفع · Del = السطر الأخير · / = البحث",
+    "keysHint": "لوحة المفاتيح: الأرقام = الكمية • Enter = الدفع • Del = السطر الأخير • / = البحث",
     "multiplierClear": "مسح الكمية",
     "customerDisplay": "فتح شاشة العميل (الشاشة الثانية)",
     "sendToTerminal": "إرسال إلى الجهاز",
@@ -2880,7 +2892,7 @@
     "newCampaign": "أرسل رسالة للعملاء",
     "people": "{count} شخص",
     "messagePlaceholder": "مثلاً: خصم 20٪ هذا الأسبوع بالكود NOWRUZ",
-    "smsParts": "{chars} حرف · {parts} رسالة",
+    "smsParts": "{chars} حرف • {parts} رسالة",
     "send": "إرسال",
     "sending": "جارٍ الإرسال…",
     "confirmSend": "إرسال الرسالة إلى {count} شخص؟",
@@ -2932,7 +2944,7 @@
   },
   "reports": {
     "title": "التقارير والمحاسبة",
-    "periodLabel": "{from} – {to} · {days} يوماً",
+    "periodLabel": "{from} – {to} • {days} يوماً",
     "exportCsv": "تصدير CSV",
     "presets": {
       "today": "اليوم",
@@ -2986,8 +2998,8 @@
     "channels": "قنوات البيع",
     "channel": {
       "qr": "طلب QR",
-      "pos_takeaway": "الصندوق · سفري",
-      "pos_table": "الصندوق · طاولة"
+      "pos_takeaway": "الصندوق • سفري",
+      "pos_table": "الصندوق • طاولة"
     },
     "providers": {
       "cash": "نقداً",
@@ -3236,7 +3248,7 @@
   },
   "branches": {
     "title": "الفروع",
-    "subtitle": "{count} فروع · نظرة عامة على المجموعة",
+    "subtitle": "{count} فروع • نظرة عامة على المجموعة",
     "newBranch": "فرع جديد",
     "branchName": "اسم الفرع",
     "branchNamePlaceholder": "مثلاً {name} - وسط المدينة",
@@ -3422,7 +3434,7 @@
       "editBooking": "الحجز",
       "call": "اتصال",
       "phone": "الجوال",
-      "known": "عميل معروف · {bookings, plural, one {حجز واحد} other {# حجوزات}}",
+      "known": "عميل معروف • {bookings, plural, one {حجز واحد} other {# حجوزات}}",
       "noShows": "{n, plural, one {غياب واحد} other {# غيابات}}",
       "duration": "المدة",
       "minutes": "{n} د",
@@ -3486,7 +3498,7 @@
       "noShow": "لم يحضر",
       "cancel": "إلغاء الحجز",
       "cancelConfirm": "إلغاء هذا الحجز؟",
-      "seatedSince": "جلس الساعة {time} · {count} أشخاص",
+      "seatedSince": "جلس الساعة {time} • {count} أشخاص",
       "free": "تحرير الطاولة",
       "walkIn": "ضيف بلا حجز",
       "walkInNamePlaceholder": "الاسم (اختياري)",
@@ -3531,7 +3543,7 @@
     "tableReady": "طاولتك جاهزة!",
     "youAreNext": "أنت التالي",
     "ahead": "{count} قبلك",
-    "forPeople": "{count} أشخاص · {name}",
+    "forPeople": "{count} أشخاص • {name}",
     "status": {
       "pending": "بانتظار التأكيد",
       "confirmed": "مؤكد",
@@ -3934,7 +3946,7 @@
     "days": "{n} يومًا",
     "goal": "الهدف {n}",
     "chartCaption": "السعرات يوميًا",
-    "avgOf": "المتوسط · {what}",
+    "avgOf": "المتوسط • {what}",
     "avgHint": "المتوسط على {n} يوم فيه وجبات.",
     "favourites": "أطباقك المفضلة",
     "times": "{n} مرة",
@@ -4069,7 +4081,7 @@
     "goal_gain": "زيادة الوزن",
     "resultTitle": "احتياجك اليومي",
     "kcalPerDay": "سعرة / يوم",
-    "details": "الأيض الأساسي {bmr} سعرة · الإنفاق {tdee} سعرة · مؤشر كتلة الجسم {bmi}",
+    "details": "الأيض الأساسي {bmr} سعرة • الإنفاق {tdee} سعرة • مؤشر كتلة الجسم {bmi}",
     "fillAll": "أدخل الجنس والعمر والوزن والطول.",
     "save": "احفظ واعرض سجلّي",
     "error": "تحقق من القيم.",
@@ -4210,7 +4222,7 @@
     "line": "البيان",
     "amount": "المبلغ",
     "lineLabel": "باقة {plan} — {months} شهر",
-    "paidWith": "مدفوع عبر زرين بال · المرجع {ref} · البطاقة {card}",
+    "paidWith": "مدفوع عبر زرين بال • المرجع {ref} • البطاقة {card}",
     "paidManual": "تمت التسوية لدى سبوتيفود.",
     "limits": {
       "tables": "حتى {count} طاولة",
@@ -4442,7 +4454,7 @@
     "payOnDelivery": "الدفع عند التوصيل.",
     "payAtPickup": "الدفع عند الاستلام.",
     "belowMin": "الحد الأدنى للطلب لهذه المنطقة: {amount}",
-    "place": "اطلب · {total}",
+    "place": "اطلب • {total}",
     "statusTitle": "الطلب {number}",
     "cancelled": "ألغى المطعم هذا الطلب.",
     "call": "اتصل بالمطعم",
@@ -4873,7 +4885,7 @@
     "receivablesHint": "ما يدين به عملاء الحسابات (الآجل والعملاء التجاريون) حسب عمر الدين: تسدد الدفعات أقدم المبيعات أولاً.",
     "cashTitle": "النقدية حسب الحساب",
     "cashHint": "الصندوق والبنك والبطاقات والمدفوعات الإلكترونية: الداخل والخارج والرصيد.",
-    "pack": "Accountant's pack (ZIP) · {from} → {to}",
+    "pack": "Accountant's pack (ZIP) • {from} → {to}",
     "packHint": "Journal, trial balance, VAT per month and season, invoices with their tax id: CSV files Excel, Sepidar or Hamkaran open as they are."
   },
   "dateInput": {
@@ -4969,7 +4981,7 @@
     },
     "record": "تسجيل الدفعة",
     "balance": "المستحق",
-    "limitTerms": "الحد {limit} · {days} يوماً",
+    "limitTerms": "الحد {limit} • {days} يوماً",
     "noAccount": "الدفع عند الطلب",
     "overdueDays": "تأخير {days} يوماً",
     "edit": "تعديل",
@@ -4980,11 +4992,11 @@
   "workspace": {
     "logout": "تسجيل الخروج",
     "hello": "مرحباً {name}",
-    "summary": "{venues} منشأة · {live, plural, =0 {لا طلبات جارية} other {# طلبات جارية}}",
+    "summary": "{venues} منشأة • {live, plural, =0 {لا طلبات جارية} other {# طلبات جارية}}",
     "teamSpace": "دخول الموظفين",
     "adminHint": "المطاعم والخطط والمستخدمون وحالة المنصة.",
     "noVenueHint": "حسابك غير مرتبط بأي منشأة نشطة. اطلب من مديرك إضافتك في «الفريق».",
-    "planTrial": "تجربة {plan} · {days} يوماً",
+    "planTrial": "تجربة {plan} • {days} يوماً",
     "planExpired": "انتهت {plan}",
     "today": "مبيعات اليوم",
     "live": "جارية",
@@ -5006,7 +5018,7 @@
       "budgetHint": "بمتوسط سعر الشراء",
       "runningOut": "تنفد قريبًا",
       "runningOutHint": "خلال {n} أيام",
-      "printTitle": "قائمة المشتريات · {n} أيام",
+      "printTitle": "قائمة المشتريات • {n} أيام",
       "item": "الصنف",
       "inStock": "المخزون",
       "perDay": "يوميًا",
@@ -5148,7 +5160,7 @@
       "person": "الشخص",
       "rate": "الأجر بالساعة",
       "shifts": "{n} مناوبات",
-      "late": "{n} تأخير · {min} دقيقة",
+      "late": "{n} تأخير • {min} دقيقة",
       "missed": "{n} غياب",
       "onTime": "منضبط",
       "punctuality": "الانضباط",
@@ -5175,7 +5187,7 @@
       "save": "حفظ"
     },
     "text": {
-      "title": "{name} · تقرير اليوم",
+      "title": "{name} • تقرير اليوم",
       "revenue": "المبيعات: {amount} ({orders} طلبات)",
       "up": "▲ +{pct}٪ مقارنة بالأسبوع الماضي",
       "down": "▼ −{pct}٪ مقارنة بالأسبوع الماضي",
@@ -5213,7 +5225,7 @@
       "birthday": "Birthdays (30 d)",
       "winback": "Win-backs (30 d)",
       "new_dish": "New dishes (30 d)",
-      "line": "{sent} texts · {guests} guests back · {orders} orders within 7 days"
+      "line": "{sent} texts • {guests} guests back • {orders} orders within 7 days"
     },
     "hint": "Amounts = orders placed within 7 days after a text. {known} guests have a birthday on file."
   },
@@ -5300,7 +5312,7 @@
       "accepted": "Accepted",
       "failed": "Refused"
     },
-    "export": "Export for a provider (JSON) · {from} → {to}",
+    "export": "Export for a provider (JSON) • {from} → {to}",
     "invoice": "Invoice",
     "taxId": "Tax id",
     "state": "Status",
@@ -5402,7 +5414,7 @@
     "inbox": "صندوق الرسائل",
     "inboxTitle": "الدعم",
     "inboxSubtitle": "أسئلة المطاعم مباشرة. يظهر ردك في لوحة المطعم وإشعاراته.",
-    "counts": "{open} مفتوحة · {unread} غير مقروءة",
+    "counts": "{open} مفتوحة • {unread} غير مقروءة",
     "filters": {
       "open": "مفتوحة",
       "pending": "بانتظار المطعم",

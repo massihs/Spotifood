@@ -305,7 +305,9 @@
       "rate_limited": "تلاش‌های زیاد. چند دقیقه دیگر دوباره امتحان کنید.",
       "validation": "لطفاً فیلدهای فرم را بررسی کنید.",
       "password_too_short": "رمز عبور باید حداقل ۱۰ کاراکتر باشد.",
-      "unknown": "خطایی رخ داد. دوباره تلاش کنید."
+      "unknown": "خطایی رخ داد. دوباره تلاش کنید.",
+      "password_mismatch": "دو رمز عبور یکسان نیستند.",
+      "wrong_password": "رمز عبور فعلی نادرست است."
     },
     "staff": {
       "subtitle": "با حساب کارکنان وارد شوید: مستقیم به صفحهٔ «{job}» می‌روید.",
@@ -324,6 +326,16 @@
       "admin": "مدیریت پلتفرم",
       "logout": "خروج",
       "loginLink": "از کارکنان هستید؟ ورود کارکنان (spotifood.ir/pro)"
+    },
+    "changePassword": {
+      "title": "تغییر رمز عبور",
+      "hint": "دستگاه‌های دیگری که با این حساب وارد شده‌اند خارج می‌شوند.",
+      "current": "رمز عبور فعلی",
+      "new": "رمز عبور جدید",
+      "confirm": "تکرار رمز عبور جدید",
+      "rule": "حداقل ۱۰ کاراکتر.",
+      "save": "ذخیره",
+      "done": "رمز عبور تغییر کرد. دستگاه‌های دیگر خارج شدند."
     }
   },
   "nav": {
@@ -448,7 +460,7 @@
     "seeAll": "مشاهده همه",
     "nextBookings": "رزروهای بعدی",
     "noBookingsToday": "رزرو دیگری برای امروز نیست.",
-    "topProducts": "پرفروش‌ها · ۷ روز",
+    "topProducts": "پرفروش‌ها • ۷ روز",
     "noSales": "هنوز فروشی در این هفته ثبت نشده.",
     "soldN": "{n} فروش",
     "partyN": "{n} نفر",
@@ -598,7 +610,7 @@
       "primary": "اصلی",
       "edit": "ویرایش دسترسی",
       "access": "دسترسی مدیریت",
-      "limitedAdmin": "مدیر · {count} بخش",
+      "limitedAdmin": "مدیر • {count} بخش",
       "accessTitle": "دسترسی مدیریت: {name}",
       "accessHint": "آنچه این شخص در مدیریت اسپاتیفود می‌بیند و انجام می‌دهد.",
       "modeNone": "بدون دسترسی",
@@ -625,9 +637,9 @@
     },
     "errors": {
       "title": "خطاهای سرور",
-      "subtitle": "{open} مورد باز · هشدار پیامکی {phone, select, on {فعال} other {غیرفعال (متغیر ALERT_PHONE)}}",
+      "subtitle": "{open} مورد باز • هشدار پیامکی {phone, select, on {فعال} other {غیرفعال (متغیر ALERT_PHONE)}}",
       "empty": "هیچ خطایی ثبت نشده است.",
-      "seen": "{count} بار · اولین {first} · آخرین {last}",
+      "seen": "{count} بار • اولین {first} • آخرین {last}",
       "resolved": "رسیدگی شد",
       "resolve": "علامت رسیدگی",
       "stack": "جزئیات فنی"
@@ -2122,7 +2134,7 @@
     },
     "partDone": "سهم شما آماده است — در انتظار بخش‌های دیگر",
     "stationNext": {
-      "preparing": "شروع · {station}",
+      "preparing": "شروع • {station}",
       "ready": "{station} آماده شد"
     },
     "focusOn": "حالت آشپزخانه",
@@ -2183,7 +2195,7 @@
         "receivedRoom": "پرداخت دریافت شد {amount}، اتاق {table}",
         "requestedRoom": "اتاق {table}، مشتری {client} می‌خواهد {amount} پرداخت کند ({method, select, cash {نقدی} card {کارت} other {سر میز}})",
         "needs_reviewRoom": "پرداخت نیازمند بررسی، اتاق {table}",
-        "receivedOnline": "پرداخت آنلاین {amount} · سفارش {number}"
+        "receivedOnline": "پرداخت آنلاین {amount} • سفارش {number}"
       },
       "stock": {
         "low": "{name} رو به اتمام است ({quantity} {unit})"
@@ -2197,7 +2209,7 @@
         "cancelled": "رزرو لغو شد: {name}"
       },
       "feedback": {
-        "unhappy": "مشتری ناراضی ({rating}/۵) · سفارش {number}"
+        "unhappy": "مشتری ناراضی ({rating}/۵) • سفارش {number}"
       },
       "kpi": {
         "prep_slow": "آشپزخانه کند است: میانگین {minutes} دقیقه در یک ساعت گذشته (هدف {goal} دقیقه)",
@@ -2214,14 +2226,14 @@
         "rise": "قیمت {name} {percent}٪ بالا رفت: {count} غذا از هدف بهای مواد بالاتر است"
       },
       "report": {
-        "daily": "گزارش امروز: {amount} · {count} سفارش"
+        "daily": "گزارش امروز: {amount} • {count} سفارش"
       },
       "marketplace": {
-        "order": "سفارش عمدهٔ جدید از {name} · {amount} (شماره {number})"
+        "order": "سفارش عمدهٔ جدید از {name} • {amount} (شماره {number})"
       },
       "station": {
-        "ready": "{name} آماده · سفارش {number} · میز {table}",
-        "readyRoom": "{name} آماده · سفارش {number} · اتاق {table}"
+        "ready": "{name} آماده • سفارش {number} • میز {table}",
+        "readyRoom": "{name} آماده • سفارش {number} • اتاق {table}"
       },
       "support": {
         "reply": "پاسخ پشتیبانی: {name}"
@@ -2692,7 +2704,7 @@
     "quickCash": "نقد (مبلغ دقیق)",
     "quickCard": "کارت (پرداخت شد)",
     "quickCardTerminal": "کارت ← کارتخوان",
-    "keysHint": "صفحه‌کلید: عدد = تعداد · Enter = دریافت وجه · Del = حذف ردیف آخر · / = جستجو",
+    "keysHint": "صفحه‌کلید: عدد = تعداد • Enter = دریافت وجه • Del = حذف ردیف آخر • / = جستجو",
     "multiplierClear": "پاک کردن تعداد",
     "customerDisplay": "باز کردن نمایشگر مشتری (صفحهٔ دوم)",
     "sendToTerminal": "ارسال به کارتخوان",
@@ -3422,7 +3434,7 @@
       "editBooking": "رزرو",
       "call": "تماس",
       "phone": "موبایل",
-      "known": "مشتری آشنا · {bookings} رزرو",
+      "known": "مشتری آشنا • {bookings} رزرو",
       "noShows": "{n} بار نیامده",
       "duration": "مدت",
       "minutes": "{n} دقیقه",
@@ -3486,7 +3498,7 @@
       "noShow": "نیامد",
       "cancel": "لغو رزرو",
       "cancelConfirm": "این رزرو لغو شود؟",
-      "seatedSince": "از ساعت {time} نشسته · {count} نفر",
+      "seatedSince": "از ساعت {time} نشسته • {count} نفر",
       "free": "آزاد کردن",
       "walkIn": "مهمان بدون رزرو",
       "walkInNamePlaceholder": "نام (اختیاری)",
@@ -3934,7 +3946,7 @@
     "days": "{n} روز",
     "goal": "هدف {n}",
     "chartCaption": "کالری روزانه",
-    "avgOf": "میانگین · {what}",
+    "avgOf": "میانگین • {what}",
     "avgHint": "میانگین روی {n} روز دارای وعده.",
     "favourites": "غذاهای محبوب شما",
     "times": "{n} بار",
@@ -4069,7 +4081,7 @@
     "goal_gain": "افزایش وزن",
     "resultTitle": "نیاز روزانه شما",
     "kcalPerDay": "کالری در روز",
-    "details": "متابولیسم پایه {bmr} کالری · مصرف روزانه {tdee} کالری · شاخص توده بدنی {bmi}",
+    "details": "متابولیسم پایه {bmr} کالری • مصرف روزانه {tdee} کالری • شاخص توده بدنی {bmi}",
     "fillAll": "جنسیت، سن، وزن و قد را وارد کنید.",
     "save": "ذخیره و دیدن گزارش",
     "error": "مقادیر را بررسی کنید.",
@@ -4210,7 +4222,7 @@
     "line": "شرح",
     "amount": "مبلغ",
     "lineLabel": "پلن {plan} — {months} ماه",
-    "paidWith": "پرداخت با زرین‌پال · کد پیگیری {ref} · کارت {card}",
+    "paidWith": "پرداخت با زرین‌پال • کد پیگیری {ref} • کارت {card}",
     "paidManual": "تسویه نزد اسپاتیفود.",
     "limits": {
       "tables": "تا {count} میز",
@@ -4442,7 +4454,7 @@
     "payOnDelivery": "پرداخت هنگام تحویل.",
     "payAtPickup": "پرداخت هنگام دریافت.",
     "belowMin": "حداقل سفارش برای این منطقه: {amount}",
-    "place": "ثبت سفارش · {total}",
+    "place": "ثبت سفارش • {total}",
     "statusTitle": "سفارش {number}",
     "cancelled": "این سفارش توسط رستوران لغو شد.",
     "call": "تماس با رستوران",
@@ -4873,7 +4885,7 @@
     "receivablesHint": "بدهی مشتریان اعتباری (نسیه و همکاران) بر اساس سن بدهی: پرداخت‌ها ابتدا قدیمی‌ترین فروش‌ها را تسویه می‌کنند.",
     "cashTitle": "موجودی نقد به تفکیک حساب",
     "cashHint": "صندوق، بانک، کارتخوان و درگاه آنلاین: ورودی، خروجی و مانده.",
-    "pack": "پکیج حسابدار (ZIP) · {from} تا {to}",
+    "pack": "پکیج حسابدار (ZIP) • {from} تا {to}",
     "packHint": "دفتر روزنامه، تراز آزمایشی، ارزش افزوده ماهانه و فصلی و فهرست صورتحساب‌ها با شمارهٔ مالیاتی: فایل‌های CSV که اکسل، سپیدار یا همکاران مستقیم باز می‌کنند."
   },
   "dateInput": {
@@ -4969,7 +4981,7 @@
     },
     "record": "ثبت دریافت",
     "balance": "مانده بدهی",
-    "limitTerms": "سقف {limit} · {days} روز",
+    "limitTerms": "سقف {limit} • {days} روز",
     "noAccount": "پرداخت هنگام سفارش",
     "overdueDays": "{days} روز تأخیر",
     "edit": "ویرایش",
@@ -4980,11 +4992,11 @@
   "workspace": {
     "logout": "خروج",
     "hello": "سلام {name}",
-    "summary": "{venues} مجموعه · {live, plural, =0 {سفارش در جریانی نیست} other {# سفارش در جریان}}",
+    "summary": "{venues} مجموعه • {live, plural, =0 {سفارش در جریانی نیست} other {# سفارش در جریان}}",
     "teamSpace": "ورود کارکنان",
     "adminHint": "رستوران‌ها، پلن‌ها، کاربران و وضعیت پلتفرم.",
     "noVenueHint": "حساب شما به هیچ مجموعهٔ فعالی متصل نیست. از مدیرتان بخواهید شما را در بخش «تیم» اضافه کند.",
-    "planTrial": "آزمایشی {plan} · {days} روز",
+    "planTrial": "آزمایشی {plan} • {days} روز",
     "planExpired": "{plan} منقضی شده",
     "today": "فروش امروز",
     "live": "در جریان",
@@ -5006,7 +5018,7 @@
       "budgetHint": "با میانگین قیمت خرید",
       "runningOut": "به‌زودی تمام می‌شود",
       "runningOutHint": "کمتر از {n} روز",
-      "printTitle": "فهرست خرید · {n} روز",
+      "printTitle": "فهرست خرید • {n} روز",
       "item": "کالا",
       "inStock": "موجودی",
       "perDay": "مصرف روزانه",
@@ -5148,7 +5160,7 @@
       "person": "نام",
       "rate": "دستمزد ساعتی",
       "shifts": "{n} شیفت",
-      "late": "{n} تأخیر · {min} دقیقه",
+      "late": "{n} تأخیر • {min} دقیقه",
       "missed": "{n} غیبت",
       "onTime": "به‌موقع",
       "punctuality": "وقت‌شناسی",
@@ -5175,7 +5187,7 @@
       "save": "ذخیره"
     },
     "text": {
-      "title": "{name} · گزارش امروز",
+      "title": "{name} • گزارش امروز",
       "revenue": "فروش: {amount} ({orders} سفارش)",
       "up": "▲ {pct}٪ بیشتر از هفتهٔ قبل",
       "down": "▼ {pct}٪ کمتر از هفتهٔ قبل",
@@ -5213,7 +5225,7 @@
       "birthday": "تولدها (۳۰ روز)",
       "winback": "بازگشت مشتری (۳۰ روز)",
       "new_dish": "غذاهای جدید (۳۰ روز)",
-      "line": "{sent} پیامک · {guests} مشتری برگشتند · {orders} سفارش در ۷ روز"
+      "line": "{sent} پیامک • {guests} مشتری برگشتند • {orders} سفارش در ۷ روز"
     },
     "hint": "مبالغ = سفارش‌های ۷ روز پس از پیامک. تاریخ تولد {known} مشتری ثبت شده است."
   },
@@ -5300,7 +5312,7 @@
       "accepted": "پذیرفته‌شده",
       "failed": "رد شده"
     },
-    "export": "خروجی برای شرکت معتمد (JSON) · {from} تا {to}",
+    "export": "خروجی برای شرکت معتمد (JSON) • {from} تا {to}",
     "invoice": "صورتحساب",
     "taxId": "شمارهٔ مالیاتی",
     "state": "وضعیت",
@@ -5402,7 +5414,7 @@
     "inbox": "صندوق پیام‌ها",
     "inboxTitle": "پشتیبانی",
     "inboxSubtitle": "سؤال‌های رستوران‌ها، زنده. پاسخ شما در داشبورد رستوران و زنگ اعلان‌هایش نمایش داده می‌شود.",
-    "counts": "{open} باز · {unread} خوانده‌نشده",
+    "counts": "{open} باز • {unread} خوانده‌نشده",
     "filters": {
       "open": "باز",
       "pending": "منتظر رستوران",

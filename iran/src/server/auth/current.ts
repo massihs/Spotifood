@@ -1,8 +1,10 @@
 import "server-only";
+import { getLocale } from "next-intl/server";
 import { cache } from "react";
 import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
-import { notFound, redirect } from "next/navigation";
+import { notFound, redirect as nextRedirect } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { db } from "@/server/db/client";
 import { isAppError } from "@/server/errors";
 import { loadRestaurantContext, type RestaurantContext } from "@/server/tenancy";
@@ -26,7 +28,17 @@ export async function getCurrentUser() {
 
 export async function requireUser() {
   const session = await getCurrentSession();
-  if (!session) redirect("/login");
+  if (!session) {
+    // Back to the requested page after signing in (only same-site paths, see safeNext).
+    const path = (await headers()).get("x-sf-path");
+    const locale = path?.match(/^\/(fr|en|ar|fa)(?=\/|$)/)?.[1];
+    const login = locale ? `/${locale}/login` : "/login";
+    nextRedirect(
+      path && path.startsWith("/") && !/\/login(\?|$)/.test(path)
+        ? `${login}?next=${encodeURIComponent(path)}`
+        : login,
+    );
+  }
   return session.user;
 }
 
@@ -62,12 +74,17 @@ export const requireRestaurant = cache(
       const ctx = await loadRestaurantContext(db, user, restaurantId);
       if (screen && !screenAllowed(ctx.screens, screen)) {
         const home = homeScreen(ctx.screens, ctx.restaurant.kind);
-        redirect(`/dashboard/${restaurantId}${home && home !== screen ? screenPath(home) : ""}`);
+        redirect({
+          href: `/dashboard/${restaurantId}${home && home !== screen ? screenPath(home) : ""}`,
+          locale: await getLocale(),
+        });
       }
-      if (permission && !ctx.permissions.has(permission)) redirect(`/dashboard/${restaurantId}`);
+      if (permission && !ctx.permissions.has(permission))
+        redirect({ href: `/dashboard/${restaurantId}`, locale: await getLocale() });
       return ctx;
     } catch (e) {
-      if (isAppError(e) && e.code === "TENANT_SUSPENDED") redirect("/dashboard/suspended");
+      if (isAppError(e) && e.code === "TENANT_SUSPENDED")
+        redirect({ href: "/dashboard/suspended", locale: await getLocale() });
       if (isAppError(e) && e.code === "NOT_FOUND") notFound();
       throw e;
     }

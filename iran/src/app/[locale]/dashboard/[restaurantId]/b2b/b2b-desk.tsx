@@ -194,9 +194,9 @@ export function TradeOrderDesk({
         {customer ? (
           <p className="text-xs text-fg-muted">
             {bps ? t("discountLine", { pct: bps / 100 }) : t("tradePrices")}
-            {hasAccount ? ` · ${t("accountRoom", { amount: money(Math.max(0, room)) })}` : ""}
+            {hasAccount ? ` • ${t("accountRoom", { amount: money(Math.max(0, room)) })}` : ""}
             {customer.overdue ? (
-              <span className="ms-1 font-semibold text-danger">· {t("overdue")}</span>
+              <span className="ms-1 font-semibold text-danger">• {t("overdue")}</span>
             ) : null}
           </p>
         ) : null}
@@ -588,7 +588,7 @@ export function TradeCustomers({
                 </Link>
                 <p className="truncate text-xs text-fg-muted" dir="ltr">
                   {c.phone}
-                  {c.taxId ? ` · ${c.taxId}` : ""}
+                  {c.taxId ? ` • ${c.taxId}` : ""}
                 </p>
               </div>
               {c.tradeDiscountBps ? (
@@ -607,7 +607,7 @@ export function TradeCustomers({
               {c.creditLimitCents != null
                 ? t("limitTerms", { limit: money(c.creditLimitCents), days: c.paymentTermsDays })
                 : t("noAccount")}
-              {c.overdue ? ` · ${t("overdueDays", { days: c.oldestDebtDays ?? 0 })}` : ""}
+              {c.overdue ? ` • ${t("overdueDays", { days: c.oldestDebtDays ?? 0 })}` : ""}
             </p>
             <div className="mt-3 flex gap-2">
               {canManage ? (

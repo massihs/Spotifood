@@ -11,8 +11,13 @@ import {
   taxRates,
   users,
 } from "@/server/db/schema";
-import { authenticate, registerOwner } from "@/server/modules/auth/service";
-import { createAuthSession, revokeAuthSession, validateAuthSession } from "@/server/auth/sessions";
+import { authenticate, changePassword, registerOwner } from "@/server/modules/auth/service";
+import {
+  createAuthSession,
+  revokeAuthSession,
+  revokeOtherUserSessions,
+  validateAuthSession,
+} from "@/server/auth/sessions";
 import { createOwnerWithRestaurant, TEST_PASSWORD, uniqueEmail } from "../helpers/factories";
 
 describe("restaurant signup", () => {
@@ -144,5 +149,22 @@ describe("sessions", () => {
     expect(await validateAuthSession(db, token)).toBeNull();
     const left = await db.select().from(authSessions).where(eq(authSessions.userId, user.id));
     expect(left).toHaveLength(0);
+  });
+});
+
+describe("password change", () => {
+  it("needs the current password, then keeps only the current session", async () => {
+    const { user } = await createOwnerWithRestaurant("Café Mot de passe");
+    const keep = await createAuthSession(db, user.id);
+    const other = await createAuthSession(db, user.id);
+
+    expect(await changePassword(db, user.id, "not-the-password", "UnNouveauMotDePasse!1")).toBe(false);
+    expect(await changePassword(db, user.id, TEST_PASSWORD, "UnNouveauMotDePasse!1")).toBe(true);
+    await revokeOtherUserSessions(db, user.id, keep.sessionId);
+
+    expect(await authenticate(db, { email: user.email, password: TEST_PASSWORD })).toBeNull();
+    expect(await authenticate(db, { email: user.email, password: "UnNouveauMotDePasse!1" })).not.toBeNull();
+    expect(await validateAuthSession(db, keep.token)).not.toBeNull();
+    expect(await validateAuthSession(db, other.token)).toBeNull();
   });
 });

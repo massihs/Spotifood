@@ -1,15 +1,19 @@
 "use server";
 
 import { adminHome, isAnyAdmin } from "@/lib/admin-sections";
-import { redirect } from "next/navigation";
+import { redirect as nextRedirect } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
+import { getLocale } from "next-intl/server";
+import { getPathname } from "@/i18n/navigation";
 import { z } from "zod";
 import { db } from "@/server/db/client";
-import { endSession, requestMeta, startSession } from "@/server/auth/current";
+import { endSession, getCurrentSession, requestMeta, startSession } from "@/server/auth/current";
+import { revokeOtherUserSessions } from "@/server/auth/sessions";
 import { recordAudit } from "@/server/audit";
 import { isAppError } from "@/server/errors";
 import { enforceRateLimit } from "@/server/infra/rate-limit";
-import { loginSchema, signupSchema } from "@/server/modules/auth/schemas";
-import { authenticate, registerOwner } from "@/server/modules/auth/service";
+import { loginSchema, passwordSchema, signupSchema } from "@/server/modules/auth/schemas";
+import { authenticate, changePassword, registerOwner } from "@/server/modules/auth/service";
 
 /** Actions return error *codes*; the client translates them. */
 export type AuthFormState = {
@@ -60,7 +64,11 @@ export async function loginAction(_prev: AuthFormState, formData: FormData): Pro
 
   await startSession(user.id);
   await recordAudit(db, { action: "auth.login", actorUserId: user.id, ip });
-  redirect(safeNext(formData.get("next")) ?? (isAnyAdmin(user) ? adminHome(user) : "/dashboard"));
+  const locale = await getLocale();
+  nextRedirect(
+    safeNext(formData.get("next")) ??
+      getPathname({ href: isAnyAdmin(user) ? adminHome(user) : "/dashboard", locale }),
+  );
 }
 
 export async function signupAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
@@ -90,16 +98,42 @@ export async function signupAction(_prev: AuthFormState, formData: FormData): Pr
     console.error("[signup] failed", e);
     return { error: "unknown", values: safeValues };
   }
-  redirect(`/dashboard/${restaurantId}`);
+  nextRedirect(getPathname({ href: `/dashboard/${restaurantId}`, locale: await getLocale() }));
+}
+
+export type PasswordFormState = { ok?: boolean; error?: string };
+
+/** Pro account: new password (current one required). Other devices are signed out. */
+export async function changePasswordAction(
+  _prev: PasswordFormState,
+  formData: FormData,
+): Promise<PasswordFormState> {
+  const session = await getCurrentSession();
+  if (!session) return { error: "unknown" };
+  const current = String(formData.get("current") ?? "");
+  const next = passwordSchema.safeParse(String(formData.get("next") ?? ""));
+  if (!next.success) return { error: "password_too_short" };
+  if (next.data !== String(formData.get("confirm") ?? "")) return { error: "password_mismatch" };
+  const { ip } = await requestMeta();
+  try {
+    await enforceRateLimit("login", `password:${session.user.id}`);
+  } catch (e) {
+    if (isAppError(e) && e.code === "RATE_LIMITED") return { error: "rate_limited" };
+    throw e;
+  }
+  if (!(await changePassword(db, session.user.id, current, next.data))) return { error: "wrong_password" };
+  await revokeOtherUserSessions(db, session.user.id, session.sessionId);
+  await recordAudit(db, { action: "auth.password_changed", actorUserId: session.user.id, ip });
+  return { ok: true };
 }
 
 export async function logoutAction() {
   await endSession();
-  redirect("/login");
+  redirect({ href: "/login", locale: await getLocale() });
 }
 
 /** Sign out from the team space: back to its sign-in (a shared till stays on /pro). */
 export async function proLogoutAction() {
   await endSession();
-  redirect("/pro");
+  redirect({ href: "/pro", locale: await getLocale() });
 }

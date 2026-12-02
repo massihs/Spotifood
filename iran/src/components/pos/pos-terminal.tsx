@@ -427,7 +427,7 @@ export function PosTerminal({
             >
               {zones.map((z) => (
                 <option key={z.id} value={z.id}>
-                  {z.name} · {money(z.feeCents)}
+                  {z.name} • {money(z.feeCents)}
                 </option>
               ))}
             </select>
@@ -462,7 +462,7 @@ export function PosTerminal({
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-semibold">{l.product.name}</p>
                     {opts.length ? (
-                      <p className="truncate text-xs text-fg-muted">{opts.map((o) => o.name).join(" · ")}</p>
+                      <p className="truncate text-xs text-fg-muted">{opts.map((o) => o.name).join(" • ")}</p>
                     ) : null}
                     <input
                       value={l.note}
@@ -535,7 +535,7 @@ export function PosTerminal({
           <div className="flex items-center gap-2 rounded-lg bg-warning-soft px-3 py-2 text-sm">
             <Star className="size-4 shrink-0 fill-warning text-warning" />
             <span className="min-w-0 flex-1 truncate">
-              <b>{member.customer.name ?? t("member")}</b> ·{" "}
+              <b>{member.customer.name ?? t("member")}</b> •{" "}
               {t("pointsBalance", { points: member.customer.points })}
             </span>
             {redeemable > 0 ? (

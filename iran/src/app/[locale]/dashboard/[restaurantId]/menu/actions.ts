@@ -1,8 +1,9 @@
 "use server";
 
+import { getLocale } from "next-intl/server";
 import { estimateDish } from "@/server/modules/nutrition/estimate";
 import { refresh, updateTag } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect } from "@/i18n/navigation";
 import { getTranslations } from "next-intl/server";
 import { db } from "@/server/db/client";
 import { actionContext, runAction } from "@/server/actions";
@@ -174,7 +175,11 @@ export async function createProductAction(restaurantId: string, _prev: unknown, 
     return { id: p.id };
   });
   // Continue on the edit page, where photos can be added.
-  if (res?.ok && res.data) redirect(`/dashboard/${restaurantId}/menu/products/${res.data.id}?created=1`);
+  if (res?.ok && res.data)
+    redirect({
+      href: `/dashboard/${restaurantId}/menu/products/${res.data.id}?created=1`,
+      locale: await getLocale(),
+    });
   return res;
 }
 
@@ -197,7 +202,8 @@ export async function deleteProductAction(restaurantId: string, productId: strin
     await deleteProduct(db, ctx, productId);
     updateTag(menuTag(ctx.restaurant.id));
   });
-  if (res?.ok) redirect(`/dashboard/${restaurantId}/menu?category=${categoryId}`);
+  if (res?.ok)
+    redirect({ href: `/dashboard/${restaurantId}/menu?category=${categoryId}`, locale: await getLocale() });
   return res;
 }
 

@@ -12,9 +12,8 @@ import {
 } from "@/components/icons";
 import { adminHome, isAnyAdmin } from "@/lib/admin-sections";
 import { Suspense } from "react";
-import { redirect } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { Logo } from "@/components/ui/logo";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -63,8 +62,10 @@ async function Workspace() {
   const venues = await workspaceOverview(db, user);
   // A super admin always gets the choice (the platform admin first) instead of landing in
   // their one restaurant with the admin link far down the sidebar.
-  if (venues.length === 1 && !isAnyAdmin(user)) redirect(venues[0]!.href);
-  if (venues.length === 0 && isAnyAdmin(user)) redirect(adminHome(user));
+  // Keep the language of the page (/en/dashboard → /en/dashboard/…).
+  if (venues.length === 1 && !isAnyAdmin(user))
+    redirect({ href: venues[0]!.href, locale: await getLocale() });
+  if (venues.length === 0 && isAnyAdmin(user)) redirect({ href: adminHome(user), locale: await getLocale() });
 
   const [t, tw, format, locale] = await Promise.all([
     getTranslations(),
@@ -222,7 +223,7 @@ function VenueCard({ v, t, tw, locale }: { v: WorkspaceVenue; t: T; tw: TW; loca
           {t(`kinds.${v.kind}`)}
           {plan && plan.kind !== "free" ? (
             <>
-              {" · "}
+              {" • "}
               <span className={cn(plan.kind === "expired" && "font-semibold text-danger")}>
                 {plan.kind === "trial"
                   ? tw("planTrial", { plan: planName(plan, t), days: plan.daysLeft })

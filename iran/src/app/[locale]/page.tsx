@@ -600,7 +600,7 @@ function HeroVisual({ t }: { t: T }) {
       </div>
       <div className="landing-float kashi-btn absolute -end-2 bottom-24 flex items-center gap-2 bg-accent px-4 py-2 text-sm font-bold text-accent-fg shadow-xl lg:-end-10">
         <ChefHat className="size-4" />
-        {t("float.ready")} · {t("float.table")}
+        {t("float.ready")} • {t("float.table")}
       </div>
     </div>
   );
@@ -612,7 +612,7 @@ function KitchenTicket({ t, className }: { t: T; className?: string }) {
     <div className={cn("rounded-2xl bg-white p-3.5 text-[#141414] shadow-xl ring-1 ring-black/5", className)}>
       <div className="flex items-center justify-between gap-2">
         <span className="text-[13px] font-black whitespace-nowrap">
-          #A-1042 <span className="font-semibold text-neutral-500">· {t("float.table")}</span>
+          #A-1042 <span className="font-semibold text-neutral-500">• {t("float.table")}</span>
         </span>
         <span className="kashi-btn inline-flex items-center gap-1 bg-amber-500 px-2 py-0.5 text-xs font-bold text-white tabular-nums [--cut:5px]">
           <Clock className="size-3" />

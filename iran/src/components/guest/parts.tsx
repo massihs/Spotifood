@@ -58,7 +58,7 @@ export function splitDescription(
 ): { latin: string | null; text: string | null } {
   // Only a Persian/Arabic dish name has a Latin translation worth its own line.
   if (!desc || !/[\u0600-\u06FF]/.test(name)) return { latin: null, text: desc };
-  const m = /^([A-Za-z0-9&'’.,\-\s]+?)\s*(?:·\s*([\s\S]*))?$/.exec(desc.trim());
+  const m = /^([A-Za-z0-9&'’.,\-\s]+?)\s*(?:[·•]\s*([\s\S]*))?$/.exec(desc.trim());
   if (m && /[A-Za-z]/.test(m[1]!) && !/[\u0600-\u06FF]/.test(m[1]!))
     return { latin: m[1]!.trim(), text: m[2]?.trim() || null };
   return { latin: null, text: desc };

@@ -1,4 +1,4 @@
-import { and, eq, gt, lt } from "drizzle-orm";
+import { and, eq, gt, lt, ne } from "drizzle-orm";
 import type { DbOrTx } from "@/server/db/client";
 import { authSessions, users } from "@/server/db/schema";
 import { newSessionToken, sha256 } from "./tokens";
@@ -97,6 +97,13 @@ export async function revokeAuthSession(db: DbOrTx, sessionId: string) {
 
 export async function revokeAllUserSessions(db: DbOrTx, userId: string) {
   await db.delete(authSessions).where(eq(authSessions.userId, userId));
+}
+
+/** Signs the account out everywhere except this session (after a password change). */
+export async function revokeOtherUserSessions(db: DbOrTx, userId: string, keepSessionId: string) {
+  await db
+    .delete(authSessions)
+    .where(and(eq(authSessions.userId, userId), ne(authSessions.id, keepSessionId)));
 }
 
 export async function purgeExpiredSessions(db: DbOrTx) {

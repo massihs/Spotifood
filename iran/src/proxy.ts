@@ -23,6 +23,10 @@ export default function proxy(request: NextRequest) {
     url.pathname = `/d/${encodeURIComponent(host.toLowerCase().replace(/:\d+$/, ""))}`;
     request = new NextRequest(url, request);
   }
+  // The page asked for, so a sign-in wall can send the person back to it afterwards.
+  const headers = new Headers(request.headers);
+  headers.set("x-sf-path", request.nextUrl.pathname + request.nextUrl.search);
+  request = new NextRequest(request, { headers });
   const response = intl(request);
   const session = request.cookies.get(SESSION_COOKIE)?.value;
   if (session) response.cookies.set(SESSION_COOKIE, session, sessionCookieOptions);

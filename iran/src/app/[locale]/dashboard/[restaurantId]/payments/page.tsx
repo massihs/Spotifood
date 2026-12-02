@@ -125,9 +125,9 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
               {payouts.history.map((h) => (
                 <li key={h.id} className="flex items-center justify-between gap-3 px-3 py-2.5">
                   <span className="text-fg-muted">
-                    {format.dateTime(h.paidAt, { dateStyle: "medium" })} ·{" "}
+                    {format.dateTime(h.paidAt, { dateStyle: "medium" })} •{" "}
                     <span dir="ltr">#{h.reference}</span>
-                    {h.ibanLast4 ? <span dir="ltr"> · •••{h.ibanLast4}</span> : null}
+                    {h.ibanLast4 ? <span dir="ltr"> • •••{h.ibanLast4}</span> : null}
                   </span>
                   <span className="font-semibold tabular-nums">{money(h.amountCents)}</span>
                 </li>
@@ -205,7 +205,7 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
                       {p.tableLabel ? t("payments.tableLabel", { label: p.tableLabel }) : "—"}
                       <span className="block text-xs text-fg-muted">
                         {p.participantSeq
-                          ? `${p.participantName ? `${p.participantName} · ` : ""}${t("orders.client", { n: p.participantSeq })}`
+                          ? `${p.participantName ? `${p.participantName} • ` : ""}${t("orders.client", { n: p.participantSeq })}`
                           : t("payments.wholeTable")}
                       </span>
                     </td>
@@ -223,7 +223,7 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
                         <span key={r.id} className="mt-1 block text-xs text-fg-muted">
                           {t("payments.refundLine", { amount: money(r.amountCents) })}
                           {r.status !== "succeeded" ? ` (${t(`payments.refundStatus.${r.status}`)})` : ""}
-                          {r.reason ? ` · ${r.reason}` : ""}
+                          {r.reason ? ` • ${r.reason}` : ""}
                         </span>
                       ))}
                     </td>

@@ -184,7 +184,7 @@ export async function placeMarketplaceOrder(
     lines: input.lines,
     payment: null,
     delivery: false,
-    note: [`Spotifood B2B · ${buyer.name}`, input.note].filter(Boolean).join(" · ").slice(0, 500),
+    note: [`Spotifood B2B • ${buyer.name}`, input.note].filter(Boolean).join(" • ").slice(0, 500),
     idempotencyKey: input.idempotencyKey,
   });
   await db.insert(marketplaceOrders).values({

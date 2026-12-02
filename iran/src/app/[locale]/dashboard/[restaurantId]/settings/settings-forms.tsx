@@ -497,7 +497,7 @@ export function TaxRates({
           <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-2.5">
             <span className="min-w-0 flex-1 text-sm">
               <span className="font-medium">{r.name}</span>{" "}
-              <span className="text-fg-muted tabular-nums">· {fmt(r.rateBps)}</span>
+              <span className="text-fg-muted tabular-nums">• {fmt(r.rateBps)}</span>
             </span>
             {r.isDefault ? (
               <span className="kashi-btn bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent-text [--cut:5px]">

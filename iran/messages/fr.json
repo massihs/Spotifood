@@ -305,7 +305,9 @@
       "rate_limited": "Trop de tentatives. Réessayez dans quelques minutes.",
       "validation": "Merci de vérifier les champs du formulaire.",
       "password_too_short": "Le mot de passe doit contenir au moins 10 caractères.",
-      "unknown": "Une erreur est survenue. Réessayez."
+      "unknown": "Une erreur est survenue. Réessayez.",
+      "password_mismatch": "Les deux mots de passe ne sont pas identiques.",
+      "wrong_password": "Le mot de passe actuel est incorrect."
     },
     "staff": {
       "subtitle": "Connectez-vous avec votre compte d'équipe : vous arrivez directement sur l'écran « {job} ».",
@@ -324,6 +326,16 @@
       "admin": "Administration de la plateforme",
       "logout": "Se déconnecter",
       "loginLink": "Membre d'une équipe ? Espace équipe (spotifood.ir/pro)"
+    },
+    "changePassword": {
+      "title": "Changer le mot de passe",
+      "hint": "Les autres appareils connectés à ce compte seront déconnectés.",
+      "current": "Mot de passe actuel",
+      "new": "Nouveau mot de passe",
+      "confirm": "Confirmer le nouveau mot de passe",
+      "rule": "Au moins 10 caractères.",
+      "save": "Enregistrer",
+      "done": "Mot de passe modifié. Les autres appareils ont été déconnectés."
     }
   },
   "nav": {
@@ -448,7 +460,7 @@
     "seeAll": "Tout voir",
     "nextBookings": "Prochaines réservations",
     "noBookingsToday": "Plus de réservation aujourd'hui.",
-    "topProducts": "Meilleures ventes · 7 jours",
+    "topProducts": "Meilleures ventes • 7 jours",
     "noSales": "Pas encore de ventes cette semaine.",
     "soldN": "{n} vendus",
     "partyN": "{n} pers.",
@@ -598,7 +610,7 @@
       "primary": "Principal",
       "edit": "Modifier l'accès",
       "access": "Accès admin",
-      "limitedAdmin": "Admin · {count} sections",
+      "limitedAdmin": "Admin • {count} sections",
       "accessTitle": "Accès administrateur : {name}",
       "accessHint": "Ce que cette personne peut voir et faire dans l'administration Spotifood.",
       "modeNone": "Aucun accès",
@@ -625,9 +637,9 @@
     },
     "errors": {
       "title": "Erreurs serveur",
-      "subtitle": "{open} à traiter · alerte SMS {phone, select, on {activée} other {désactivée (variable ALERT_PHONE)}}",
+      "subtitle": "{open} à traiter • alerte SMS {phone, select, on {activée} other {désactivée (variable ALERT_PHONE)}}",
       "empty": "Aucune erreur enregistrée.",
-      "seen": "{count, plural, one {# fois} other {# fois}} · première {first} · dernière {last}",
+      "seen": "{count, plural, one {# fois} other {# fois}} • première {first} • dernière {last}",
       "resolved": "Traitée",
       "resolve": "Marquer traitée",
       "stack": "Détails techniques"
@@ -1027,7 +1039,7 @@
     "selected": "{count, plural, =0 {Aucune table sélectionnée} one {# table sélectionnée} other {# tables sélectionnées}}",
     "table": "TABLE",
     "scan": "Scannez pour commander",
-    "scanSub": "Menu · Commande · Paiement",
+    "scanSub": "Menu • Commande • Paiement",
     "back": "Retour aux tables",
     "qrDisabledNote": "QR désactivé — ne sera pas imprimé"
   },
@@ -1516,7 +1528,7 @@
     "unavailableBody": "Ce QR code n'est plus valide. Demandez de l'aide au personnel du restaurant.",
     "menuSoon": "Le menu de commande en ligne arrive très bientôt sur cette table.",
     "you": "Client {n}",
-    "seatOf": "Table {table} · {who}",
+    "seatOf": "Table {table} • {who}",
     "search": "Rechercher un plat, un ingrédient…",
     "noResults": "Aucun plat ne correspond à « {q} ».",
     "featured": "À la une",
@@ -1527,7 +1539,7 @@
     "pickExactly": "Choisissez {n} options",
     "pickUpTo": "{max, plural, one {Jusqu'à 1 choix} other {Jusqu'à # choix}}",
     "pickBetween": "Entre {min} et {max} choix",
-    "add": "Ajouter · {price}",
+    "add": "Ajouter • {price}",
     "added": "Ajouté au panier",
     "quantity": "Quantité",
     "decrease": "Retirer un",
@@ -1570,7 +1582,7 @@
     "categoriesNav": "Catégories du menu",
     "allCategories": "Toutes les catégories",
     "removeOne": "Un de moins : {name}",
-    "placeOrder": "Commander · {price}",
+    "placeOrder": "Commander • {price}",
     "orderNote": "Une remarque pour la cuisine ?",
     "orderNotePlaceholder": "Ex. allergie, servir les plats ensemble…",
     "orderPlaced": "Commande envoyée en cuisine !",
@@ -1670,7 +1682,7 @@
     "addMore": "Ajouter d'autres plats",
     "items": "{count, plural, one {# article} other {# articles}}",
     "discount": "-{pct} %",
-    "addToOrder": "Ajouter à la commande · {price}",
+    "addToOrder": "Ajouter à la commande • {price}",
     "removeItem": "Retirer {name}",
     "trackTitle": "Suivi de commande",
     "menuTab": "Carte",
@@ -1711,7 +1723,7 @@
     "couponHint": "Vous avez un code ?",
     "waitingConfirm": "Un serveur va valider votre table. Vous pouvez déjà parcourir le menu.",
     "tableRoom": "Chambre {label}",
-    "seatOfRoom": "Chambre {table} · {who}",
+    "seatOfRoom": "Chambre {table} • {who}",
     "tableBadgeRoom": "Chambre {table}",
     "roomService": "Room service",
     "roomServiceHint": "Votre commande est livrée dans votre chambre.",
@@ -1943,7 +1955,7 @@
     "max": "Choix maximum",
     "required": "Obligatoire",
     "optional": "Facultatif",
-    "rule": "{min, plural, =0 {Facultatif} other {Obligatoire}} · {max, plural, one {1 choix} other {jusqu'à # choix}}",
+    "rule": "{min, plural, =0 {Facultatif} other {Obligatoire}} • {max, plural, one {1 choix} other {jusqu'à # choix}}",
     "values": "Choix",
     "valueName": "Nom",
     "delta": "Supplément",
@@ -2122,7 +2134,7 @@
     },
     "partDone": "Votre partie est prête — en attente des autres postes",
     "stationNext": {
-      "preparing": "Commencer · {station}",
+      "preparing": "Commencer • {station}",
       "ready": "{station} prêt"
     },
     "focusOn": "Mode cuisine",
@@ -2153,7 +2165,7 @@
     "closeConfirm": "Libérer la table {label} ? Les clients devront rescanner le QR code.",
     "forceConfirm": "La table a encore des commandes en cours ou impayées. Libérer quand même ? (action enregistrée)",
     "closed": "Table {label} libérée.",
-    "summary": "{free} libres · {inProgress} en cours · {occupied} occupées",
+    "summary": "{free} libres • {inProgress} en cours • {occupied} occupées",
     "move": "Déplacer",
     "moveTo": "Déplacer vers…",
     "tableN": "Table {label}",
@@ -2171,19 +2183,19 @@
     "open": "Notifications ({count} non lues)",
     "types": {
       "order": {
-        "created": "Nouvelle commande {number} · Table {table}",
-        "ready": "Commande {number} prête · Table {table}",
-        "createdRoom": "Nouvelle commande {number} · Chambre {table}",
-        "readyRoom": "Commande {number} prête · Chambre {table}"
+        "created": "Nouvelle commande {number} • Table {table}",
+        "ready": "Commande {number} prête • Table {table}",
+        "createdRoom": "Nouvelle commande {number} • Chambre {table}",
+        "readyRoom": "Commande {number} prête • Chambre {table}"
       },
       "payment": {
-        "received": "Paiement reçu {amount} · Table {table}",
-        "requested": "Table {table} · Client {client} veut payer {amount} ({method, select, cash {espèces} card {carte} other {à table}})",
-        "needs_review": "Paiement à vérifier · Table {table}",
-        "receivedRoom": "Paiement reçu {amount} · Chambre {table}",
-        "requestedRoom": "Chambre {table} · Client {client} veut payer {amount} ({method, select, cash {espèces} card {carte} other {à table}})",
-        "needs_reviewRoom": "Paiement à vérifier · Chambre {table}",
-        "receivedOnline": "Paiement en ligne reçu {amount} · commande {number}"
+        "received": "Paiement reçu {amount} • Table {table}",
+        "requested": "Table {table} • Client {client} veut payer {amount} ({method, select, cash {espèces} card {carte} other {à table}})",
+        "needs_review": "Paiement à vérifier • Table {table}",
+        "receivedRoom": "Paiement reçu {amount} • Chambre {table}",
+        "requestedRoom": "Chambre {table} • Client {client} veut payer {amount} ({method, select, cash {espèces} card {carte} other {à table}})",
+        "needs_reviewRoom": "Paiement à vérifier • Chambre {table}",
+        "receivedOnline": "Paiement en ligne reçu {amount} • commande {number}"
       },
       "stock": {
         "low": "{name} est presque épuisé ({quantity} {unit})"
@@ -2193,11 +2205,11 @@
         "callRoom": "Chambre {table} : {kind, select, bill {addition} water {eau} waiter {serveur} housekeeping {ménage} towels {serviettes} reception {réception} other {{label}}}"
       },
       "reservation": {
-        "created": "Nouvelle réservation : {name} · {partySize} pers.",
+        "created": "Nouvelle réservation : {name} • {partySize} pers.",
         "cancelled": "Réservation annulée : {name}"
       },
       "feedback": {
-        "unhappy": "Client mécontent ({rating}/5) · commande {number}"
+        "unhappy": "Client mécontent ({rating}/5) • commande {number}"
       },
       "kpi": {
         "prep_slow": "Cuisine lente : {minutes} min en moyenne sur la dernière heure (objectif {goal} min)",
@@ -2214,14 +2226,14 @@
         "rise": "{name} a augmenté de {percent} % : {count} plat(s) dépassent l'objectif de coût matière"
       },
       "report": {
-        "daily": "Rapport du jour : {amount} · {count} commandes"
+        "daily": "Rapport du jour : {amount} • {count} commandes"
       },
       "marketplace": {
-        "order": "Nouvelle commande pro de {name} · {amount} (n° {number})"
+        "order": "Nouvelle commande pro de {name} • {amount} (n° {number})"
       },
       "station": {
-        "ready": "{name} prêt · commande {number} · table {table}",
-        "readyRoom": "{name} prêt · commande {number} · chambre {table}"
+        "ready": "{name} prêt • commande {number} • table {table}",
+        "readyRoom": "{name} prêt • commande {number} • chambre {table}"
       },
       "support": {
         "reply": "Le support a répondu : {name}"
@@ -2283,7 +2295,7 @@
     "confirmCollected": "Confirmer l'encaissement",
     "collect": "Encaisser",
     "collectTable": "Encaisser toute la table {label}",
-    "collectFor": "Encaisser · {name}",
+    "collectFor": "Encaisser • {name}",
     "collectedSoFar": "Déjà encaissé : {amount}",
     "onlineInProgress": "Paiement en ligne en cours : {amount}",
     "cancelPending": "Annuler",
@@ -2511,7 +2523,7 @@
       "upNext": "À suivre",
       "stations": "Stations",
       "noStations": "Aucune station à l'antenne pour l'instant.",
-      "stationMeta": "Radio · {count} titres",
+      "stationMeta": "Radio • {count} titres",
       "liveStation": "Station de radio en direct",
       "minutes": "{count} min",
       "titleCol": "Titre",
@@ -2583,7 +2595,7 @@
       "radioOff": "Radio coupée",
       "subscribers": "{count} abonnés",
       "subscriptions": "Abonnements",
-      "subscriptionsHint": "Activez l'abonnement (30 jours) une fois le paiement reçu. Hebdo : {weekly} · Mensuel : {monthly} par mois.",
+      "subscriptionsHint": "Activez l'abonnement (30 jours) une fois le paiement reçu. Hebdo : {weekly} • Mensuel : {monthly} par mois.",
       "pendingCount": "{count} en attente",
       "noSubscriptions": "Aucune demande pour l'instant.",
       "until": "jusqu'au {date}",
@@ -2665,7 +2677,7 @@
       "open": "Ouvrir la caisse",
       "float": "Fond de caisse",
       "openSince": "Caisse ouverte depuis {time}",
-      "salesLine": "Ventes : {sales} · espèces en caisse : {cash}",
+      "salesLine": "Ventes : {sales} • espèces en caisse : {cash}",
       "payIn": "Entrée",
       "payOut": "Sortie",
       "close": "Clôturer",
@@ -2693,14 +2705,14 @@
     "zone": "Zone de livraison",
     "deliveryNeedsPhone": "Saisissez le téléphone du client pour une livraison.",
     "deliveryFee": "Frais de livraison",
-    "accountInfo": "Dû : {balance} · crédit restant : {available}",
+    "accountInfo": "Dû : {balance} • crédit restant : {available}",
     "densityPhotos": "Avec photos",
     "densityCompact": "Compact",
     "tableNRoom": "Chambre {label}",
     "quickCash": "Espèces (compte juste)",
     "quickCard": "Carte (payé)",
     "quickCardTerminal": "Carte → terminal",
-    "keysHint": "Clavier : chiffres = quantité · Entrée = encaisser · Suppr = dernière ligne · / = recherche",
+    "keysHint": "Clavier : chiffres = quantité • Entrée = encaisser • Suppr = dernière ligne • / = recherche",
     "multiplierClear": "Effacer la quantité",
     "customerDisplay": "Ouvrir l'afficheur client (2e écran)",
     "sendToTerminal": "Envoyer au terminal",
@@ -2888,7 +2900,7 @@
     "newCampaign": "Envoyer un SMS aux clients",
     "people": "{count} personnes",
     "messagePlaceholder": "ex. -20 % ce week-end avec le code NOWRUZ",
-    "smsParts": "{chars} caractères · {parts} SMS",
+    "smsParts": "{chars} caractères • {parts} SMS",
     "send": "Envoyer",
     "sending": "Envoi…",
     "confirmSend": "Envoyer ce SMS à {count} personnes ?",
@@ -2940,7 +2952,7 @@
   },
   "reports": {
     "title": "Rapports & comptabilité",
-    "periodLabel": "{from} – {to} · {days} jours",
+    "periodLabel": "{from} – {to} • {days} jours",
     "exportCsv": "Exporter CSV",
     "presets": {
       "today": "Aujourd'hui",
@@ -2994,8 +3006,8 @@
     "channels": "Canaux de vente",
     "channel": {
       "qr": "Commande QR",
-      "pos_takeaway": "Caisse · à emporter",
-      "pos_table": "Caisse · sur table"
+      "pos_takeaway": "Caisse • à emporter",
+      "pos_table": "Caisse • sur table"
     },
     "providers": {
       "cash": "Espèces",
@@ -3244,7 +3256,7 @@
   },
   "branches": {
     "title": "Succursales",
-    "subtitle": "{count} établissements · vue groupe",
+    "subtitle": "{count} établissements • vue groupe",
     "newBranch": "Nouvelle succursale",
     "branchName": "Nom de la succursale",
     "branchNamePlaceholder": "ex. {name} – Centre",
@@ -3430,7 +3442,7 @@
       "editBooking": "Réservation",
       "call": "Appeler",
       "phone": "Mobile",
-      "known": "Client connu · {bookings, plural, one {# réservation} other {# réservations}}",
+      "known": "Client connu • {bookings, plural, one {# réservation} other {# réservations}}",
       "noShows": "{n, plural, one {# absence} other {# absences}}",
       "duration": "Durée",
       "minutes": "{n} min",
@@ -3494,7 +3506,7 @@
       "noShow": "Absent",
       "cancel": "Annuler la réservation",
       "cancelConfirm": "Annuler cette réservation ?",
-      "seatedSince": "Installé à {time} · {count} pers.",
+      "seatedSince": "Installé à {time} • {count} pers.",
       "free": "Libérer",
       "walkIn": "Client sans réservation",
       "walkInNamePlaceholder": "Nom (facultatif)",
@@ -3539,7 +3551,7 @@
     "tableReady": "Votre table est prête ! Vous pouvez venir.",
     "youAreNext": "Vous êtes le prochain",
     "ahead": "{count} avant vous",
-    "forPeople": "{count} pers. · {name}",
+    "forPeople": "{count} pers. • {name}",
     "status": {
       "pending": "En attente de confirmation",
       "confirmed": "Confirmée",
@@ -3942,7 +3954,7 @@
     "days": "{n} jours",
     "goal": "Objectif {n}",
     "chartCaption": "Calories par jour",
-    "avgOf": "Moyenne · {what}",
+    "avgOf": "Moyenne • {what}",
     "avgHint": "Moyenne sur {n, plural, =0 {aucun jour avec repas} one {# jour avec repas} other {# jours avec repas}}.",
     "favourites": "Vos plats préférés",
     "times": "{n, plural, one {# fois} other {# fois}}",
@@ -4077,7 +4089,7 @@
     "goal_gain": "Prendre du poids",
     "resultTitle": "Vos besoins par jour",
     "kcalPerDay": "kcal / jour",
-    "details": "Métabolisme de base {bmr} kcal · dépense {tdee} kcal · IMC {bmi}",
+    "details": "Métabolisme de base {bmr} kcal • dépense {tdee} kcal • IMC {bmi}",
     "fillAll": "Renseignez sexe, âge, poids et taille.",
     "save": "Enregistrer et voir mon bilan",
     "error": "Vérifiez les valeurs saisies.",
@@ -4218,7 +4230,7 @@
     "line": "Désignation",
     "amount": "Montant",
     "lineLabel": "Forfait {plan} — {months, plural, one {# mois} other {# mois}}",
-    "paidWith": "Payé par Zarinpal · référence {ref} · carte {card}",
+    "paidWith": "Payé par Zarinpal • référence {ref} • carte {card}",
     "paidManual": "Réglé auprès de Spotifood.",
     "limits": {
       "tables": "{count, plural, one {# table} other {Jusqu’à # tables}}",
@@ -4450,7 +4462,7 @@
     "payOnDelivery": "Paiement à la livraison.",
     "payAtPickup": "Paiement au retrait.",
     "belowMin": "Minimum de commande pour cette zone : {amount}",
-    "place": "Commander · {total}",
+    "place": "Commander • {total}",
     "statusTitle": "Commande {number}",
     "cancelled": "Cette commande a été annulée par le restaurant.",
     "call": "Appeler le restaurant",
@@ -4826,7 +4838,7 @@
       "received": "Reçu",
       "issued": "Émis",
       "party": "Tireur / bénéficiaire",
-      "ref": "Sayad · n° · banque",
+      "ref": "Sayad • n° • banque",
       "statusLabel": "Statut",
       "none": "Aucun chèque.",
       "hint": "Chaque changement de statut passe automatiquement l'écriture : encaissé → banque, rejeté → chèques impayés, chèque émis débité → banque.",
@@ -4881,7 +4893,7 @@
     "receivablesHint": "Ce que doivent les clients en compte (comptes clients et professionnels), par ancienneté : les règlements soldent d'abord les plus anciennes ventes.",
     "cashTitle": "Trésorerie par compte",
     "cashHint": "Caisse, banque, cartes et paiements en ligne : entrées, sorties et solde.",
-    "pack": "Dossier de l'expert-comptable (ZIP) · {from} → {to}",
+    "pack": "Dossier de l'expert-comptable (ZIP) • {from} → {to}",
     "packHint": "Journal, balance, TVA par mois et saison, liste des factures avec leur numéro fiscal : des fichiers CSV qu'Excel, Sepidar ou Hamkaran ouvrent tels quels."
   },
   "dateInput": {
@@ -4977,7 +4989,7 @@
     },
     "record": "Enregistrer le règlement",
     "balance": "Solde dû",
-    "limitTerms": "Plafond {limit} · {days} j",
+    "limitTerms": "Plafond {limit} • {days} j",
     "noAccount": "Paiement à la commande",
     "overdueDays": "retard de {days} j",
     "edit": "Modifier",
@@ -4988,11 +5000,11 @@
   "workspace": {
     "logout": "Se déconnecter",
     "hello": "Bonjour {name}",
-    "summary": "{venues, plural, one {# établissement} other {# établissements}} · {live, plural, =0 {aucune commande en cours} one {# commande en cours} other {# commandes en cours}}",
+    "summary": "{venues, plural, one {# établissement} other {# établissements}} • {live, plural, =0 {aucune commande en cours} one {# commande en cours} other {# commandes en cours}}",
     "teamSpace": "Espace équipe",
     "adminHint": "Restaurants, forfaits, utilisateurs et santé de la plateforme.",
     "noVenueHint": "Votre compte n'est rattaché à aucun établissement actif. Demandez à votre responsable de vous ajouter dans Équipe.",
-    "planTrial": "Essai {plan} · {days} j",
+    "planTrial": "Essai {plan} • {days} j",
     "planExpired": "{plan} expiré",
     "today": "CA du jour",
     "live": "En cours",
@@ -5014,7 +5026,7 @@
       "budgetHint": "au coût moyen d'achat",
       "runningOut": "En rupture bientôt",
       "runningOutHint": "avant {n} jours",
-      "printTitle": "Liste d'achats · {n} jours",
+      "printTitle": "Liste d'achats • {n} jours",
       "item": "Article",
       "inStock": "En stock",
       "perDay": "Par jour",
@@ -5156,7 +5168,7 @@
       "person": "Personne",
       "rate": "Taux horaire",
       "shifts": "{n} services",
-      "late": "{n} retard(s) · {min} min",
+      "late": "{n} retard(s) • {min} min",
       "missed": "{n} absence(s)",
       "onTime": "Ponctuel",
       "punctuality": "Ponctualité",
@@ -5183,7 +5195,7 @@
       "save": "Enregistrer"
     },
     "text": {
-      "title": "{name} · rapport du jour",
+      "title": "{name} • rapport du jour",
       "revenue": "Chiffre : {amount} ({orders} commandes)",
       "up": "▲ +{pct} % vs la semaine dernière",
       "down": "▼ −{pct} % vs la semaine dernière",
@@ -5221,7 +5233,7 @@
       "birthday": "Anniversaires (30 j)",
       "winback": "Clients relancés (30 j)",
       "new_dish": "Nouveaux plats (30 j)",
-      "line": "{sent} SMS · {guests} clients revenus · {orders} commandes dans les 7 jours"
+      "line": "{sent} SMS • {guests} clients revenus • {orders} commandes dans les 7 jours"
     },
     "hint": "Montants = commandes passées dans les 7 jours suivant un SMS. {known} clients ont une date d'anniversaire."
   },
@@ -5308,7 +5320,7 @@
       "accepted": "Acceptées",
       "failed": "Refusées"
     },
-    "export": "Exporter pour un prestataire (JSON) · {from} → {to}",
+    "export": "Exporter pour un prestataire (JSON) • {from} → {to}",
     "invoice": "Facture",
     "taxId": "Numéro fiscal",
     "state": "État",
@@ -5410,7 +5422,7 @@
     "inbox": "Boîte de réception",
     "inboxTitle": "Support",
     "inboxSubtitle": "Les questions des restaurants, en direct. Votre réponse s’affiche dans leur tableau de bord et leur cloche.",
-    "counts": "{open} ouvertes · {unread} non lues",
+    "counts": "{open} ouvertes • {unread} non lues",
     "filters": {
       "open": "Ouvertes",
       "pending": "En attente",

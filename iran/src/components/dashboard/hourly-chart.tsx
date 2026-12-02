@@ -70,7 +70,7 @@ export function HourlyChart({
             <div
               key={h}
               className="group relative flex h-full flex-1 flex-col items-center justify-end"
-              title={`${hourLabel(h)}:00 · ${todayLabel}: ${money(today[h] ?? 0)} · ${lastWeekLabel}: ${money(lastWeek[h] ?? 0)}`}
+              title={`${hourLabel(h)}:00 • ${todayLabel}: ${money(today[h] ?? 0)} • ${lastWeekLabel}: ${money(lastWeek[h] ?? 0)}`}
             >
               <div className="relative flex h-full w-full items-end justify-center">
                 <div

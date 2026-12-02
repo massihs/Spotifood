@@ -271,7 +271,7 @@ async function Ledger({ params, searchParams }: Props) {
                   <span className="min-w-0">
                     <span className="block truncate font-semibold">{c.name}</span>
                     <span className="block text-xs text-fg-muted tabular-nums">
-                      +{money(c.inflow)} · −{money(c.outflow)}
+                      +{money(c.inflow)} • −{money(c.outflow)}
                     </span>
                   </span>
                   <span className="font-bold tabular-nums">{signed(c.closing)}</span>
