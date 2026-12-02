@@ -7,7 +7,8 @@ import { setCover } from "@/server/modules/music/service";
 /** Super admin sets the artwork of a track or a station (multipart: file, kind=track|theme, id). */
 export async function POST(req: Request) {
   const session = await getCurrentSession();
-  if (!canAdmin(session?.user, "music", "manage")) return Response.json({ error: "forbidden" }, { status: 403 });
+  if (!canAdmin(session?.user, "music", "manage"))
+    return Response.json({ error: "forbidden" }, { status: 403 });
   if (Number(req.headers.get("content-length") ?? 0) > 8 * 1024 * 1024 + 64 * 1024)
     return Response.json({ error: "image_size" }, { status: 413 });
   try {
