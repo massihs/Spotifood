@@ -23,7 +23,9 @@ import {
   TrendingUp,
   UtensilsCrossed,
   Wallet,
+  Smartphone,
 } from "@/components/icons";
+import { PhoneSettings } from "@/components/dashboard/phone-settings";
 import { Suspense, type ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
@@ -365,6 +367,15 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
           </>
         }
       />
+
+      {/* Owners and admins: an unconfirmed mobile means a forgotten password cannot be recovered. */}
+      {!ctx.user.phoneVerifiedAt && (ctx.role === "owner" || ctx.role === "admin") ? (
+        <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-warning/30 bg-warning-soft px-4 py-3">
+          <Smartphone className="size-5 shrink-0 text-warning" aria-hidden="true" />
+          <p className="min-w-0 flex-1 text-sm">{t("verifyPhone")}</p>
+          <PhoneSettings phone={ctx.user.phone ?? null} verified={false} />
+        </div>
+      ) : null}
 
       {/* Shortcuts: one row, scrolls on phones */}
       <nav

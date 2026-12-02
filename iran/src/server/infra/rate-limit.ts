@@ -52,6 +52,10 @@ export const RATE_LIMITS = {
   dinerCode: { limit: 3, windowMs: 10 * 60_000 },
   dinerCodeIp: { limit: 10, windowMs: 60 * 60_000 },
   dinerVerify: { limit: 10, windowMs: 15 * 60_000 },
+  /** Pro accounts: SMS codes (confirm the number, reset the password), per number and per address. */
+  proCode: { limit: 3, windowMs: 10 * 60_000 },
+  proCodeIp: { limit: 10, windowMs: 60 * 60_000 },
+  proVerify: { limit: 10, windowMs: 15 * 60_000 },
   /** Games: the board pings every few seconds, plus the moves. */
   game: { limit: 150, windowMs: 60_000 },
   /** Bank account changes: a handful per hour is plenty, more looks like an attack. */

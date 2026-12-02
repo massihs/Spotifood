@@ -22,6 +22,9 @@ export const users = pgTable(
     passwordHash: text().notNull(),
     fullName: varchar({ length: 160 }).notNull(),
     locale: varchar({ length: 8 }),
+    /** Mobile number (Iran, 09…): password recovery by SMS once verified. */
+    phone: varchar({ length: 20 }),
+    phoneVerifiedAt: tstz(),
     isSuperAdmin: boolean().notNull().default(false),
     /** Limited platform admin: the /admin sections opened to this account (see lib/admin-sections). */
     adminSections: text()
@@ -33,7 +36,32 @@ export const users = pgTable(
     ...timestamps,
     ...softDelete,
   },
-  (t) => [uniqueIndex("users_email_lower_uq").on(sql`lower(${t.email})`)],
+  (t) => [
+    uniqueIndex("users_email_lower_uq").on(sql`lower(${t.email})`),
+    // A verified number identifies one account (password recovery by SMS).
+    uniqueIndex("users_phone_verified_uq")
+      .on(t.phone)
+      .where(sql`${t.phoneVerifiedAt} is not null and ${t.deletedAt} is null`),
+  ],
+);
+
+/** One-time SMS codes of pro accounts: confirm a mobile number, or reset the password. */
+export const userOtps = pgTable(
+  "user_otps",
+  {
+    id: pk(),
+    userId: uuid()
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    purpose: varchar({ length: 16 }).notNull(),
+    phone: varchar({ length: 20 }).notNull(),
+    codeHash: varchar({ length: 64 }).notNull(),
+    attempts: integer().notNull().default(0),
+    expiresAt: tstz().notNull(),
+    consumedAt: tstz(),
+    createdAt: timestamps.createdAt,
+  },
+  (t) => [index("user_otps_user_idx").on(t.userId, t.purpose, t.createdAt)],
 );
 
 export const authSessions = pgTable(

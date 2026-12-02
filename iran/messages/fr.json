@@ -307,7 +307,11 @@
       "password_too_short": "Le mot de passe doit contenir au moins 10 caractères.",
       "unknown": "Une erreur est survenue. Réessayez.",
       "password_mismatch": "Les deux mots de passe ne sont pas identiques.",
-      "wrong_password": "Le mot de passe actuel est incorrect."
+      "wrong_password": "Le mot de passe actuel est incorrect.",
+      "invalid_phone": "Numéro de mobile invalide (format 09xx xxx xxxx).",
+      "code_invalid": "Code incorrect.",
+      "code_expired": "Code expiré ou trop d'essais : demandez-en un nouveau.",
+      "phone_taken": "Ce numéro est déjà confirmé sur un autre compte."
     },
     "staff": {
       "subtitle": "Connectez-vous avec votre compte d'équipe : vous arrivez directement sur l'écran « {job} ».",
@@ -336,6 +340,35 @@
       "rule": "Au moins 10 caractères.",
       "save": "Enregistrer",
       "done": "Mot de passe modifié. Les autres appareils ont été déconnectés."
+    },
+    "phone": "Mobile",
+    "phoneHint": "Pour récupérer votre mot de passe par SMS.",
+    "forgot": {
+      "link": "Mot de passe oublié ?",
+      "title": "Mot de passe oublié",
+      "subtitle": "Recevez un code par SMS sur le mobile confirmé de votre compte, puis choisissez un nouveau mot de passe.",
+      "phone": "Numéro de mobile",
+      "phoneHint": "Le numéro confirmé dans votre compte.",
+      "send": "Recevoir le code",
+      "sent": "Si un compte utilise le {phone}, un code vient d'être envoyé par SMS.",
+      "code": "Code reçu par SMS",
+      "newPassword": "Nouveau mot de passe",
+      "rule": "Au moins 10 caractères.",
+      "reset": "Changer le mot de passe",
+      "again": "Changer de numéro / renvoyer un code",
+      "back": "Retour à la connexion"
+    },
+    "phoneSettings": {
+      "title": "Mobile",
+      "hint": "Sert à récupérer votre mot de passe par SMS.",
+      "unverified": "non confirmé",
+      "unverifiedLong": "Votre mobile n'est pas confirmé : sans lui, un mot de passe oublié ne peut pas être récupéré.",
+      "verified": "{phone} est confirmé.",
+      "phone": "Numéro de mobile",
+      "code": "Code envoyé au {phone}",
+      "send": "Envoyer un code",
+      "confirm": "Confirmer",
+      "done": "{phone} est confirmé. Vous pourrez récupérer votre mot de passe par SMS."
     }
   },
   "nav": {
@@ -565,7 +598,8 @@
         "stock": "Ingrédient ou fourniture",
         "member": "Inviter dans l'équipe"
       }
-    }
+    },
+    "verifyPhone": "Confirmez votre mobile : c'est lui qui permet de récupérer votre mot de passe en cas d'oubli."
   },
   "roles": {
     "owner": "Propriétaire",

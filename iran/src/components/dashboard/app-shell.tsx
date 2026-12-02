@@ -1,5 +1,6 @@
 import { LogOut } from "@/components/icons";
 import { ChangePassword } from "./change-password";
+import { PhoneSettings } from "./phone-settings";
 import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { logoutAction } from "@/app/[locale]/(auth)/actions";
@@ -38,7 +39,7 @@ export async function AppShell({
   footer?: ReactNode;
   /** Shown in the top bar on every breakpoint (notifications, live status). */
   headerExtra?: ReactNode;
-  user: { fullName: string; email: string };
+  user: { fullName: string; email: string; phone?: string | null; phoneVerifiedAt?: Date | null };
   children: ReactNode;
 }) {
   const t = await getTranslations();
@@ -85,6 +86,7 @@ export async function AppShell({
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <LanguageSwitcher />
         <ThemeToggle />
+        <PhoneSettings phone={user.phone ?? null} verified={!!user.phoneVerifiedAt} />
         <ChangePassword />
         <form action={logoutAction}>
           <button
@@ -113,6 +115,7 @@ export async function AppShell({
         <p className="truncate text-sm font-semibold">{user.fullName}</p>
         <p className="truncate text-xs text-fg-muted">{user.email}</p>
       </div>
+      <PhoneSettings phone={user.phone ?? null} verified={!!user.phoneVerifiedAt} compact />
       <ChangePassword compact />
       <form action={logoutAction}>
         <button

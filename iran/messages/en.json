@@ -307,7 +307,11 @@
       "password_too_short": "Password must be at least 10 characters.",
       "unknown": "Something went wrong. Please try again.",
       "password_mismatch": "The two passwords do not match.",
-      "wrong_password": "The current password is incorrect."
+      "wrong_password": "The current password is incorrect.",
+      "invalid_phone": "Invalid mobile number (format 09xx xxx xxxx).",
+      "code_invalid": "Wrong code.",
+      "code_expired": "Code expired or too many tries: ask for a new one.",
+      "phone_taken": "This number is already confirmed on another account."
     },
     "staff": {
       "subtitle": "Sign in with your team account: you land straight on the “{job}” screen.",
@@ -336,6 +340,35 @@
       "rule": "At least 10 characters.",
       "save": "Save",
       "done": "Password changed. Other devices have been signed out."
+    },
+    "phone": "Mobile",
+    "phoneHint": "To recover your password by SMS.",
+    "forgot": {
+      "link": "Forgot password?",
+      "title": "Forgot password",
+      "subtitle": "Get a code by SMS on your account's confirmed mobile, then choose a new password.",
+      "phone": "Mobile number",
+      "phoneHint": "The number confirmed in your account.",
+      "send": "Get the code",
+      "sent": "If an account uses {phone}, a code has just been sent by SMS.",
+      "code": "Code received by SMS",
+      "newPassword": "New password",
+      "rule": "At least 10 characters.",
+      "reset": "Change password",
+      "again": "Change number / resend a code",
+      "back": "Back to sign in"
+    },
+    "phoneSettings": {
+      "title": "Mobile",
+      "hint": "Used to recover your password by SMS.",
+      "unverified": "not confirmed",
+      "unverifiedLong": "Your mobile is not confirmed: without it, a forgotten password cannot be recovered.",
+      "verified": "{phone} is confirmed.",
+      "phone": "Mobile number",
+      "code": "Code sent to {phone}",
+      "send": "Send a code",
+      "confirm": "Confirm",
+      "done": "{phone} is confirmed. You can recover your password by SMS."
     }
   },
   "nav": {
@@ -565,7 +598,8 @@
         "stock": "Ingredient or supply",
         "member": "Invite to the team"
       }
-    }
+    },
+    "verifyPhone": "Confirm your mobile: it is how you recover your password if you forget it."
   },
   "roles": {
     "owner": "Owner",

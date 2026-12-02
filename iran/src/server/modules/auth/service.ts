@@ -32,7 +32,7 @@ export async function registerOwner(db: Database, input: SignupInput, meta: { ip
 
       const [user] = await tx
         .insert(users)
-        .values({ email: input.email, passwordHash, fullName: input.fullName })
+        .values({ email: input.email, passwordHash, fullName: input.fullName, phone: input.phone ?? null })
         .returning();
 
       const org = await createOrganization(tx, {

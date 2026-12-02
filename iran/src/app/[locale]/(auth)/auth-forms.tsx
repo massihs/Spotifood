@@ -1,5 +1,6 @@
 "use client";
 
+import { Link } from "@/i18n/navigation";
 import { KindPicker } from "@/components/kind-picker";
 import { isRestaurantKind } from "@/lib/restaurant-kind";
 import { useTranslations } from "next-intl";
@@ -44,6 +45,11 @@ export function LoginForm({ next: fixedNext }: { next?: string } = {}) {
         defaultValue={state.values?.email}
       />
       <Field label={t("password")} name="password" type="password" autoComplete="current-password" required />
+      <p className="-mt-2 text-end text-sm">
+        <Link href="/forgot" className="font-medium text-fg-muted hover:text-fg hover:underline">
+          {t("forgot.link")}
+        </Link>
+      </p>
       <Button type="submit" size="lg" className="w-full" disabled={pending}>
         {pending ? "…" : t("loginSubmit")}
       </Button>
@@ -91,6 +97,19 @@ export function SignupForm() {
         required
         defaultValue={state.values?.email}
         error={err("email")}
+      />
+      <Field
+        label={t("phone")}
+        name="phone"
+        type="tel"
+        autoComplete="tel"
+        inputMode="tel"
+        dir="ltr"
+        placeholder="09xx xxx xxxx"
+        required
+        hint={t("phoneHint")}
+        defaultValue={state.values?.phone}
+        error={err("phone")}
       />
       <Field
         label={t("password")}

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { normalizeIranMobile } from "@/lib/phone";
 import { OFFERED_KINDS } from "@/lib/restaurant-kind";
 import { PASSWORD_MIN_LENGTH } from "@/server/auth/password";
 
@@ -12,6 +13,17 @@ export const signupSchema = z.object({
   password: passwordSchema,
   restaurantName: z.string().trim().min(2).max(160),
   kind: z.enum(OFFERED_KINDS).default("restaurant"),
+  /** Mobile (09…), confirmed later by SMS: it is how a forgotten password is recovered. */
+  phone: z
+    .string()
+    .trim()
+    .optional()
+    .transform((v, ctx) => {
+      if (!v) return undefined;
+      const n = normalizeIranMobile(v);
+      if (!n) ctx.addIssue({ code: "custom", message: "invalid_phone" });
+      return n ?? undefined;
+    }),
 });
 export type SignupInput = z.input<typeof signupSchema>;
 

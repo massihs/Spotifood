@@ -13,6 +13,9 @@ export type SessionUser = {
   fullName: string;
   locale: string | null;
   isSuperAdmin: boolean;
+  /** Mobile number and whether it was confirmed by SMS (password recovery). */
+  phone?: string | null;
+  phoneVerifiedAt?: Date | null;
   /** Sections of /admin opened to a limited admin (empty for everyone else). */
   adminSections?: string[];
 };
@@ -60,6 +63,8 @@ export async function validateAuthSession(
         fullName: users.fullName,
         locale: users.locale,
         isSuperAdmin: users.isSuperAdmin,
+        phone: users.phone,
+        phoneVerifiedAt: users.phoneVerifiedAt,
         adminSections: users.adminSections,
         status: users.status,
         deletedAt: users.deletedAt,

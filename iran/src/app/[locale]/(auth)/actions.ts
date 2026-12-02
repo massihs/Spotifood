@@ -9,6 +9,12 @@ import { z } from "zod";
 import { db } from "@/server/db/client";
 import { endSession, getCurrentSession, requestMeta, startSession } from "@/server/auth/current";
 import { revokeOtherUserSessions } from "@/server/auth/sessions";
+import {
+  confirmPhone,
+  requestPasswordReset,
+  requestPhoneVerification,
+  resetPasswordWithCode,
+} from "@/server/modules/auth/phone";
 import { recordAudit } from "@/server/audit";
 import { isAppError } from "@/server/errors";
 import { enforceRateLimit } from "@/server/infra/rate-limit";
@@ -26,7 +32,9 @@ function fieldErrors(error: z.ZodError): Record<string, string> {
   const out: Record<string, string> = {};
   for (const issue of error.issues) {
     const key = String(issue.path[0] ?? "form");
-    out[key] ??= issue.message === "password_too_short" ? "password_too_short" : "validation";
+    out[key] ??= ["password_too_short", "invalid_phone"].includes(issue.message)
+      ? issue.message
+      : "validation";
   }
   return out;
 }
@@ -78,6 +86,7 @@ export async function signupAction(_prev: AuthFormState, formData: FormData): Pr
     password: String(formData.get("password") ?? ""),
     restaurantName: String(formData.get("restaurantName") ?? ""),
     kind: String(formData.get("kind") ?? "restaurant"),
+    phone: String(formData.get("phone") ?? ""),
   };
   const { password: _pw, ...safeValues } = raw;
   const parsed = signupSchema.safeParse(raw);
@@ -136,4 +145,65 @@ export async function logoutAction() {
 export async function proLogoutAction() {
   await endSession();
   redirect({ href: "/pro", locale: await getLocale() });
+}
+
+/** SMS flows answer with an error code (translated by the client) or ok. */
+export type CodeResult = { ok: true; phone?: string } | { ok: false; error: string };
+
+async function codeStep(run: () => Promise<{ phone?: string } | void>): Promise<CodeResult> {
+  try {
+    const r = await run();
+    return { ok: true, ...(r ?? {}) };
+  } catch (e) {
+    if (isAppError(e)) {
+      if (e.code === "RATE_LIMITED") return { ok: false, error: "rate_limited" };
+      if (["invalid_phone", "code_invalid", "code_expired", "phone_taken"].includes(e.message))
+        return { ok: false, error: e.message };
+    }
+    console.error("[sms-code]", e);
+    return { ok: false, error: "unknown" };
+  }
+}
+
+/** Pro account: send a code to confirm this mobile number. */
+export async function sendPhoneCodeAction(phone: string): Promise<CodeResult> {
+  const session = await getCurrentSession();
+  if (!session) return { ok: false, error: "unknown" };
+  const { ip } = await requestMeta();
+  return codeStep(() => requestPhoneVerification(db, session.user.id, phone, { ip }));
+}
+
+export async function confirmPhoneAction(phone: string, code: string): Promise<CodeResult> {
+  const session = await getCurrentSession();
+  if (!session) return { ok: false, error: "unknown" };
+  const { ip } = await requestMeta();
+  const res = await codeStep(() => confirmPhone(db, session.user.id, phone, code));
+  if (res.ok) await recordAudit(db, { action: "auth.phone_verified", actorUserId: session.user.id, ip });
+  return res;
+}
+
+/** Forgotten password: a code by SMS to the account's verified number. */
+export async function forgotPasswordAction(phone: string): Promise<CodeResult> {
+  const { ip } = await requestMeta();
+  return codeStep(() => requestPasswordReset(db, phone, { ip }));
+}
+
+/** Forgotten password: right code → new password, signed in on this device. */
+export async function resetPasswordAction(
+  phone: string,
+  code: string,
+  password: string,
+): Promise<CodeResult> {
+  const parsed = passwordSchema.safeParse(password);
+  if (!parsed.success) return { ok: false, error: "password_too_short" };
+  const { ip } = await requestMeta();
+  let userId: string | null = null;
+  const res = await codeStep(async () => {
+    userId = (await resetPasswordWithCode(db, phone, code, parsed.data)).userId;
+  });
+  if (res.ok && userId) {
+    await startSession(userId);
+    await recordAudit(db, { action: "auth.password_reset_sms", actorUserId: userId, ip });
+  }
+  return res;
 }
