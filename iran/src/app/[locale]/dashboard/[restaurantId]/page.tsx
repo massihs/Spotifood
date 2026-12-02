@@ -273,7 +273,9 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         Icon: Shirt,
         tone: "violet" as Tone,
       },
-    on("pos") &&
+    // Already the page's main button, except for a hotel (whose main button is the requests).
+    hotel &&
+      on("pos") &&
       can(ctx, "orders.create") && {
         href: `${base}/pos`,
         label: t("quickActions.pos"),
