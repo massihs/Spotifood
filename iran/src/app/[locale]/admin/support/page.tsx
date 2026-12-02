@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { LiveProvider } from "@/components/realtime/live";
 import { SupportInbox } from "@/components/support/support-inbox";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requireAdmin } from "@/server/auth/current";
 
 export default function AdminSupportPage() {
   return (
@@ -14,7 +14,7 @@ export default function AdminSupportPage() {
 }
 
 async function Support() {
-  await requireSuperAdmin();
+  await requireAdmin("support");
   const t = await getTranslations("support");
   return (
     <LiveProvider url="/api/v1/realtime/support">

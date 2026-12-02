@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { HelpEditor } from "@/components/support/help-editor";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requireAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listAllArticles } from "@/server/modules/support/help";
 import { listCannedReplies } from "@/server/modules/support/service";
@@ -16,7 +16,7 @@ export default function AdminHelpPage() {
 }
 
 async function Help() {
-  await requireSuperAdmin();
+  await requireAdmin("help");
   const [t, articles, canned] = await Promise.all([
     getTranslations("support"),
     listAllArticles(db),

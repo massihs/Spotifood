@@ -1,0 +1,152 @@
+"use client";
+
+import { useState, useTransition } from "react";
+import { useTranslations } from "next-intl";
+import { Button } from "@/components/ui/button";
+import { Dialog, useDialog } from "@/components/ui/dialog";
+import { Checkbox } from "@/components/ui/form";
+import { cn } from "@/lib/cn";
+import { ADMIN_SECTIONS, type AdminSection } from "@/lib/admin-sections";
+import { setAdminAccessAction } from "../actions";
+
+type Mode = "none" | "full" | "limited";
+
+const NAV_KEY: Record<AdminSection, string> = {
+  overview: "adminOverview",
+  support: "adminSupport",
+  restaurants: "adminRestaurants",
+  users: "adminUsers",
+  music: "adminMusic",
+  plans: "adminPlans",
+  payouts: "adminPayouts",
+  audience: "adminAudience",
+  errors: "adminErrors",
+  help: "adminHelp",
+};
+
+/** Button + dialog: no access, full super admin, or a limited admin with chosen sections. */
+export function AdminAccess({
+  userId,
+  name,
+  isSuperAdmin,
+  sections,
+}: {
+  userId: string;
+  name: string;
+  isSuperAdmin: boolean;
+  sections: string[];
+}) {
+  const t = useTranslations("admin.users");
+  const current: Mode = isSuperAdmin ? "full" : sections.length ? "limited" : "none";
+  // The dialog sits inside a right-aligned table cell: reset the text alignment for its content.
+  return (
+    <div className="inline-block text-start">
+      <Dialog
+        title={t("accessTitle", { name })}
+        description={t("accessHint")}
+        trigger={(open) => (
+          <Button type="button" size="sm" variant={current === "none" ? "secondary" : "ghost"} onClick={open}>
+            {current === "none" ? t("grant") : t("edit")}
+          </Button>
+        )}
+      >
+        <AccessForm userId={userId} current={current} sections={sections} />
+      </Dialog>
+    </div>
+  );
+}
+
+function AccessForm({ userId, current, sections }: { userId: string; current: Mode; sections: string[] }) {
+  const t = useTranslations("admin.users");
+  const tn = useTranslations("nav");
+  const dialog = useDialog();
+  const [mode, setMode] = useState<Mode>(current);
+  const [picked, setPicked] = useState<Set<string>>(new Set(sections));
+  const [error, setError] = useState<string | null>(null);
+  const [pending, start] = useTransition();
+
+  const modes: { id: Mode; label: string; hint: string }[] = [
+    { id: "none", label: t("modeNone"), hint: t("modeNoneHint") },
+    { id: "limited", label: t("modeLimited"), hint: t("modeLimitedHint") },
+    { id: "full", label: t("modeFull"), hint: t("modeFullHint") },
+  ];
+
+  return (
+    <form
+      className="space-y-5 px-5 py-5 sm:px-6"
+      action={(fd) => {
+        if (mode === "full" && current !== "full" && !window.confirm(t("fullConfirm"))) return;
+        setError(null);
+        start(async () => {
+          const res = await setAdminAccessAction(fd);
+          if (res.ok) dialog?.close();
+          else setError(t(`errors.${res.error}`));
+        });
+      }}
+    >
+      <input type="hidden" name="userId" value={userId} />
+      <input type="hidden" name="mode" value={mode} />
+      <fieldset className="grid gap-2">
+        <legend className="sr-only">{t("accessTitle", { name: "" })}</legend>
+        {modes.map((m) => (
+          <label
+            key={m.id}
+            className={cn(
+              "flex cursor-pointer items-start gap-3 rounded-xl border p-3 text-sm",
+              mode === m.id ? "border-accent bg-accent/5" : "border-border hover:bg-surface-2",
+            )}
+          >
+            <input
+              type="radio"
+              name="modeChoice"
+              className="mt-0.5 size-4 accent-[var(--ink)]"
+              checked={mode === m.id}
+              onChange={() => setMode(m.id)}
+            />
+            <span>
+              <span className="block font-semibold">{m.label}</span>
+              <span className="block text-fg-muted">{m.hint}</span>
+            </span>
+          </label>
+        ))}
+      </fieldset>
+
+      {mode === "limited" ? (
+        <fieldset>
+          <legend className="mb-2 text-sm font-medium">{t("sectionsTitle")}</legend>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            {ADMIN_SECTIONS.map((s) => (
+              <Checkbox
+                key={s}
+                name="sections"
+                value={s}
+                label={tn(NAV_KEY[s])}
+                checked={picked.has(s)}
+                onChange={(e) =>
+                  setPicked((prev) => {
+                    const next = new Set(prev);
+                    if (e.target.checked) next.add(s);
+                    else next.delete(s);
+                    return next;
+                  })
+                }
+              />
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-fg-muted">{t("sectionsNote")}</p>
+        </fieldset>
+      ) : null}
+
+      {error ? (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      ) : null}
+      <div className="flex justify-end gap-2">
+        <Button type="submit" disabled={pending || (mode === "limited" && picked.size === 0)}>
+          {t("save")}
+        </Button>
+      </div>
+    </form>
+  );
+}

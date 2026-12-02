@@ -1,5 +1,6 @@
 "use server";
 
+import { adminHome, isAnyAdmin } from "@/lib/admin-sections";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { db } from "@/server/db/client";
@@ -59,7 +60,7 @@ export async function loginAction(_prev: AuthFormState, formData: FormData): Pro
 
   await startSession(user.id);
   await recordAudit(db, { action: "auth.login", actorUserId: user.id, ip });
-  redirect(safeNext(formData.get("next")) ?? (user.isSuperAdmin ? "/admin" : "/dashboard"));
+  redirect(safeNext(formData.get("next")) ?? (isAnyAdmin(user) ? adminHome(user) : "/dashboard"));
 }
 
 export async function signupAction(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {

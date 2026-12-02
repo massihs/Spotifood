@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { adminHome, isAnyAdmin } from "@/lib/admin-sections";
 import { Suspense } from "react";
 import { ArrowLeft, Briefcase, LogOut } from "@/components/icons";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
@@ -57,7 +58,7 @@ async function Pro() {
 
   const spaces = (await staffSpaces(db, user)).filter((s) => !s.suspended);
   // One venue: straight to their own screen.
-  if (spaces.length === 1 && !user.isSuperAdmin)
+  if (spaces.length === 1 && !isAnyAdmin(user))
     redirect({ href: spaces[0]!.href, locale: await getLocale() });
   const tj = await getTranslations("team.jobs");
   const tn = await getTranslations("nav");
@@ -115,9 +116,9 @@ async function Pro() {
           {t("noVenue", { email: user.email })}
         </p>
       )}
-      {user.isSuperAdmin ? (
+      {isAnyAdmin(user) ? (
         <p className="mt-4 text-center text-sm">
-          <Link href="/admin" className="font-medium text-accent-text hover:underline">
+          <Link href={adminHome(user)} className="font-medium text-accent-text hover:underline">
             {t("admin")}
           </Link>
         </p>

@@ -1,4 +1,5 @@
 import { and, desc, eq, inArray, sql } from "drizzle-orm";
+import { canAdmin } from "@/lib/admin-sections";
 import { z } from "zod";
 import type { Database, DbOrTx } from "@/server/db/client";
 import {
@@ -63,7 +64,7 @@ export async function setPlatformPayments(
   admin: SessionUser,
   raw: z.input<typeof platformPaymentsSchema>,
 ) {
-  if (!admin.isSuperAdmin) throw forbidden();
+  if (!canAdmin(admin, "payouts")) throw forbidden();
   const value = platformPaymentsSchema.parse(raw);
   await db.transaction(async (tx) => {
     await tx
@@ -290,7 +291,7 @@ export async function getRestaurantPayouts(db: Database, ctx: RestaurantContext)
 
 /** Super admin: every restaurant Spotifood collects for, with its account to pay. */
 export async function listPayoutBalances(db: Database, admin: SessionUser) {
-  if (!admin.isSuperAdmin) throw forbidden();
+  if (!canAdmin(admin, "payouts")) throw forbidden();
   const balances = await ledger(db);
   const accounts = await db
     .select({
@@ -347,7 +348,7 @@ export const payoutSchema = z.object({
 
 /** Records a bank transfer the platform admin made to a restaurant. */
 export async function recordPayout(db: Database, admin: SessionUser, raw: z.input<typeof payoutSchema>) {
-  if (!admin.isSuperAdmin) throw forbidden();
+  if (!canAdmin(admin, "payouts")) throw forbidden();
   const input = payoutSchema.parse(raw);
   return db.transaction(async (tx) => {
     // One transfer at a time per restaurant, so two admins never pay the same balance twice.
@@ -389,7 +390,7 @@ export async function recordPayout(db: Database, admin: SessionUser, raw: z.inpu
 }
 
 export async function listRecentPayouts(db: Database, admin: SessionUser, limit = 20) {
-  if (!admin.isSuperAdmin) throw forbidden();
+  if (!canAdmin(admin, "payouts")) throw forbidden();
   return db
     .select({
       id: payouts.id,

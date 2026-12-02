@@ -91,6 +91,7 @@ export async function listUsersForAdmin(
       email: users.email,
       fullName: users.fullName,
       isSuperAdmin: users.isSuperAdmin,
+      adminSections: users.adminSections,
       status: users.status,
       lastLoginAt: users.lastLoginAt,
       createdAt: users.createdAt,

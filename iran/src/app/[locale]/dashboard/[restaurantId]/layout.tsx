@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { adminHome, isAnyAdmin } from "@/lib/admin-sections";
 import { sectionFilterOf } from "@/server/modules/team/sections";
 import { getTranslations } from "next-intl/server";
 import { AppShell, ShellSkeleton } from "@/components/dashboard/app-shell";
@@ -508,9 +509,9 @@ async function RestaurantShell({
         headerExtra={
           <>
             {/* Super admins reach the platform admin from every page, not only the sidebar's end. */}
-            {ctx.user.isSuperAdmin ? (
+            {isAnyAdmin(ctx.user) ? (
               <Link
-                href="/admin"
+                href={adminHome(ctx.user)}
                 title={t("nav.admin")}
                 aria-label={t("nav.admin")}
                 className="kashi-tile grid size-10 place-items-center bg-ink text-ink-fg hover:opacity-90 dark:bg-surface-2 dark:text-fg dark:ring-1 dark:ring-border"
@@ -579,9 +580,9 @@ async function RestaurantShell({
                 </div>
               </div>
             ) : null}
-            {ctx.user.isSuperAdmin ? (
+            {isAnyAdmin(ctx.user) ? (
               <Link
-                href="/admin"
+                href={adminHome(ctx.user)}
                 className="flex h-10 items-center gap-3 rounded-lg px-3 text-sm text-fg-muted hover:bg-surface-2 hover:text-fg"
               >
                 <Shield className="size-4" aria-hidden="true" />

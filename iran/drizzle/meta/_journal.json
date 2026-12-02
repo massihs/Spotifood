@@ -393,6 +393,13 @@
       "when": 1795615868186,
       "tag": "0055_support",
       "breakpoints": true
+    },
+    {
+      "idx": 56,
+      "version": "7",
+      "when": 1796171063596,
+      "tag": "0056_admin_sections",
+      "breakpoints": true
     }
   ]
 }

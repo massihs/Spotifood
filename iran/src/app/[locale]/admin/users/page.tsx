@@ -4,10 +4,10 @@ import { PageHeader } from "@/components/dashboard/app-shell";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requireAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listUsersForAdmin } from "@/server/modules/admin/service";
-import { SuperAdminToggle } from "./super-admin-toggle";
+import { AdminAccess } from "./admin-access";
 
 export default function AdminUsersPage({ searchParams }: PageProps<"/[locale]/admin/users">) {
   return (
@@ -22,7 +22,7 @@ async function UsersTable({
 }: {
   searchParams: PageProps<"/[locale]/admin/users">["searchParams"];
 }) {
-  const me = await requireSuperAdmin();
+  const me = await requireAdmin("users");
   const primary = (process.env.SEED_SUPERADMIN_EMAIL ?? "admin@spotifood.local").toLowerCase();
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
@@ -53,7 +53,9 @@ async function UsersTable({
               <th className="px-5 py-3 text-end font-medium">{t("users.restaurants")}</th>
               <th className="px-5 py-3 text-start font-medium">{t("users.lastLogin")}</th>
               <th className="px-5 py-3 text-start font-medium">{tc("status")}</th>
-              <th className="px-5 py-3 text-end font-medium">{t("users.superAdmin")}</th>
+              {me.isSuperAdmin ? (
+                <th className="px-5 py-3 text-end font-medium">{t("users.access")}</th>
+              ) : null}
             </tr>
           </thead>
           <tbody className="divide-y divide-border">
@@ -62,7 +64,13 @@ async function UsersTable({
                 <td className="px-5 py-3">
                   <p className="font-medium">
                     {u.fullName}{" "}
-                    {u.isSuperAdmin ? <Badge tone="accent">{t("users.superAdmin")}</Badge> : null}
+                    {u.isSuperAdmin ? (
+                      <Badge tone="accent">{t("users.superAdmin")}</Badge>
+                    ) : u.adminSections.length ? (
+                      <Badge tone="neutral">
+                        {t("users.limitedAdmin", { count: u.adminSections.length })}
+                      </Badge>
+                    ) : null}
                   </p>
                   <p className="text-xs text-fg-subtle">{u.email}</p>
                 </td>
@@ -77,15 +85,22 @@ async function UsersTable({
                     {t(`status.${u.status}`)}
                   </Badge>
                 </td>
-                <td className="px-5 py-3 text-end">
-                  {u.id === me.id ? (
-                    <span className="text-xs text-fg-subtle">{t("users.you")}</span>
-                  ) : u.isSuperAdmin && u.email.toLowerCase() === primary ? (
-                    <span className="text-xs text-fg-subtle">{t("users.primary")}</span>
-                  ) : u.isSuperAdmin || u.status === "active" ? (
-                    <SuperAdminToggle userId={u.id} name={u.fullName} isSuperAdmin={u.isSuperAdmin} />
-                  ) : null}
-                </td>
+                {me.isSuperAdmin ? (
+                  <td className="px-5 py-3 text-end">
+                    {u.id === me.id ? (
+                      <span className="text-xs text-fg-subtle">{t("users.you")}</span>
+                    ) : u.isSuperAdmin && u.email.toLowerCase() === primary ? (
+                      <span className="text-xs text-fg-subtle">{t("users.primary")}</span>
+                    ) : u.isSuperAdmin || u.adminSections.length || u.status === "active" ? (
+                      <AdminAccess
+                        userId={u.id}
+                        name={u.fullName}
+                        isSuperAdmin={u.isSuperAdmin}
+                        sections={u.adminSections}
+                      />
+                    ) : null}
+                  </td>
+                ) : null}
               </tr>
             ))}
           </tbody>

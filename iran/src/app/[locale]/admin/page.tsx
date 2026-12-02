@@ -9,17 +9,18 @@ import {
   Users,
   Wallet,
 } from "@/components/icons";
+import { adminHome, canAdmin } from "@/lib/admin-sections";
 import { edition } from "@/config/edition";
 import { formatMoney } from "@/lib/money";
 import { Suspense } from "react";
 import { getTranslations, getLocale } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requireAnyAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { getGrowthMetrics, getPlatformStats } from "@/server/modules/admin/service";
 import { DayBars, lastDays } from "@/components/dashboard/day-bars";
-import { Link } from "@/i18n/navigation";
+import { Link, redirect } from "@/i18n/navigation";
 import { getFormatter } from "next-intl/server";
 
 export default function AdminOverviewPage() {
@@ -31,7 +32,8 @@ export default function AdminOverviewPage() {
 }
 
 async function AdminOverview() {
-  await requireSuperAdmin();
+  const me = await requireAnyAdmin();
+  if (!canAdmin(me, "overview")) redirect({ href: adminHome(me), locale: await getLocale() });
   const [t, stats, growth, format] = await Promise.all([
     getTranslations("admin"),
     getPlatformStats(db),

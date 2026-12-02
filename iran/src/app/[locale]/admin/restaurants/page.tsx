@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { canAdmin } from "@/lib/admin-sections";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { Card } from "@/components/ui/card";
@@ -6,7 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requireAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { listRestaurantsForAdmin } from "@/server/modules/admin/service";
 import { endOfferAction, grantPlanAction, offerPlanAction, setRestaurantStatusAction } from "../actions";
@@ -33,7 +34,8 @@ async function RestaurantsTable({
 }: {
   searchParams: PageProps<"/[locale]/admin/restaurants">["searchParams"];
 }) {
-  await requireSuperAdmin();
+  const me = await requireAdmin("restaurants");
+  const billing = canAdmin(me, "plans");
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
   const status = sp.status === "active" || sp.status === "suspended" ? sp.status : undefined;
@@ -125,106 +127,112 @@ async function RestaurantsTable({
                     {offers.get(r.organizationId)!.note ? (
                       <span className="text-xs opacity-80">· {offers.get(r.organizationId)!.note}</span>
                     ) : null}
-                    <form action={endOfferAction} className="ms-auto">
-                      <input type="hidden" name="restaurantId" value={r.id} />
-                      <Button type="submit" size="sm" variant="ghost">
-                        {t("plans.offerEnd")}
-                      </Button>
-                    </form>
+                    {billing ? (
+                      <form action={endOfferAction} className="ms-auto">
+                        <input type="hidden" name="restaurantId" value={r.id} />
+                        <Button type="submit" size="sm" variant="ghost">
+                          {t("plans.offerEnd")}
+                        </Button>
+                      </form>
+                    ) : null}
                   </div>
                 ) : null}
-                <details className="rounded-xl bg-surface-2 p-3 text-sm">
-                  <summary className="cursor-pointer font-medium">{t("plans.offer")}</summary>
-                  <p className="mt-2 text-xs text-fg-muted">{t("plans.offerHint")}</p>
-                  <form action={offerPlanAction} className="mt-3 grid gap-2 sm:grid-cols-2">
-                    <input type="hidden" name="restaurantId" value={r.id} />
-                    <select
-                      name="planCode"
-                      defaultValue={plans.find((p) => p.code !== "free")?.code}
-                      className="h-10 rounded-lg border border-border bg-surface px-2 sm:col-span-2"
-                      aria-label={t("plans.title")}
-                    >
-                      {plans.map((p) => (
-                        <option key={p.id} value={p.code}>
-                          {p.name}
-                        </option>
-                      ))}
-                    </select>
-                    <Input
-                      name="amount"
-                      type="number"
-                      min={1}
-                      max={3650}
-                      defaultValue="1"
-                      className="h-10"
-                      aria-label={t("plans.offerAmount")}
-                    />
-                    <select
-                      name="unit"
-                      defaultValue="months"
-                      className="h-10 rounded-lg border border-border bg-surface px-2"
-                      aria-label={t("plans.months")}
-                    >
-                      {(["days", "weeks", "months", "until", "forever"] as const).map((u) => (
-                        <option key={u} value={u}>
-                          {t(`plans.unit.${u}`)}
-                        </option>
-                      ))}
-                    </select>
-                    <label className="text-xs text-fg-muted sm:col-span-2">
-                      {t("plans.offerUntil")}
-                      <DateInput name="until" defaultValue={inMonth} className="mt-1" />
-                    </label>
-                    <Input
-                      name="note"
-                      maxLength={200}
-                      placeholder={t("plans.offerNote")}
-                      className="h-10 sm:col-span-2"
-                    />
-                    <Button type="submit" size="sm" className="sm:col-span-2">
-                      {t("plans.offerApply")}
-                    </Button>
-                  </form>
-                </details>
-                <details className="rounded-xl bg-surface-2 p-3 text-sm">
-                  <summary className="cursor-pointer font-medium">{t("plans.grant")}</summary>
-                  <form action={grantPlanAction} className="mt-3 grid gap-2 sm:grid-cols-3">
-                    <input type="hidden" name="restaurantId" value={r.id} />
-                    <select
-                      name="planCode"
-                      className="h-10 rounded-lg border border-border bg-surface px-2"
-                      aria-label={t("plans.title")}
-                    >
-                      {plans.map((p) => (
-                        <option key={p.id} value={p.code}>
-                          {p.name}
-                        </option>
-                      ))}
-                    </select>
-                    <select
-                      name="months"
-                      defaultValue="1"
-                      className="h-10 rounded-lg border border-border bg-surface px-2"
-                      aria-label={t("plans.months")}
-                    >
-                      <option value="0">{t("plans.noEnd")}</option>
-                      {[1, 3, 6, 12].map((m) => (
-                        <option key={m} value={m}>
-                          {t("plans.monthsN", { count: m })}
-                        </option>
-                      ))}
-                    </select>
-                    <Input
-                      name="amount"
-                      inputMode="numeric"
-                      placeholder={t("plans.amount")}
-                      className="h-10"
-                    />
-                    <Button type="submit" size="sm" variant="secondary" className="sm:col-span-3">
-                      {t("plans.apply")}
-                    </Button>
-                  </form>
-                </details>
+                {billing ? (
+                  <>
+                    <details className="rounded-xl bg-surface-2 p-3 text-sm">
+                      <summary className="cursor-pointer font-medium">{t("plans.offer")}</summary>
+                      <p className="mt-2 text-xs text-fg-muted">{t("plans.offerHint")}</p>
+                      <form action={offerPlanAction} className="mt-3 grid gap-2 sm:grid-cols-2">
+                        <input type="hidden" name="restaurantId" value={r.id} />
+                        <select
+                          name="planCode"
+                          defaultValue={plans.find((p) => p.code !== "free")?.code}
+                          className="h-10 rounded-lg border border-border bg-surface px-2 sm:col-span-2"
+                          aria-label={t("plans.title")}
+                        >
+                          {plans.map((p) => (
+                            <option key={p.id} value={p.code}>
+                              {p.name}
+                            </option>
+                          ))}
+                        </select>
+                        <Input
+                          name="amount"
+                          type="number"
+                          min={1}
+                          max={3650}
+                          defaultValue="1"
+                          className="h-10"
+                          aria-label={t("plans.offerAmount")}
+                        />
+                        <select
+                          name="unit"
+                          defaultValue="months"
+                          className="h-10 rounded-lg border border-border bg-surface px-2"
+                          aria-label={t("plans.months")}
+                        >
+                          {(["days", "weeks", "months", "until", "forever"] as const).map((u) => (
+                            <option key={u} value={u}>
+                              {t(`plans.unit.${u}`)}
+                            </option>
+                          ))}
+                        </select>
+                        <label className="text-xs text-fg-muted sm:col-span-2">
+                          {t("plans.offerUntil")}
+                          <DateInput name="until" defaultValue={inMonth} className="mt-1" />
+                        </label>
+                        <Input
+                          name="note"
+                          maxLength={200}
+                          placeholder={t("plans.offerNote")}
+                          className="h-10 sm:col-span-2"
+                        />
+                        <Button type="submit" size="sm" className="sm:col-span-2">
+                          {t("plans.offerApply")}
+                        </Button>
+                      </form>
+                    </details>
+                    <details className="rounded-xl bg-surface-2 p-3 text-sm">
+                      <summary className="cursor-pointer font-medium">{t("plans.grant")}</summary>
+                      <form action={grantPlanAction} className="mt-3 grid gap-2 sm:grid-cols-3">
+                        <input type="hidden" name="restaurantId" value={r.id} />
+                        <select
+                          name="planCode"
+                          className="h-10 rounded-lg border border-border bg-surface px-2"
+                          aria-label={t("plans.title")}
+                        >
+                          {plans.map((p) => (
+                            <option key={p.id} value={p.code}>
+                              {p.name}
+                            </option>
+                          ))}
+                        </select>
+                        <select
+                          name="months"
+                          defaultValue="1"
+                          className="h-10 rounded-lg border border-border bg-surface px-2"
+                          aria-label={t("plans.months")}
+                        >
+                          <option value="0">{t("plans.noEnd")}</option>
+                          {[1, 3, 6, 12].map((m) => (
+                            <option key={m} value={m}>
+                              {t("plans.monthsN", { count: m })}
+                            </option>
+                          ))}
+                        </select>
+                        <Input
+                          name="amount"
+                          inputMode="numeric"
+                          placeholder={t("plans.amount")}
+                          className="h-10"
+                        />
+                        <Button type="submit" size="sm" variant="secondary" className="sm:col-span-3">
+                          {t("plans.apply")}
+                        </Button>
+                      </form>
+                    </details>
+                  </>
+                ) : null}
                 <div className="mt-auto flex items-center gap-2">
                   <span className="text-sm text-fg-muted">
                     {t("restaurants.orders")}{" "}

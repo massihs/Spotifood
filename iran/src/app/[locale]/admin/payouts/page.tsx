@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardHeader, StatCard } from "@/components/ui/card";
 import { bankName } from "@/lib/iban";
 import { centsToInput, formatMoney } from "@/lib/money";
-import { requireSuperAdmin } from "@/server/auth/current";
+import { requireAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import {
   getPlatformPayments,
@@ -29,7 +29,7 @@ export default function AdminPayoutsPage() {
 }
 
 async function Payouts() {
-  const admin = await requireSuperAdmin();
+  const admin = await requireAdmin("payouts");
   const [t, format, locale, platform, balances, recent] = await Promise.all([
     getTranslations("admin.payouts"),
     getFormatter(),

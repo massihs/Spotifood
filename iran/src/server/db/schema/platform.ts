@@ -23,6 +23,11 @@ export const users = pgTable(
     fullName: varchar({ length: 160 }).notNull(),
     locale: varchar({ length: 8 }),
     isSuperAdmin: boolean().notNull().default(false),
+    /** Limited platform admin: the /admin sections opened to this account (see lib/admin-sections). */
+    adminSections: text()
+      .array()
+      .notNull()
+      .default(sql`'{}'::text[]`),
     status: userStatus().notNull().default("active"),
     lastLoginAt: tstz(),
     ...timestamps,

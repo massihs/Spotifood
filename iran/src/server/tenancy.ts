@@ -1,3 +1,4 @@
+import { canAdmin, type AdminSection } from "@/lib/admin-sections";
 import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import type { DbOrTx } from "@/server/db/client";
 import { restaurantMembers, restaurants, teamJobs, teamSections } from "@/server/db/schema";
@@ -152,6 +153,11 @@ export function assertCan(ctx: RestaurantContext, permission: Permission): void 
 
 export function assertSuperAdmin(user: SessionUser): void {
   if (!user.isSuperAdmin) throw forbidden("Super admin only");
+}
+
+/** A platform admin allowed in this section of /admin (super admins: everywhere). */
+export function assertAdmin(user: SessionUser, section: AdminSection): void {
+  if (!canAdmin(user, section)) throw forbidden("Admin section not allowed");
 }
 
 export async function listUserRestaurants(db: DbOrTx, userId: string) {

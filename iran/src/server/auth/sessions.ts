@@ -13,6 +13,8 @@ export type SessionUser = {
   fullName: string;
   locale: string | null;
   isSuperAdmin: boolean;
+  /** Sections of /admin opened to a limited admin (empty for everyone else). */
+  adminSections?: string[];
 };
 
 export type ValidatedSession = {
@@ -58,6 +60,7 @@ export async function validateAuthSession(
         fullName: users.fullName,
         locale: users.locale,
         isSuperAdmin: users.isSuperAdmin,
+        adminSections: users.adminSections,
         status: users.status,
         deletedAt: users.deletedAt,
       },

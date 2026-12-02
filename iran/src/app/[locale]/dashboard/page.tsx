@@ -10,6 +10,7 @@ import {
   UtensilsCrossed,
   Wallet,
 } from "@/components/icons";
+import { adminHome, isAnyAdmin } from "@/lib/admin-sections";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -62,8 +63,8 @@ async function Workspace() {
   const venues = await workspaceOverview(db, user);
   // A super admin always gets the choice (the platform admin first) instead of landing in
   // their one restaurant with the admin link far down the sidebar.
-  if (venues.length === 1 && !user.isSuperAdmin) redirect(venues[0]!.href);
-  if (venues.length === 0 && user.isSuperAdmin) redirect("/admin");
+  if (venues.length === 1 && !isAnyAdmin(user)) redirect(venues[0]!.href);
+  if (venues.length === 0 && isAnyAdmin(user)) redirect(adminHome(user));
 
   const [t, tw, format, locale] = await Promise.all([
     getTranslations(),
@@ -115,9 +116,9 @@ async function Workspace() {
         </Link>
       </section>
 
-      {user.isSuperAdmin ? (
+      {isAnyAdmin(user) ? (
         <Link
-          href="/admin"
+          href={adminHome(user)}
           className="group mt-8 flex items-center gap-4 overflow-hidden rounded-3xl bg-ink p-5 text-ink-fg shadow-[var(--shadow-float)] sm:p-6"
         >
           <span className="kashi-tile grid size-12 shrink-0 place-items-center bg-white/10">

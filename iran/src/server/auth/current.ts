@@ -7,6 +7,7 @@ import { db } from "@/server/db/client";
 import { isAppError } from "@/server/errors";
 import { loadRestaurantContext, type RestaurantContext } from "@/server/tenancy";
 import type { Permission } from "./permissions";
+import { canAdmin, isAnyAdmin, type AdminSection } from "@/lib/admin-sections";
 import { homeScreen, screenAllowed, screenPath, type Screen } from "@/lib/screens";
 import { SESSION_COOKIE, sessionCookieOptions } from "./cookies";
 import { createAuthSession, revokeAuthSession, validateAuthSession } from "./sessions";
@@ -27,6 +28,20 @@ export async function requireUser() {
   const session = await getCurrentSession();
   if (!session) redirect("/login");
   return session.user;
+}
+
+/** A platform admin allowed in this section of /admin (super admins: everywhere). */
+export async function requireAdmin(section: AdminSection) {
+  const user = await requireUser();
+  if (!canAdmin(user, section)) notFound();
+  return user;
+}
+
+/** Any platform admin, full or limited. */
+export async function requireAnyAdmin() {
+  const user = await requireUser();
+  if (!isAnyAdmin(user)) notFound();
+  return user;
 }
 
 export async function requireSuperAdmin() {

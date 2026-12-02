@@ -1,5 +1,6 @@
 "use server";
 
+import { canAdmin } from "@/lib/admin-sections";
 import { db } from "@/server/db/client";
 import { runAction } from "@/server/actions";
 import { getCurrentUser } from "@/server/auth/current";
@@ -22,7 +23,7 @@ import { deleteArticle, saveArticle } from "@/server/modules/support/help";
 /** The Spotifood team's support inbox and help center editor (super admins only). */
 async function team() {
   const user = await getCurrentUser();
-  if (!user?.isSuperAdmin) throw forbidden();
+  if (!canAdmin(user, "support")) throw forbidden();
   return user;
 }
 

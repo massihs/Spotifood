@@ -4,8 +4,9 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { users } from "@/server/db/schema";
+import { cleanAdminSections } from "@/lib/admin-sections";
 import { db } from "@/server/db/client";
-import { requestMeta, requireSuperAdmin } from "@/server/auth/current";
+import { requestMeta, requireAdmin, requireSuperAdmin } from "@/server/auth/current";
 import { recordAudit } from "@/server/audit";
 import { setRestaurantStatus } from "@/server/modules/restaurants/service";
 import { resolveError } from "@/server/modules/ops/errors";
@@ -24,7 +25,7 @@ const statusSchema = z.object({
 });
 
 export async function setRestaurantStatusAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requireAdmin("restaurants");
   const input = statusSchema.parse({
     restaurantId: formData.get("restaurantId"),
     status: formData.get("status"),
@@ -48,7 +49,7 @@ export async function setRestaurantStatusAction(formData: FormData) {
 }
 
 export async function resolveErrorAction(formData: FormData) {
-  await requireSuperAdmin();
+  await requireAdmin("errors");
   const id = z.uuid().parse(formData.get("id"));
   await resolveError(db, id);
   refresh();
@@ -60,7 +61,7 @@ const limitField = (v: FormDataEntryValue | null) => {
 };
 
 export async function updatePlanAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requireAdmin("plans");
   const planId = z.uuid().parse(formData.get("planId"));
   const price = parseMoneyInput(String(formData.get("price") ?? "0"), billingCurrency());
   await adminUpdatePlan(db, admin.id, planId, {
@@ -76,7 +77,7 @@ export async function updatePlanAction(formData: FormData) {
 }
 
 export async function grantPlanAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requireAdmin("plans");
   const input = z
     .object({
       restaurantId: z.uuid(),
@@ -94,7 +95,7 @@ export async function grantPlanAction(formData: FormData) {
 }
 
 export async function offerPlanAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requireAdmin("plans");
   const get = (k: string) => {
     const v = formData.get(k);
     return v === null || v === "" ? undefined : String(v);
@@ -111,7 +112,7 @@ export async function offerPlanAction(formData: FormData) {
 }
 
 export async function endOfferAction(formData: FormData) {
-  const admin = await requireSuperAdmin();
+  const admin = await requireAdmin("plans");
   await adminEndOffer(db, admin.id, z.uuid().parse(formData.get("restaurantId")));
   refresh();
 }
@@ -119,29 +120,38 @@ export async function endOfferAction(formData: FormData) {
 /** The account named by SEED_SUPERADMIN_EMAIL is promoted again at every boot: it cannot be revoked here. */
 const primaryAdminEmail = () => (process.env.SEED_SUPERADMIN_EMAIL ?? "admin@spotifood.local").toLowerCase();
 
-export async function setSuperAdminAction(formData: FormData) {
+/** Gives an account full admin (every section, admins included), limited admin (the chosen
+ * sections, never admin management) or no access. Super admins only. */
+export async function setAdminAccessAction(formData: FormData) {
   const admin = await requireSuperAdmin();
   const input = z
-    .object({ userId: z.uuid(), grant: z.enum(["1", "0"]) })
-    .parse({ userId: formData.get("userId"), grant: formData.get("grant") });
-  const grant = input.grant === "1";
-  // Nobody changes their own access (no locking oneself out, no self-promotion path).
-  if (input.userId === admin.id) return;
+    .object({ userId: z.uuid(), mode: z.enum(["none", "full", "limited"]) })
+    .parse({ userId: formData.get("userId"), mode: formData.get("mode") });
+  const sections = input.mode === "limited" ? cleanAdminSections(formData.getAll("sections")) : [];
+  const mode = input.mode === "limited" && sections.length === 0 ? "none" : input.mode;
+  // Nobody changes their own access (no locking oneself out).
+  if (input.userId === admin.id) return { ok: false as const, error: "self" };
   const { ip } = await requestMeta();
-  const changed = await db.transaction(async (tx) => {
+  return db.transaction(async (tx) => {
     const [target] = await tx.select().from(users).where(eq(users.id, input.userId)).for("update");
-    if (!target || target.isSuperAdmin === grant) return false;
-    if (grant && target.status !== "active") return false;
-    if (!grant && target.email.toLowerCase() === primaryAdminEmail()) return false;
-    await tx.update(users).set({ isSuperAdmin: grant }).where(eq(users.id, target.id));
+    if (!target) return { ok: false as const, error: "not_found" };
+    if (target.email.toLowerCase() === primaryAdminEmail() && mode !== "full")
+      return { ok: false as const, error: "primary" };
+    if (mode !== "none" && target.status !== "active") return { ok: false as const, error: "inactive" };
+    const next = { isSuperAdmin: mode === "full", adminSections: sections };
+    await tx.update(users).set(next).where(eq(users.id, target.id));
     await recordAudit(tx, {
-      action: grant ? "admin.superadmin_granted" : "admin.superadmin_revoked",
+      action: "admin.access_changed",
       actorUserId: admin.id,
       entityType: "user",
       entityId: target.id,
+      metadata: {
+        before: { isSuperAdmin: target.isSuperAdmin, adminSections: target.adminSections },
+        after: next,
+      },
       ip,
     });
-    return true;
+    refresh();
+    return { ok: true as const };
   });
-  if (changed) refresh();
 }
