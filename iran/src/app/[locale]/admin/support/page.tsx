@@ -1,3 +1,5 @@
+import { AdminReadOnlyNotice } from "@/components/admin/read-only";
+import { canAdmin } from "@/lib/admin-sections";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
@@ -14,11 +16,13 @@ export default function AdminSupportPage() {
 }
 
 async function Support() {
-  await requireAdmin("support");
+  const me = await requireAdmin("support");
+  const readOnly = !canAdmin(me, "support", "manage");
   const t = await getTranslations("support");
   return (
     <LiveProvider url="/api/v1/realtime/support">
       <PageHeader title={t("inboxTitle")} description={t("inboxSubtitle")} />
+      <AdminReadOnlyNotice readOnly={readOnly} />
       <SupportInbox />
     </LiveProvider>
   );

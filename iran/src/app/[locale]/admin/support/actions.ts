@@ -20,10 +20,10 @@ import {
 } from "@/server/modules/support/service";
 import { deleteArticle, saveArticle } from "@/server/modules/support/help";
 
-/** The Spotifood team's support inbox and help center editor (super admins only). */
-async function team() {
+/** The Spotifood team's support inbox and help center editor: section and level required. */
+async function team(section: "support" | "help" = "support", level: "view" | "manage" = "view") {
   const user = await getCurrentUser();
-  if (!canAdmin(user, "support")) throw forbidden();
+  if (!canAdmin(user, section, level)) throw forbidden();
   return user;
 }
 
@@ -49,14 +49,14 @@ export async function teamConversationAction(id: string) {
 
 export async function teamReplyAction(id: string, body: string) {
   return runAction(async () => {
-    const admin = await team();
+    const admin = await team("support", "manage");
     await replyAsTeam(db, admin.id, id, { body });
   });
 }
 
 export async function teamStatusAction(id: string, status: SupportStatus) {
   return runAction(async () => {
-    await team();
+    await team("support", "manage");
     await setConversationStatus(db, id, status);
   });
 }
@@ -70,28 +70,28 @@ export async function cannedRepliesAction() {
 
 export async function saveCannedAction(id: string | null, input: { title: string; body: string }) {
   return runAction(async () => {
-    await team();
+    await team("support", "manage");
     await saveCannedReply(db, id, input);
   });
 }
 
 export async function deleteCannedAction(id: string) {
   return runAction(async () => {
-    await team();
+    await team("support", "manage");
     await deleteCannedReply(db, id);
   });
 }
 
 export async function saveArticleAction(id: string | null, input: unknown) {
   return runAction(async () => {
-    await team();
+    await team("help", "manage");
     return saveArticle(db, id, input);
   });
 }
 
 export async function deleteArticleAction(id: string) {
   return runAction(async () => {
-    await team();
+    await team("help", "manage");
     await deleteArticle(db, id);
   });
 }

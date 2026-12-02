@@ -11,7 +11,7 @@ import { listPayoutBalances, recordPayout, setPlatformPayments } from "@/server/
 /** Commission (in %) and split settlement on Spotifood's Zarinpal account. */
 export async function setPlatformPaymentsAction(_prev: unknown, fd: FormData) {
   return runAction(async () => {
-    const admin = await requireAdmin("payouts");
+    const admin = await requireAdmin("payouts", "manage");
     const pct = Number(String(fd.get("feePct") ?? "0").replace(",", "."));
     if (!Number.isFinite(pct) || pct < 0 || pct > 30)
       throw new AppError("VALIDATION", "invalid", { field: "feePct" });
@@ -23,7 +23,7 @@ export async function setPlatformPaymentsAction(_prev: unknown, fd: FormData) {
 /** A bank transfer made to a restaurant (amount typed in the display currency). */
 export async function recordPayoutAction(_prev: unknown, fd: FormData) {
   return runAction(async () => {
-    const admin = await requireAdmin("payouts");
+    const admin = await requireAdmin("payouts", "manage");
     const restaurantId = String(fd.get("restaurantId") ?? "");
     const row = (await listPayoutBalances(db, admin)).find((b) => b.restaurantId === restaurantId);
     if (!row) throw new AppError("NOT_FOUND", "not_found");

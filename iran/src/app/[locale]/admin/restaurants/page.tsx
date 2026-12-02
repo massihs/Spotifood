@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { canAdmin } from "@/lib/admin-sections";
+import { canAdmin, dashboardLevel } from "@/lib/admin-sections";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { Card } from "@/components/ui/card";
@@ -35,7 +35,9 @@ async function RestaurantsTable({
   searchParams: PageProps<"/[locale]/admin/restaurants">["searchParams"];
 }) {
   const me = await requireAdmin("restaurants");
-  const billing = canAdmin(me, "plans");
+  const billing = canAdmin(me, "plans", "manage");
+  const manage = canAdmin(me, "restaurants", "manage");
+  const canOpen = dashboardLevel(me) !== null;
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 100) : undefined;
   const status = sp.status === "active" || sp.status === "suspended" ? sp.status : undefined;
@@ -99,7 +101,10 @@ async function RestaurantsTable({
             <li key={r.id}>
               <Card className="flex h-full flex-col gap-4 p-4">
                 <div className="flex items-start justify-between gap-3">
-                  <Link href={`/dashboard/${r.id}`} className="min-w-0 hover:underline">
+                  <Link
+                    href={canOpen ? `/dashboard/${r.id}` : `/r/${r.slug}`}
+                    className="min-w-0 hover:underline"
+                  >
                     <p className="truncate font-semibold">{r.name}</p>
                     <p className="truncate text-xs text-fg-subtle">
                       {r.organizationName} • /{r.slug} •{" "}
@@ -238,20 +243,26 @@ async function RestaurantsTable({
                     {t("restaurants.orders")}{" "}
                     <span className="font-semibold text-fg tabular-nums">{r.ordersCount}</span>
                   </span>
-                  <form action={setRestaurantStatusAction} className="ms-auto">
-                    <input type="hidden" name="restaurantId" value={r.id} />
-                    <input
-                      type="hidden"
-                      name="status"
-                      value={r.status === "active" ? "suspended" : "active"}
-                    />
-                    <Button type="submit" size="sm" variant={r.status === "active" ? "ghost" : "secondary"}>
-                      {r.status === "active" ? t("restaurants.suspend") : t("restaurants.reactivate")}
-                    </Button>
-                  </form>
-                  <Link href={`/dashboard/${r.id}`} className={buttonClasses("primary", "sm")}>
-                    {t("restaurants.open")}
-                  </Link>
+                  {manage ? (
+                    <form action={setRestaurantStatusAction} className="ms-auto">
+                      <input type="hidden" name="restaurantId" value={r.id} />
+                      <input
+                        type="hidden"
+                        name="status"
+                        value={r.status === "active" ? "suspended" : "active"}
+                      />
+                      <Button type="submit" size="sm" variant={r.status === "active" ? "ghost" : "secondary"}>
+                        {r.status === "active" ? t("restaurants.suspend") : t("restaurants.reactivate")}
+                      </Button>
+                    </form>
+                  ) : (
+                    <span className="ms-auto" />
+                  )}
+                  {canOpen ? (
+                    <Link href={`/dashboard/${r.id}`} className={buttonClasses("primary", "sm")}>
+                      {t("restaurants.open")}
+                    </Link>
+                  ) : null}
                 </div>
               </Card>
             </li>

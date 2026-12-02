@@ -9,7 +9,7 @@ import { db } from "@/server/db/client";
 import { isAppError } from "@/server/errors";
 import { loadRestaurantContext, type RestaurantContext } from "@/server/tenancy";
 import type { Permission } from "./permissions";
-import { canAdmin, isAnyAdmin, type AdminSection } from "@/lib/admin-sections";
+import { canAdmin, isAnyAdmin, type AdminLevel, type AdminSection } from "@/lib/admin-sections";
 import { homeScreen, screenAllowed, screenPath, type Screen } from "@/lib/screens";
 import { SESSION_COOKIE, sessionCookieOptions } from "./cookies";
 import { createAuthSession, revokeAuthSession, validateAuthSession } from "./sessions";
@@ -43,9 +43,9 @@ export async function requireUser() {
 }
 
 /** A platform admin allowed in this section of /admin (super admins: everywhere). */
-export async function requireAdmin(section: AdminSection) {
+export async function requireAdmin(section: AdminSection, level: AdminLevel = "view") {
   const user = await requireUser();
-  if (!canAdmin(user, section)) notFound();
+  if (!canAdmin(user, section, level)) notFound();
   return user;
 }
 

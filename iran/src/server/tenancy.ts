@@ -1,4 +1,4 @@
-import { canAdmin, type AdminSection } from "@/lib/admin-sections";
+import { canAdmin, dashboardLevel, type AdminLevel, type AdminSection } from "@/lib/admin-sections";
 import { and, eq, inArray, isNotNull, isNull } from "drizzle-orm";
 import type { DbOrTx } from "@/server/db/client";
 import { restaurantMembers, restaurants, teamJobs, teamSections } from "@/server/db/schema";
@@ -93,12 +93,14 @@ export async function loadRestaurantContext(
   const activeMember = row.member && row.member.status === "active" ? row.member : null;
 
   if (!activeMember) {
-    if (!user.isSuperAdmin) throw notFound("Restaurant not found");
+    // Spotifood team: super admins, and admins allowed into the restaurants' dashboards.
+    const level = dashboardLevel(user);
+    if (!level) throw notFound("Restaurant not found");
     return {
       user,
       restaurant: row.restaurant,
-      role: "owner",
-      permissions: resolvePermissions("owner"),
+      role: level === "full" ? "owner" : "admin",
+      permissions: adminDashboardPermissions(level),
       viaSuperAdmin: true,
     };
   }
@@ -125,6 +127,25 @@ export async function loadRestaurantContext(
       jobScreens: row.jobScreens,
     }),
   };
+}
+
+/**
+ * What a Spotifood admin may do in a restaurant's dashboard: view → every ".view" permission;
+ * edit → day-to-day work, without the team, the settings and payment setup, refunds,
+ * cancellations or the audit log; full → like the owner.
+ */
+export function adminDashboardPermissions(level: "view" | "edit" | "full"): Set<Permission> {
+  const all = resolvePermissions("owner");
+  if (level === "full") return all;
+  if (level === "view") return new Set([...all].filter((p) => p.endsWith(".view")));
+  const blocked = new Set<Permission>([
+    "members.manage",
+    "restaurant.manage",
+    "payments.refund",
+    "orders.cancel",
+    "audit.view",
+  ]);
+  return new Set([...all].filter((p) => !blocked.has(p)));
 }
 
 /** Access lists of a member's sections (only the sections that set one). */
@@ -156,8 +177,8 @@ export function assertSuperAdmin(user: SessionUser): void {
 }
 
 /** A platform admin allowed in this section of /admin (super admins: everywhere). */
-export function assertAdmin(user: SessionUser, section: AdminSection): void {
-  if (!canAdmin(user, section)) throw forbidden("Admin section not allowed");
+export function assertAdmin(user: SessionUser, section: AdminSection, level: AdminLevel = "view"): void {
+  if (!canAdmin(user, section, level)) throw forbidden("Admin section not allowed");
 }
 
 export async function listUserRestaurants(db: DbOrTx, userId: string) {

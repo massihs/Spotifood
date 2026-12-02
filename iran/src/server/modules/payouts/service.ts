@@ -64,7 +64,7 @@ export async function setPlatformPayments(
   admin: SessionUser,
   raw: z.input<typeof platformPaymentsSchema>,
 ) {
-  if (!canAdmin(admin, "payouts")) throw forbidden();
+  if (!canAdmin(admin, "payouts", "manage")) throw forbidden();
   const value = platformPaymentsSchema.parse(raw);
   await db.transaction(async (tx) => {
     await tx
@@ -348,7 +348,7 @@ export const payoutSchema = z.object({
 
 /** Records a bank transfer the platform admin made to a restaurant. */
 export async function recordPayout(db: Database, admin: SessionUser, raw: z.input<typeof payoutSchema>) {
-  if (!canAdmin(admin, "payouts")) throw forbidden();
+  if (!canAdmin(admin, "payouts", "manage")) throw forbidden();
   const input = payoutSchema.parse(raw);
   return db.transaction(async (tx) => {
     // One transfer at a time per restaurant, so two admins never pay the same balance twice.

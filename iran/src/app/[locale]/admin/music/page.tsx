@@ -1,3 +1,5 @@
+import { AdminReadOnly } from "@/components/admin/read-only";
+import { canAdmin } from "@/lib/admin-sections";
 import { Music, Radio } from "@/components/icons";
 import { Suspense } from "react";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
@@ -23,6 +25,7 @@ export default function AdminMusicPage() {
 
 async function AdminMusic() {
   const admin = await requireAdmin("music");
+  const readOnly = !canAdmin(admin, "music", "manage");
   const [t, format, locale, themes, subs] = await Promise.all([
     getTranslations("music"),
     getFormatter(),
@@ -51,85 +54,86 @@ async function AdminMusic() {
           </>
         }
       />
-
-      <section>
-        <h2 className="mb-3 text-lg font-semibold">{t("admin.themes")}</h2>
-        {themes.length === 0 ? (
-          <Card className="px-6 py-12 text-center text-fg-muted">{t("admin.noThemes")}</Card>
-        ) : (
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {themes.map((th) => (
-              <li key={th.id}>
-                <Link href={`/admin/music/${th.id}`} className="block h-full">
-                  <Card className="flex h-full items-center gap-4 p-4 transition-colors hover:border-border-strong">
-                    <span
-                      className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-sm"
-                      style={{ background: `linear-gradient(135deg, ${th.color}, ${th.color}aa)` }}
-                    >
-                      <Music className="size-6" aria-hidden="true" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate font-semibold">{th.name}</p>
-                      <p className="text-sm text-fg-muted">
-                        {t("admin.trackCount", { count: th.trackCount })} •{" "}
-                        <span className="tabular-nums">{fmtDuration(th.totalSec)}</span>
-                      </p>
-                      <div className="mt-1.5 flex flex-wrap gap-1.5">
-                        {!th.isActive ? <Badge>{t("admin.inactive")}</Badge> : null}
-                        {th.radioEnabled && th.isActive ? (
-                          <Badge tone="accent">{t("admin.radioOn")}</Badge>
-                        ) : null}
-                        {th.subscribers ? (
-                          <Badge tone="success">{t("admin.subscribers", { count: th.subscribers })}</Badge>
-                        ) : null}
+      <AdminReadOnly readOnly={readOnly}>
+        <section>
+          <h2 className="mb-3 text-lg font-semibold">{t("admin.themes")}</h2>
+          {themes.length === 0 ? (
+            <Card className="px-6 py-12 text-center text-fg-muted">{t("admin.noThemes")}</Card>
+          ) : (
+            <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {themes.map((th) => (
+                <li key={th.id}>
+                  <Link href={`/admin/music/${th.id}`} className="block h-full">
+                    <Card className="flex h-full items-center gap-4 p-4 transition-colors hover:border-border-strong">
+                      <span
+                        className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-sm"
+                        style={{ background: `linear-gradient(135deg, ${th.color}, ${th.color}aa)` }}
+                      >
+                        <Music className="size-6" aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-semibold">{th.name}</p>
+                        <p className="text-sm text-fg-muted">
+                          {t("admin.trackCount", { count: th.trackCount })} •{" "}
+                          <span className="tabular-nums">{fmtDuration(th.totalSec)}</span>
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          {!th.isActive ? <Badge>{t("admin.inactive")}</Badge> : null}
+                          {th.radioEnabled && th.isActive ? (
+                            <Badge tone="accent">{t("admin.radioOn")}</Badge>
+                          ) : null}
+                          {th.subscribers ? (
+                            <Badge tone="success">{t("admin.subscribers", { count: th.subscribers })}</Badge>
+                          ) : null}
+                        </div>
                       </div>
-                    </div>
-                  </Card>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
+                    </Card>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
 
-      <Card className="mt-8">
-        <CardHeader
-          title={t("admin.subscriptions")}
-          description={t("admin.subscriptionsHint", {
-            weekly: formatMoney(edition.musicPrices.weekly, edition.platformCurrency, locale),
-            monthly: formatMoney(edition.musicPrices.monthly, edition.platformCurrency, locale),
-          })}
-          action={
-            pending ? <Badge tone="warning">{t("admin.pendingCount", { count: pending })}</Badge> : null
-          }
-        />
-        {subs.length === 0 ? (
-          <p className="px-5 py-10 text-center text-sm text-fg-muted">{t("admin.noSubscriptions")}</p>
-        ) : (
-          <ul className="divide-y divide-border">
-            {subs.map((s) => (
-              <li key={s.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
-                <div className="min-w-0 flex-1">
-                  <p className="truncate font-medium">{s.restaurantName}</p>
-                  <p className="text-xs text-fg-muted">
-                    {t(`plans.${s.plan}.name`)} • {s.themeName} •{" "}
-                    {formatMoney(s.priceCents, edition.platformCurrency, locale)}
-                    {s.endsAt && s.status === "active"
-                      ? ` • ${t("admin.until", { date: format.dateTime(s.endsAt, { dateStyle: "medium" }) })}`
-                      : ""}
-                  </p>
-                </div>
-                <Badge
-                  tone={s.status === "active" ? "success" : s.status === "pending" ? "warning" : "neutral"}
-                >
-                  {t(`status.${s.status}`)}
-                </Badge>
-                <SubscriptionActions id={s.id} status={s.status} />
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+        <Card className="mt-8">
+          <CardHeader
+            title={t("admin.subscriptions")}
+            description={t("admin.subscriptionsHint", {
+              weekly: formatMoney(edition.musicPrices.weekly, edition.platformCurrency, locale),
+              monthly: formatMoney(edition.musicPrices.monthly, edition.platformCurrency, locale),
+            })}
+            action={
+              pending ? <Badge tone="warning">{t("admin.pendingCount", { count: pending })}</Badge> : null
+            }
+          />
+          {subs.length === 0 ? (
+            <p className="px-5 py-10 text-center text-sm text-fg-muted">{t("admin.noSubscriptions")}</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {subs.map((s) => (
+                <li key={s.id} className="flex flex-wrap items-center gap-3 px-5 py-3.5">
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate font-medium">{s.restaurantName}</p>
+                    <p className="text-xs text-fg-muted">
+                      {t(`plans.${s.plan}.name`)} • {s.themeName} •{" "}
+                      {formatMoney(s.priceCents, edition.platformCurrency, locale)}
+                      {s.endsAt && s.status === "active"
+                        ? ` • ${t("admin.until", { date: format.dateTime(s.endsAt, { dateStyle: "medium" }) })}`
+                        : ""}
+                    </p>
+                  </div>
+                  <Badge
+                    tone={s.status === "active" ? "success" : s.status === "pending" ? "warning" : "neutral"}
+                  >
+                    {t(`status.${s.status}`)}
+                  </Badge>
+                  <SubscriptionActions id={s.id} status={s.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </AdminReadOnly>
     </>
   );
 }

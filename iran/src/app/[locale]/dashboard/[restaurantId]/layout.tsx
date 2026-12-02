@@ -410,24 +410,27 @@ async function RestaurantShell({
   const tch = (k: string) => t(`dashboard.create.hints.${k}`);
   const create: QuickCreateItem[] = (
     [
-      sees("pos") && {
-        key: "sale",
-        href: `${base}/pos`,
-        icon: <Calculator />,
-        tone: "bg-tone-emerald/12 text-tone-emerald",
-      },
-      sees("waiter") && {
-        key: "tableOrder",
-        href: `${base}/waiter`,
-        icon: <NotebookPen />,
-        tone: "bg-tone-sky/12 text-tone-sky",
-      },
-      sees("reservations") && {
-        key: "booking",
-        href: `${base}/reservations?tab=bookings&create=booking`,
-        icon: <CalendarPlus />,
-        tone: "bg-tone-violet/12 text-tone-violet",
-      },
+      sees("pos") &&
+        can(ctx, "orders.create") && {
+          key: "sale",
+          href: `${base}/pos`,
+          icon: <Calculator />,
+          tone: "bg-tone-emerald/12 text-tone-emerald",
+        },
+      sees("waiter") &&
+        can(ctx, "orders.create") && {
+          key: "tableOrder",
+          href: `${base}/waiter`,
+          icon: <NotebookPen />,
+          tone: "bg-tone-sky/12 text-tone-sky",
+        },
+      sees("reservations") &&
+        can(ctx, "orders.create") && {
+          key: "booking",
+          href: `${base}/reservations?tab=bookings&create=booking`,
+          icon: <CalendarPlus />,
+          tone: "bg-tone-violet/12 text-tone-violet",
+        },
       sees("menu") &&
         can(ctx, "menu.manage") && {
           key: "dish",
@@ -442,12 +445,13 @@ async function RestaurantShell({
           icon: <UserPlus />,
           tone: "bg-tone-rose/12 text-tone-rose",
         },
-      sees("reports") && {
-        key: "expense",
-        href: `${base}/reports?tab=expenses&create=expense`,
-        icon: <Wallet />,
-        tone: "bg-tone-amber/18 text-tone-amber",
-      },
+      sees("reports") &&
+        can(ctx, "accounting.manage") && {
+          key: "expense",
+          href: `${base}/reports?tab=expenses&create=expense`,
+          icon: <Wallet />,
+          tone: "bg-tone-amber/18 text-tone-amber",
+        },
       sees("inventory") &&
         can(ctx, "inventory.manage") && {
           key: "stock",
@@ -455,12 +459,13 @@ async function RestaurantShell({
           icon: <Boxes />,
           tone: "bg-tone-teal/12 text-tone-teal",
         },
-      sees("team") && {
-        key: "member",
-        href: `${base}/team`,
-        icon: <Users />,
-        tone: "bg-tone-indigo/12 text-tone-indigo",
-      },
+      sees("team") &&
+        can(ctx, "members.manage") && {
+          key: "member",
+          href: `${base}/team`,
+          icon: <Users />,
+          tone: "bg-tone-indigo/12 text-tone-indigo",
+        },
     ].filter(Boolean) as Omit<QuickCreateItem, "label" | "hint">[]
   ).map((i) => ({ ...i, label: tc(i.key), hint: tch(i.key) }));
 

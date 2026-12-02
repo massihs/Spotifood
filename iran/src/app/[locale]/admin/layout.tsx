@@ -3,8 +3,18 @@ import { getTranslations } from "next-intl/server";
 import { AppShell, ShellSkeleton } from "@/components/dashboard/app-shell";
 import { IconChart, IconStore, IconUsers } from "@/components/ui/icons";
 import { requireAnyAdmin } from "@/server/auth/current";
-import { canAdmin, ADMIN_SECTION_PATHS, type AdminSection } from "@/lib/admin-sections";
-import { BookOpen, Bug, CreditCard, Eye, Headset, Landmark, LayoutGrid, Music } from "@/components/icons";
+import { canAdmin } from "@/lib/admin-sections";
+import {
+  BookOpen,
+  Bug,
+  CreditCard,
+  Eye,
+  Headset,
+  Landmark,
+  LayoutGrid,
+  Music,
+  ShieldCheck,
+} from "@/components/icons";
 import { Link } from "@/i18n/navigation";
 import { AreaMessages } from "@/i18n/area-messages";
 
@@ -29,25 +39,47 @@ async function AdminShell({ children }: { children: React.ReactNode }) {
       user={user}
       nav={(
         [
-          { href: "/admin", label: t("adminOverview"), icon: <IconChart />, exact: true, primary: true },
-          { href: "/admin/support", label: t("adminSupport"), icon: <Headset />, primary: true },
-          { href: "/admin/restaurants", label: t("adminRestaurants"), icon: <IconStore />, primary: true },
-          { href: "/admin/users", label: t("adminUsers"), icon: <IconUsers />, primary: true },
-          { href: "/admin/music", label: t("adminMusic"), icon: <Music />, primary: true },
-          { href: "/admin/plans", label: t("adminPlans"), icon: <CreditCard />, primary: true },
-          { href: "/admin/payouts", label: t("adminPayouts"), icon: <Landmark />, primary: true },
-          { href: "/admin/audience", label: t("adminAudience"), icon: <Eye />, primary: true },
-          { href: "/admin/errors", label: t("adminErrors"), icon: <Bug />, primary: true },
-          { href: "/admin/help", label: t("adminHelp"), icon: <BookOpen /> },
+          {
+            s: "overview",
+            href: "/admin",
+            label: t("adminOverview"),
+            icon: <IconChart />,
+            exact: true,
+            primary: true,
+          },
+          {
+            s: "support",
+            href: "/admin/support",
+            label: t("adminSupport"),
+            icon: <Headset />,
+            primary: true,
+          },
+          {
+            s: "restaurants",
+            href: "/admin/restaurants",
+            label: t("adminRestaurants"),
+            icon: <IconStore />,
+            primary: true,
+          },
+          { s: "users", href: "/admin/users", label: t("adminUsers"), icon: <IconUsers />, primary: true },
+          { s: "music", href: "/admin/music", label: t("adminMusic"), icon: <Music />, primary: true },
+          { s: "plans", href: "/admin/plans", label: t("adminPlans"), icon: <CreditCard />, primary: true },
+          {
+            s: "payouts",
+            href: "/admin/payouts",
+            label: t("adminPayouts"),
+            icon: <Landmark />,
+            primary: true,
+          },
+          { s: "audience", href: "/admin/audience", label: t("adminAudience"), icon: <Eye />, primary: true },
+          { s: "errors", href: "/admin/errors", label: t("adminErrors"), icon: <Bug />, primary: true },
+          { s: "help", href: "/admin/help", label: t("adminHelp"), icon: <BookOpen /> },
+          // The Spotifood team (accounts and their access): super admins only.
+          { s: "team", href: "/admin/team", label: t("adminTeam"), icon: <ShieldCheck /> },
         ] as const
-      ).filter((item) =>
-        canAdmin(
-          user,
-          (Object.keys(ADMIN_SECTION_PATHS) as AdminSection[]).find(
-            (k) => ADMIN_SECTION_PATHS[k] === item.href,
-          )!,
-        ),
-      )}
+      )
+        .filter((item) => (item.s === "team" ? user.isSuperAdmin : canAdmin(user, item.s)))
+        .map(({ s: _s, ...item }) => item)}
       footer={
         <Link
           href="/dashboard"

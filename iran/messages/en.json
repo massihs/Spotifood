@@ -436,7 +436,9 @@
     "b2b": "Trade sales (B2B)",
     "staff": "Team time & pay",
     "adminSupport": "Support",
-    "adminHelp": "Help center"
+    "adminHelp": "Help center",
+    "adminTeam": "Team",
+    "adminDashboards": "Restaurant dashboards"
   },
   "dashboard": {
     "welcome": "Hello {name}",
@@ -650,11 +652,11 @@
       "modeNone": "No access",
       "modeNoneHint": "Regular account, no administration.",
       "modeLimited": "Limited admin",
-      "modeLimitedHint": "Only the sections ticked below.",
+      "modeLimitedHint": "Only the sections chosen below, at the chosen level.",
       "modeFull": "Super admin",
       "modeFullHint": "Everything, including payouts, plans and admin management.",
       "sectionsTitle": "Allowed sections",
-      "sectionsNote": "A limited admin can never manage admin access or open a restaurant's dashboard.",
+      "sectionsNote": "“View”: look without changing anything. A limited admin never manages admin access or the Spotifood team.",
       "fullConfirm": "Give full super admin access, with no restriction?",
       "save": "Save",
       "errors": {
@@ -662,7 +664,15 @@
         "primary": "The primary account stays super admin.",
         "inactive": "This account is disabled.",
         "not_found": "Account not found."
-      }
+      },
+      "level": {
+        "none": "—",
+        "view": "View",
+        "manage": "View and edit",
+        "edit": "Edit (no sensitive deletions)",
+        "full": "Full, like the owner"
+      },
+      "dashboardsHint": "Open a restaurant's dashboard. “Edit” excludes the team, settings, refunds and cancellations."
     },
     "status": {
       "active": "Active",
@@ -790,7 +800,46 @@
       "feeHint": "Taken on each payment collected for a restaurant. 0 = none.",
       "split": "Zarinpal automatic split (تسهیم)",
       "splitHint": "Tick only once Zarinpal has enabled split settlement on Spotifood's account: the restaurant's share then goes straight to its Sheba (99% at most)."
-    }
+    },
+    "team": {
+      "title": "Spotifood team",
+      "subtitle": "Accounts with access to the administration, and their rights.",
+      "name": "Name",
+      "email": "Sign-in (email)",
+      "emailHint": "The person signs in with this email.",
+      "password": "Password",
+      "passwordHint": "At least 10 characters. Give it to the person: they can change it from their menu.",
+      "access": "Access",
+      "lastLogin": "Last sign-in",
+      "actions": "Actions",
+      "you": "You",
+      "primary": "Primary",
+      "disabled": "Disabled",
+      "never": "Never",
+      "new": "New account",
+      "newTitle": "New team account",
+      "newHint": "Sign-in, password and rights: with or without restrictions.",
+      "create": "Create account",
+      "fullConfirm": "Create a super admin, with every right and no restriction?",
+      "passwordTitle": "New password for {name}",
+      "passwordSetHint": "The person is signed out everywhere and must use this password.",
+      "passwordDone": "Password changed. The person has been signed out.",
+      "save": "Save",
+      "disable": "Disable",
+      "enable": "Re-enable",
+      "disableConfirm": "Disable {name}'s account? They are signed out at once.",
+      "footnote": "To give access to an existing account (a restaurant owner, for example), use Users.",
+      "errors": {
+        "validation": "Check the name and the email.",
+        "password_too_short": "The password must be at least 10 characters.",
+        "email_taken": "An account already uses this email: give it access from Users.",
+        "no_section": "Choose at least one section.",
+        "self": "You cannot change your own account here.",
+        "primary": "The primary account cannot be changed here.",
+        "not_found": "Account not found."
+      }
+    },
+    "readOnly": "Read-only access: you can view this page, not change it."
   },
   "errors": {
     "notFoundTitle": "This dish is not on the menu",

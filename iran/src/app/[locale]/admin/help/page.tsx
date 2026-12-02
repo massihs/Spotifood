@@ -1,3 +1,5 @@
+import { AdminReadOnlyNotice } from "@/components/admin/read-only";
+import { canAdmin } from "@/lib/admin-sections";
 import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
@@ -16,7 +18,8 @@ export default function AdminHelpPage() {
 }
 
 async function Help() {
-  await requireAdmin("help");
+  const me = await requireAdmin("help");
+  const readOnly = !canAdmin(me, "help", "manage");
   const [t, articles, canned] = await Promise.all([
     getTranslations("support"),
     listAllArticles(db),
@@ -25,6 +28,7 @@ async function Help() {
   return (
     <>
       <PageHeader title={t("helpAdminTitle")} description={t("helpAdminSubtitle")} />
+      <AdminReadOnlyNotice readOnly={readOnly} />
       <HelpEditor articles={articles} canned={canned} />
     </>
   );

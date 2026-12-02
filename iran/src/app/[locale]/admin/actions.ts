@@ -4,7 +4,11 @@ import { refresh } from "next/cache";
 import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { users } from "@/server/db/schema";
-import { cleanAdminSections } from "@/lib/admin-sections";
+import { hashPassword } from "@/server/auth/password";
+import { revokeAllUserSessions } from "@/server/auth/sessions";
+import { emailSchema, passwordSchema } from "@/server/modules/auth/schemas";
+import { isUniqueViolation } from "@/server/db/errors";
+import { ADMIN_SECTIONS, cleanAdminGrants } from "@/lib/admin-sections";
 import { db } from "@/server/db/client";
 import { requestMeta, requireAdmin, requireSuperAdmin } from "@/server/auth/current";
 import { recordAudit } from "@/server/audit";
@@ -25,7 +29,7 @@ const statusSchema = z.object({
 });
 
 export async function setRestaurantStatusAction(formData: FormData) {
-  const admin = await requireAdmin("restaurants");
+  const admin = await requireAdmin("restaurants", "manage");
   const input = statusSchema.parse({
     restaurantId: formData.get("restaurantId"),
     status: formData.get("status"),
@@ -49,7 +53,7 @@ export async function setRestaurantStatusAction(formData: FormData) {
 }
 
 export async function resolveErrorAction(formData: FormData) {
-  await requireAdmin("errors");
+  await requireAdmin("errors", "manage");
   const id = z.uuid().parse(formData.get("id"));
   await resolveError(db, id);
   refresh();
@@ -61,7 +65,7 @@ const limitField = (v: FormDataEntryValue | null) => {
 };
 
 export async function updatePlanAction(formData: FormData) {
-  const admin = await requireAdmin("plans");
+  const admin = await requireAdmin("plans", "manage");
   const planId = z.uuid().parse(formData.get("planId"));
   const price = parseMoneyInput(String(formData.get("price") ?? "0"), billingCurrency());
   await adminUpdatePlan(db, admin.id, planId, {
@@ -77,7 +81,7 @@ export async function updatePlanAction(formData: FormData) {
 }
 
 export async function grantPlanAction(formData: FormData) {
-  const admin = await requireAdmin("plans");
+  const admin = await requireAdmin("plans", "manage");
   const input = z
     .object({
       restaurantId: z.uuid(),
@@ -95,7 +99,7 @@ export async function grantPlanAction(formData: FormData) {
 }
 
 export async function offerPlanAction(formData: FormData) {
-  const admin = await requireAdmin("plans");
+  const admin = await requireAdmin("plans", "manage");
   const get = (k: string) => {
     const v = formData.get(k);
     return v === null || v === "" ? undefined : String(v);
@@ -112,9 +116,19 @@ export async function offerPlanAction(formData: FormData) {
 }
 
 export async function endOfferAction(formData: FormData) {
-  const admin = await requireAdmin("plans");
+  const admin = await requireAdmin("plans", "manage");
   await adminEndOffer(db, admin.id, z.uuid().parse(formData.get("restaurantId")));
   refresh();
+}
+
+/** The access editor sends one field per section: grant_<section> = "" | view | manage | edit | full. */
+function grantsFromForm(formData: FormData): string[] {
+  return cleanAdminGrants(
+    ADMIN_SECTIONS.map((s) => {
+      const level = String(formData.get(`grant_${s}`) ?? "");
+      return level ? `${s}:${level}` : "";
+    }),
+  );
 }
 
 /** The account named by SEED_SUPERADMIN_EMAIL is promoted again at every boot: it cannot be revoked here. */
@@ -127,7 +141,7 @@ export async function setAdminAccessAction(formData: FormData) {
   const input = z
     .object({ userId: z.uuid(), mode: z.enum(["none", "full", "limited"]) })
     .parse({ userId: formData.get("userId"), mode: formData.get("mode") });
-  const sections = input.mode === "limited" ? cleanAdminSections(formData.getAll("sections")) : [];
+  const sections = input.mode === "limited" ? grantsFromForm(formData) : [];
   const mode = input.mode === "limited" && sections.length === 0 ? "none" : input.mode;
   // Nobody changes their own access (no locking oneself out).
   if (input.userId === admin.id) return { ok: false as const, error: "self" };
@@ -154,4 +168,109 @@ export async function setAdminAccessAction(formData: FormData) {
     refresh();
     return { ok: true as const };
   });
+}
+
+const teamMemberSchema = z.object({
+  fullName: z.string().trim().min(2).max(160),
+  email: emailSchema,
+  password: passwordSchema,
+  mode: z.enum(["full", "limited"]),
+});
+
+/**
+ * Team tab: a new Spotifood team account (sign-in email + password), with full or limited admin
+ * access. Super admins only. The person can change the password afterwards from their menu.
+ */
+export async function createTeamMemberAction(formData: FormData) {
+  const admin = await requireSuperAdmin();
+  const parsed = teamMemberSchema.safeParse({
+    fullName: formData.get("fullName"),
+    email: formData.get("email"),
+    password: formData.get("password"),
+    mode: formData.get("mode"),
+  });
+  if (!parsed.success) {
+    const field = String(parsed.error.issues[0]?.path[0] ?? "form");
+    return { ok: false as const, error: field === "password" ? "password_too_short" : "validation", field };
+  }
+  const grants = parsed.data.mode === "limited" ? grantsFromForm(formData) : [];
+  if (parsed.data.mode === "limited" && grants.length === 0)
+    return { ok: false as const, error: "no_section" };
+  const { ip } = await requestMeta();
+  try {
+    await db.transaction(async (tx) => {
+      const [u] = await tx
+        .insert(users)
+        .values({
+          email: parsed.data.email,
+          fullName: parsed.data.fullName,
+          passwordHash: await hashPassword(parsed.data.password),
+          isSuperAdmin: parsed.data.mode === "full",
+          adminSections: grants,
+        })
+        .returning({ id: users.id });
+      await recordAudit(tx, {
+        action: "admin.team_member_created",
+        actorUserId: admin.id,
+        entityType: "user",
+        entityId: u!.id,
+        metadata: { isSuperAdmin: parsed.data.mode === "full", adminSections: grants },
+        ip,
+      });
+    });
+  } catch (e) {
+    if (isUniqueViolation(e, "users_email_lower_uq")) return { ok: false as const, error: "email_taken" };
+    throw e;
+  }
+  refresh();
+  return { ok: true as const };
+}
+
+/** Team tab: sets a new password for a team account (theirs is forgotten); it signs them out. */
+export async function setTeamPasswordAction(userId: string, password: string) {
+  const admin = await requireSuperAdmin();
+  const id = z.uuid().parse(userId);
+  if (id === admin.id) return { ok: false as const, error: "self" };
+  const pw = passwordSchema.safeParse(password);
+  if (!pw.success) return { ok: false as const, error: "password_too_short" };
+  const { ip } = await requestMeta();
+  const [target] = await db.select().from(users).where(eq(users.id, id));
+  if (!target) return { ok: false as const, error: "not_found" };
+  if (target.email.toLowerCase() === primaryAdminEmail()) return { ok: false as const, error: "primary" };
+  await db
+    .update(users)
+    .set({ passwordHash: await hashPassword(pw.data) })
+    .where(eq(users.id, id));
+  await revokeAllUserSessions(db, id);
+  await recordAudit(db, {
+    action: "admin.team_password_set",
+    actorUserId: admin.id,
+    entityType: "user",
+    entityId: id,
+    ip,
+  });
+  return { ok: true as const };
+}
+
+/** Team tab: disables (signs out at once) or re-enables a team account. */
+export async function setTeamStatusAction(userId: string, status: "active" | "disabled") {
+  const admin = await requireSuperAdmin();
+  const id = z.uuid().parse(userId);
+  const next = z.enum(["active", "disabled"]).parse(status);
+  if (id === admin.id) return { ok: false as const, error: "self" };
+  const { ip } = await requestMeta();
+  const [target] = await db.select().from(users).where(eq(users.id, id));
+  if (!target) return { ok: false as const, error: "not_found" };
+  if (target.email.toLowerCase() === primaryAdminEmail()) return { ok: false as const, error: "primary" };
+  await db.update(users).set({ status: next }).where(eq(users.id, id));
+  if (next === "disabled") await revokeAllUserSessions(db, id);
+  await recordAudit(db, {
+    action: next === "disabled" ? "admin.team_member_disabled" : "admin.team_member_enabled",
+    actorUserId: admin.id,
+    entityType: "user",
+    entityId: id,
+    ip,
+  });
+  refresh();
+  return { ok: true as const };
 }

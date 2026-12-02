@@ -122,7 +122,7 @@ export async function listThemesForAdmin(db: Database, user: SessionUser) {
 }
 
 export async function createTheme(db: Database, user: SessionUser, raw: z.input<typeof themeSchema>) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   const input = themeSchema.parse(raw);
   const [{ n } = { n: 0 }] = await db
     .select({ n: sql<number>`count(*)`.mapWith(Number) })
@@ -147,7 +147,7 @@ export async function updateTheme(
   id: string,
   patch: Partial<z.input<typeof themeSchema>> & { isActive?: boolean; radioEnabled?: boolean },
 ) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(id)) throw notFound();
   const { isActive, radioEnabled, ...rest } = patch;
   const fields = Object.keys(rest).length ? themeSchema.partial().parse(rest) : {};
@@ -166,7 +166,7 @@ export async function updateTheme(
 
 /** A theme with active subscribers cannot be deleted (their playlist would vanish). */
 export async function deleteTheme(db: Database, user: SessionUser, id: string) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(id)) throw notFound();
   const [{ n } = { n: 0 }] = await db
     .select({ n: sql<number>`count(*)`.mapWith(Number) })
@@ -221,7 +221,7 @@ export async function addTrack(
   file: { body: Buffer; type: string },
   raw: z.input<typeof trackMetaSchema>,
 ) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(themeId)) throw notFound();
   const meta = trackMetaSchema.parse(raw);
   const ext = AUDIO_TYPES[file.type];
@@ -268,7 +268,7 @@ export async function setCover(
   target: { kind: "track" | "theme"; id: string },
   file: { body: Buffer; type: string },
 ) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(target.id)) throw notFound();
   if (!COVER_TYPES.has(file.type)) throw new AppError("VALIDATION", "image_type");
   if (file.body.length === 0 || file.body.length > 8 * 1024 * 1024)
@@ -291,13 +291,13 @@ export async function setCover(
 }
 
 export async function setTrackActive(db: Database, user: SessionUser, trackId: string, isActive: boolean) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(trackId)) throw notFound();
   await db.update(musicTracks).set({ isActive }).where(eq(musicTracks.id, trackId));
 }
 
 export async function deleteTrack(db: Database, user: SessionUser, trackId: string) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(trackId)) throw notFound();
   const [track] = await db
     .update(musicTracks)
@@ -499,7 +499,7 @@ export async function listSubscriptionsForAdmin(db: Database, user: SessionUser)
  * restaurant's other active subscription.
  */
 export async function activateSubscription(db: Database, user: SessionUser, id: string, now = new Date()) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(id)) throw notFound();
   return db.transaction(async (tx) => {
     const [sub] = await tx
@@ -539,7 +539,7 @@ export async function activateSubscription(db: Database, user: SessionUser, id: 
 }
 
 export async function cancelSubscription(db: Database, user: SessionUser, id: string) {
-  assertAdmin(user, "music");
+  assertAdmin(user, "music", "manage");
   if (!isUuid(id)) throw notFound();
   await db
     .update(musicSubscriptions)
