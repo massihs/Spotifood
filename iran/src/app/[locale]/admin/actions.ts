@@ -5,6 +5,9 @@ import { z } from "zod";
 import { eq } from "drizzle-orm";
 import { users } from "@/server/db/schema";
 import { hashPassword } from "@/server/auth/password";
+import { normalizeIranMobile } from "@/lib/phone";
+import { sms } from "@/server/infra/sms";
+import { enforceRateLimit } from "@/server/infra/rate-limit";
 import { revokeAllUserSessions } from "@/server/auth/sessions";
 import { emailSchema, passwordSchema } from "@/server/modules/auth/schemas";
 import { isUniqueViolation } from "@/server/db/errors";
@@ -273,4 +276,18 @@ export async function setTeamStatusAction(userId: string, status: "active" | "di
   });
   refresh();
   return { ok: true as const };
+}
+
+/** Team tab: is SMS really sent (Kavenegar configured), and a test message to a number. */
+export async function testSmsAction(rawPhone: string) {
+  const admin = await requireSuperAdmin();
+  const phone = normalizeIranMobile(String(rawPhone ?? ""));
+  if (!phone) return { ok: false as const, error: "invalid_phone" };
+  try {
+    await enforceRateLimit("proCode", `test:${admin.id}`);
+    const res = await sms().send(phone, "اسپاتیفود: پیامک آزمایشی — ارسال پیامک کار می‌کند.");
+    return { ok: true as const, provider: sms().name, ref: res.ref };
+  } catch (e) {
+    return { ok: false as const, error: e instanceof Error ? e.message.slice(0, 200) : "unknown" };
+  }
 }

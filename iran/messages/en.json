@@ -837,6 +837,18 @@
         "self": "You cannot change your own account here.",
         "primary": "The primary account cannot be changed here.",
         "not_found": "Account not found."
+      },
+      "sms": {
+        "live": "SMS: Kavenegar connected.",
+        "liveHint": "Codes (mobile, forgotten password) are sent by SMS.",
+        "off": "SMS: not configured.",
+        "offHint": "Codes are not sent: add SMS_PROVIDER=kavenegar and KAVENEGAR_API_KEY in Liara, then restart.",
+        "phone": "Test number",
+        "test": "Send a test SMS",
+        "sent": "Sent through Kavenegar.",
+        "logged": "Not sent: SMS is not configured (logged only).",
+        "invalid": "Invalid number.",
+        "failed": "Kavenegar failed: {error}"
       }
     },
     "readOnly": "Read-only access: you can view this page, not change it."

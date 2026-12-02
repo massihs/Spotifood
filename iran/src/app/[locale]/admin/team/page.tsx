@@ -8,7 +8,8 @@ import { requireSuperAdmin } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { users } from "@/server/db/schema";
 import { AccessSummary, AdminAccess } from "../users/admin-access";
-import { NewTeamMember, TeamMemberActions } from "./team-ui";
+import { sms } from "@/server/infra/sms";
+import { NewTeamMember, SmsStatus, TeamMemberActions } from "./team-ui";
 
 /** The Spotifood team: accounts with admin access, created and managed by super admins only. */
 export default function AdminTeamPage() {
@@ -44,6 +45,7 @@ async function Team() {
   return (
     <>
       <PageHeader title={t("title")} description={t("subtitle")} actions={<NewTeamMember />} />
+      <SmsStatus provider={sms().name} />
       <Card className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead className="border-b border-border text-fg-muted">

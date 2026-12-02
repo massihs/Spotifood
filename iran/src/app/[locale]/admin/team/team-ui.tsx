@@ -6,7 +6,12 @@ import { KeyRound, Plus } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Dialog, useDialog } from "@/components/ui/dialog";
 import { Field } from "@/components/ui/input";
-import { createTeamMemberAction, setTeamPasswordAction, setTeamStatusAction } from "../actions";
+import {
+  createTeamMemberAction,
+  setTeamPasswordAction,
+  setTeamStatusAction,
+  testSmsAction,
+} from "../actions";
 import { AccessFields } from "../users/admin-access";
 
 /** "New account" button + form: name, sign-in email, password, and the access. */
@@ -169,5 +174,61 @@ function PasswordForm({ userId }: { userId: string }) {
         </Button>
       </div>
     </form>
+  );
+}
+
+/** SMS status (Kavenegar or not) and a test message: SMS codes depend on it. */
+export function SmsStatus({ provider }: { provider: string }) {
+  const t = useTranslations("admin.team.sms");
+  const [phone, setPhone] = useState("");
+  const [result, setResult] = useState<{ ok: boolean; text: string } | null>(null);
+  const [pending, start] = useTransition();
+  const live = provider === "kavenegar";
+  return (
+    <div className="mb-4 rounded-2xl border border-border bg-surface p-4">
+      <p className="text-sm">
+        <span className={live ? "font-semibold text-success" : "font-semibold text-warning"}>
+          {live ? t("live") : t("off")}
+        </span>{" "}
+        <span className="text-fg-muted">{live ? t("liveHint") : t("offHint")}</span>
+      </p>
+      <form
+        className="mt-3 flex flex-wrap items-center gap-2"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setResult(null);
+          start(async () => {
+            const res = await testSmsAction(phone);
+            setResult(
+              res.ok
+                ? { ok: true, text: res.provider === "kavenegar" ? t("sent") : t("logged") }
+                : {
+                    ok: false,
+                    text: res.error === "invalid_phone" ? t("invalid") : t("failed", { error: res.error }),
+                  },
+            );
+          });
+        }}
+      >
+        <input
+          type="tel"
+          inputMode="tel"
+          dir="ltr"
+          placeholder="09xx xxx xxxx"
+          value={phone}
+          onChange={(e) => setPhone(e.target.value)}
+          aria-label={t("phone")}
+          className="h-9 w-44 rounded-lg border border-border bg-surface px-3 text-sm"
+        />
+        <Button type="submit" size="sm" variant="secondary" disabled={pending || phone.trim().length < 10}>
+          {pending ? "…" : t("test")}
+        </Button>
+        {result ? (
+          <span role="status" className={result.ok ? "text-sm text-success" : "text-sm text-danger"}>
+            {result.text}
+          </span>
+        ) : null}
+      </form>
+    </div>
   );
 }
