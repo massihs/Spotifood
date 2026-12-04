@@ -281,7 +281,27 @@
       }
     },
     "howEyebrow": "Simple start",
-    "ctaDemo": "Try the demo"
+    "ctaDemo": "Try the demo",
+    "howPage": {
+      "metaTitle": "How Spotifood works — full video",
+      "eyebrow": "How it works",
+      "title": "Spotifood, from start to finish",
+      "subtitle": "In four minutes, see how Spotifood runs a whole restaurant: from the menu and table ordering to the kitchen, the till, stock and reports.",
+      "chaptersTitle": "Chapters",
+      "persianNote": "The video's captions are in Persian.",
+      "ctaSignup": "Create my restaurant",
+      "ctaDemo": "Try the demo",
+      "chapters": {
+        "setup": "Set up in minutes",
+        "guests": "The guest experience",
+        "kitchen": "Orders and kitchen",
+        "pos": "Till and payments",
+        "growth": "Customers and growth",
+        "stock": "Stock and branches",
+        "reports": "Reports and accounting",
+        "team": "Team and control"
+      }
+    }
   },
   "auth": {
     "loginTitle": "Welcome back",

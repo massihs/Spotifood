@@ -29,6 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("", 1),
     entry("/restaurants", 0.9),
     entry("/pricing", 0.7),
+    entry("/how-it-works", 0.7),
     entry("/radio", 0.4),
     ...places.map((p) => entry(`/r/${p.slug}`, 0.8)),
   ];

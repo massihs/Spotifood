@@ -281,7 +281,27 @@
       }
     },
     "howEyebrow": "Démarrage simple",
-    "ctaDemo": "Essayer la démo"
+    "ctaDemo": "Essayer la démo",
+    "howPage": {
+      "metaTitle": "Comment fonctionne Spotifood — vidéo complète",
+      "eyebrow": "Comment ça marche",
+      "title": "Spotifood, du début à la fin",
+      "subtitle": "En quatre minutes, découvrez comment Spotifood gère tout le restaurant : du menu et de la commande à table jusqu'à la cuisine, la caisse, le stock et les rapports.",
+      "chaptersTitle": "Chapitres",
+      "persianNote": "Les textes de la vidéo sont en persan.",
+      "ctaSignup": "Créer mon restaurant",
+      "ctaDemo": "Essayer la démo",
+      "chapters": {
+        "setup": "Démarrer en quelques minutes",
+        "guests": "L'expérience client",
+        "kitchen": "Commandes et cuisine",
+        "pos": "Caisse et paiements",
+        "growth": "Clients et croissance",
+        "stock": "Stock et établissements",
+        "reports": "Rapports et comptabilité",
+        "team": "Équipe et contrôle"
+      }
+    }
   },
   "auth": {
     "loginTitle": "Bon retour",

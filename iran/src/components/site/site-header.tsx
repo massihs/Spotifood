@@ -14,7 +14,7 @@ export async function SiteHeader({
   active,
 }: {
   home?: boolean;
-  active?: "restaurants" | "pricing";
+  active?: "restaurants" | "pricing" | "how";
 }) {
   const t = await getTranslations("landing");
   const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
@@ -36,9 +36,12 @@ export async function SiteHeader({
           >
             {t("nav.pricing")}
           </Link>
-          <a href={anchor("how")} className="hover:text-fg">
+          <Link
+            href="/how-it-works"
+            className={cn("hover:text-fg", active === "how" && "font-semibold text-fg")}
+          >
             {t("nav.how")}
-          </a>
+          </Link>
           <a href={anchor("features")} className="hover:text-fg">
             {t("nav.features")}
           </a>

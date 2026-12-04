@@ -24,6 +24,7 @@ export const AREA_ROUTES = {
     "[...rest]",
     "(auth)",
     "pricing",
+    "how-it-works",
     "restaurants",
     "radio",
     "demo",
