@@ -320,6 +320,116 @@
       "title": "Voyez comment fonctionne Spotifood",
       "subtitle": "La vidéo complète, chapitre par chapitre — environ 4 minutes",
       "cta": "Regarder la vidéo"
+    },
+    "home": {
+      "hero": {
+        "title": "Pour les soirs où toutes les tables sont pleines.",
+        "lead": "Le client commande sur le menu QR, la cuisine le voit tout de suite et, en fin de soirée, les comptes tombent juste. Spotifood réunit le menu, la caisse, la cuisine et les rapports, et fonctionne sur les téléphones, tablettes et ordinateurs que vous avez déjà.",
+        "demo": "Essayez d'abord la démo",
+        "video": "la vidéo de 4 minutes",
+        "caption": "L'écran cuisine un soir de service. Chaque commande affiche depuis combien de temps elle attend."
+      },
+      "night": {
+        "title": "Un soir de service, de la première table à la fermeture",
+        "lead": "Les images de cette partie viennent de l'application elle-même, pas d'une maquette publicitaire.",
+        "seated": {
+          "time": "19:30",
+          "title": "La première table s'installe",
+          "body": "Les clients pointent leur téléphone vers le code de la table et voient le menu avec photos et prix. Rien à installer, pas besoin d'attendre le serveur. S'ils ont besoin de quelque chose, un bouton appelle le serveur.",
+          "alt": "Le menu de la table sur le téléphone d'un client"
+        },
+        "kitchen": {
+          "time": "19:42",
+          "title": "La commande arrive en cuisine",
+          "body": "La commande s'affiche aussitôt sur les écrans commandes et cuisine, répartie entre les postes : les brochettes au grill, les boissons au bar. Les commandes de la caisse et de Snappfood arrivent dans la même file.",
+          "alt": "L'écran des commandes en cours"
+        },
+        "floor": {
+          "time": "21:15",
+          "title": "La salle d'un coup d'œil",
+          "body": "Le plan de salle montre quelle table a une commande, laquelle attend l'addition et laquelle s'est libérée. Le client peut payer sur place avec Zarinpal, ou le caissier enregistre espèces et carte et une facture officielle est émise.",
+          "alt": "Le plan de salle en direct"
+        },
+        "close": {
+          "time": "23:40",
+          "title": "Après la fermeture",
+          "body": "Le rapport du soir est prêt : ventes par canal, moyens de paiement, meilleures ventes et marge. Plus personne n'additionne les tickets jusqu'à minuit.",
+          "alt": "Rapport des ventes et de la marge"
+        }
+      },
+      "more": {
+        "title": "Tout le reste est là aussi",
+        "lead": "Pas besoin d'un logiciel par tâche. Tout cela est compris dans le même abonnement.",
+        "items": {
+          "pos": {
+            "title": "Caisse",
+            "body": "Vente sur place et par téléphone, ouverture et clôture de caisse"
+          },
+          "waiter": {
+            "title": "Prise de commande serveur",
+            "body": "Sur le téléphone du serveur"
+          },
+          "online": {
+            "title": "Site de commande en ligne",
+            "body": "À emporter et livraison, avec la page du restaurant"
+          },
+          "delivery": {
+            "title": "Livraison et livreurs",
+            "body": "Zones, frais de livraison et attribution des livreurs"
+          },
+          "reservations": {
+            "title": "Réservations et file d'attente",
+            "body": "Avec confirmation par SMS"
+          },
+          "club": {
+            "title": "Club fidélité",
+            "body": "Points, coupons et campagnes SMS"
+          },
+          "inventory": {
+            "title": "Stock et recettes",
+            "body": "Chaque vente déduit les ingrédients du stock"
+          },
+          "branches": {
+            "title": "Plusieurs établissements",
+            "body": "Tous dans un seul compte"
+          },
+          "apps": {
+            "title": "Snappfood et Tapsi Food",
+            "body": "Leurs commandes dans la même file cuisine"
+          },
+          "bots": {
+            "title": "Bots Bale et Telegram",
+            "body": "Menu et commande depuis la messagerie"
+          },
+          "offline": {
+            "title": "Coupures d'internet",
+            "body": "Caisse et cuisine continuent sur le réseau local"
+          },
+          "team": {
+            "title": "Équipe et accès",
+            "body": "Chacun ne voit que les pages dont il a besoin"
+          }
+        }
+      },
+      "video": {
+        "title": "Si vous avez quatre minutes",
+        "body": "La vidéo parcourt toutes les parties dans l'ordre, de la création du menu au rapport du soir. Elle est sans son : on peut la regarder n'importe où.",
+        "cta": "Voir la vidéo"
+      },
+      "iran": {
+        "title": "Conçu pour l'Iran, pas traduit pour lui",
+        "p1": "Les paiements en ligne vont directement de votre propre passerelle Zarinpal à votre compte. Les factures ont une numérotation officielle, la TVA est calculée et vous pouvez les envoyer au système fiscal Moadian.",
+        "p2": "Les prix sont en tomans et les dates au calendrier persan. Le menu client est en persan, et s'affiche en anglais et en arabe pour les clients étrangers.",
+        "p3": "Si internet coupe, la caisse et la cuisine continuent sur le réseau local du restaurant, et tout se synchronise au retour de la connexion."
+      },
+      "contact": {
+        "title": "Parlons-en",
+        "body": "Une question, ou envie de parcourir la démo ensemble ? Écrivez-nous. Si vous avez un compte, vous pouvez aussi discuter avec le support depuis le panneau."
+      },
+      "final": {
+        "title": "Créez votre menu et passez une commande test.",
+        "body": "La création du compte prend quelques minutes, et aucune carte bancaire n'est demandée pour essayer."
+      }
     }
   },
   "auth": {

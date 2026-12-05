@@ -55,10 +55,7 @@ export default async function HowItWorksPage({ params }: Props) {
           className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-96 text-accent opacity-20"
         />
         <div className="relative mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
-          <p className="kashi-btn kashi-frame mx-auto w-fit px-3.5 py-1 text-xs font-bold text-accent-text shadow-[var(--shadow-soft)] [--cut:5px] [--kashi-fill:var(--surface)]">
-            {t("eyebrow")}
-          </p>
-          <h1 className="mt-4 text-center text-3xl font-black tracking-tight text-balance sm:text-5xl">
+          <h1 className="text-center text-3xl font-black tracking-tight text-balance sm:text-5xl">
             {t("title")}
           </h1>
           <p className="mx-auto mt-3 max-w-2xl text-center text-base text-pretty text-fg-muted sm:text-lg">

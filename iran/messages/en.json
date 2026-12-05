@@ -320,6 +320,116 @@
       "title": "See how Spotifood works",
       "subtitle": "The full video, chapter by chapter — about 4 minutes",
       "cta": "Watch the video"
+    },
+    "home": {
+      "hero": {
+        "title": "For the nights when every table is full.",
+        "lead": "Guests order from the QR menu, the kitchen sees it right away, and the numbers add up at the end of the night. Spotifood keeps the menu, the till, the kitchen and the reports in one place, and runs on the phones, tablets and laptops you already have.",
+        "demo": "Try the demo first",
+        "video": "the 4-minute video",
+        "caption": "The kitchen screen on a working night. Each order shows how long ago it came in."
+      },
+      "night": {
+        "title": "A working night, from the first table to closing time",
+        "lead": "The pictures in this part are taken from the app itself, not designed for an ad.",
+        "seated": {
+          "time": "19:30",
+          "title": "The first table sits down",
+          "body": "Guests point their phone at the table's code and see the menu with photos and prices. Nothing to install, no waiting for a waiter. If they need something, one button calls the waiter.",
+          "alt": "The table menu on a guest's phone"
+        },
+        "kitchen": {
+          "time": "19:42",
+          "title": "The order reaches the kitchen",
+          "body": "The order appears at once on the orders and kitchen screens, split between stations: kebabs to the grill, drinks to the bar. Orders from the till and from Snappfood land in the same queue.",
+          "alt": "The live orders screen"
+        },
+        "floor": {
+          "time": "21:15",
+          "title": "The room at a glance",
+          "body": "The floor plan shows which table has an order, which is waiting for the bill and which is free again. Guests can pay right there with Zarinpal, or the cashier records cash and card and an official invoice is issued.",
+          "alt": "The live floor plan"
+        },
+        "close": {
+          "time": "23:40",
+          "title": "After closing",
+          "body": "Tonight's report is ready: sales by channel, payment methods, best sellers and profit. Nobody has to add up receipts until midnight any more.",
+          "alt": "Sales and profit report"
+        }
+      },
+      "more": {
+        "title": "Everything else is here too",
+        "lead": "No need to buy separate software for each job. All of this comes with the same subscription.",
+        "items": {
+          "pos": {
+            "title": "Till",
+            "body": "Walk-in and phone sales, opening and closing the drawer"
+          },
+          "waiter": {
+            "title": "Waiter ordering",
+            "body": "On the waiter's own phone"
+          },
+          "online": {
+            "title": "Online ordering site",
+            "body": "Takeaway and delivery, with the restaurant's own page"
+          },
+          "delivery": {
+            "title": "Delivery and couriers",
+            "body": "Zones, delivery fees and courier assignment"
+          },
+          "reservations": {
+            "title": "Bookings and waitlist",
+            "body": "With SMS confirmation for the guest"
+          },
+          "club": {
+            "title": "Loyalty club",
+            "body": "Points, coupons and SMS campaigns"
+          },
+          "inventory": {
+            "title": "Stock and recipes",
+            "body": "Every sale takes the ingredients out of stock"
+          },
+          "branches": {
+            "title": "Several branches",
+            "body": "All branches in one account"
+          },
+          "apps": {
+            "title": "Snappfood and Tapsi Food",
+            "body": "Their orders in the same kitchen queue"
+          },
+          "bots": {
+            "title": "Bale and Telegram bots",
+            "body": "Menu and ordering inside the messenger"
+          },
+          "offline": {
+            "title": "Internet outages",
+            "body": "Till and kitchen keep going on the local network"
+          },
+          "team": {
+            "title": "Team and access",
+            "body": "Each person sees only the pages they need"
+          }
+        }
+      },
+      "video": {
+        "title": "If you have four minutes",
+        "body": "The video goes through every part in order, from building the menu to the end-of-night report. It has no sound, so you can watch it anywhere.",
+        "cta": "Watch the video"
+      },
+      "iran": {
+        "title": "Built for Iran, not translated for it",
+        "p1": "Online payments go straight from your own Zarinpal gateway to your account. Invoices have official numbering, VAT is calculated and you can send them to the Moadian tax system.",
+        "p2": "Prices are in toman and dates in the Persian calendar. The guest menu is in Persian, and shows in English and Arabic for foreign guests.",
+        "p3": "If the internet goes down, the till and the kitchen keep working on the restaurant's local network and everything syncs when it comes back."
+      },
+      "contact": {
+        "title": "Talk to us",
+        "body": "A question, or want to go through the demo together? Send us an email. If you have an account, you can also chat with support from inside the panel."
+      },
+      "final": {
+        "title": "Build your own menu and place a test order.",
+        "body": "Creating an account takes a few minutes, and no bank card is needed to try it."
+      }
     }
   },
   "auth": {

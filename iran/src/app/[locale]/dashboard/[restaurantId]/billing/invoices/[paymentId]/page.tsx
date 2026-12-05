@@ -22,9 +22,8 @@ export default function BillingInvoicePage(props: Props) {
 async function Invoice({ params }: Props) {
   const { restaurantId, paymentId } = await params;
   const ctx = await requireRestaurant(restaurantId, "restaurant.view", "billing");
-  const [t, th, format, locale, inv] = await Promise.all([
+  const [t, format, locale, inv] = await Promise.all([
     getTranslations("billing"),
-    getTranslations("landing"),
     getFormatter(),
     getLocale(),
     getBillingInvoice(db, ctx, paymentId),
@@ -49,9 +48,13 @@ async function Invoice({ params }: Props) {
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
             <p className="text-2xl font-bold">{COMPANY.name}</p>
-            <p className="mt-1 text-sm text-fg-muted">{th("contact.addressValue")}</p>
+            {COMPANY.address ? (
+              <p className="mt-1 text-sm text-fg-muted">
+                {locale === "fa" || locale === "ar" ? COMPANY.address.fa : COMPANY.address.en}
+              </p>
+            ) : null}
             <p className="text-sm text-fg-muted" dir="ltr">
-              {COMPANY.phone} • {COMPANY.email}
+              {[COMPANY.phone, COMPANY.email].filter(Boolean).join(" • ")}
             </p>
           </div>
           <div className="text-end">
