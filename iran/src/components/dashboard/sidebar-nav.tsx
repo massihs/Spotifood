@@ -70,7 +70,8 @@ function toggleCollapsed(key: string) {
 export function toneOf(_item?: NavItem, _index?: number) {
   void _item;
   void _index;
-  return "text-sidebar-muted group-hover:text-sidebar-fg";
+  // Shades of the brand colour: icons sit on a soft tint, a deeper one on hover.
+  return "bg-accent-50 text-accent-600 group-hover:bg-accent-100 group-hover:text-accent-700";
 }
 
 function Badge({ n, className }: { n?: number; className?: string }) {
@@ -117,7 +118,7 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                 onClick={() => !hasActive && toggleCollapsed(section.key)}
                 aria-expanded={open}
                 aria-controls={id}
-                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-2 text-start text-sm font-bold text-sidebar-muted hover:text-sidebar-fg"
+                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-2 text-start text-sm font-bold text-accent-800/75 hover:text-accent-900"
               >
                 <span className="flex-1">{section.label}</span>
                 {!open && badge ? <Badge n={badge} /> : null}
@@ -143,8 +144,8 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                     className={cn(
                       "group relative flex h-11 items-center gap-3 rounded-xl px-2 text-base font-medium transition-colors",
                       active
-                        ? "bg-sidebar-2 text-sidebar-fg"
-                        : "text-sidebar-muted hover:bg-sidebar-2/60 hover:text-sidebar-fg",
+                        ? "bg-accent-100 text-accent-900"
+                        : "text-sidebar-muted hover:bg-accent-50 hover:text-sidebar-fg",
                     )}
                   >
                     {active ? (
@@ -156,7 +157,9 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                     <span
                       className={cn(
                         "grid size-8 shrink-0 place-items-center rounded-lg transition-transform group-hover:scale-105 [&_svg]:size-[18px]",
-                        active ? "bg-accent text-accent-fg" : toneOf(item, i),
+                        active
+                          ? "bg-gradient-to-br from-accent-400 to-accent-700 text-accent-fg"
+                          : toneOf(item, i),
                       )}
                       aria-hidden="true"
                     >

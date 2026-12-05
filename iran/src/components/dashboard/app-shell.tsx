@@ -134,7 +134,7 @@ export async function AppShell({
     <div
       data-brand={brand}
       data-kind={kind}
-      className="min-h-dvh bg-bg lg:grid lg:grid-cols-[296px_1fr] print:block print:bg-white"
+      className="warm-tones min-h-dvh bg-bg lg:grid lg:grid-cols-[296px_1fr] print:block print:bg-white"
     >
       <a
         href="#main"
@@ -175,7 +175,11 @@ export async function AppShell({
       </div>
 
       <div className="relative min-w-0">
-        {/* Soft brand wash at the top of every page. */}
+        {/* Soft brand wash at the top of every page: a warm tint, then the girih lattice. */}
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-accent-50 to-transparent print:hidden"
+          aria-hidden="true"
+        />
         <div
           className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-56 text-accent opacity-[0.07] print:hidden"
           aria-hidden="true"

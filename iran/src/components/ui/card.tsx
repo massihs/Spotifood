@@ -93,6 +93,7 @@ export function StatCard({
     <Card
       className={cn(
         "overflow-hidden p-5",
+        !solid && "border-accent-100 bg-gradient-to-b from-accent-50 to-surface",
         tone === "ink" && "border-transparent bg-ink text-ink-fg shadow-none",
         tone === "accent" && "border-transparent bg-accent text-accent-fg shadow-none",
         tone === "gradient" && "border-transparent text-white shadow-accent",
@@ -115,7 +116,11 @@ export function StatCard({
           <span
             className={cn(
               "grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5",
-              solid ? "bg-white/18" : colored ? TONE_TILE[colored] : "bg-accent-soft text-accent-text",
+              solid
+                ? "bg-white/18"
+                : colored
+                  ? TONE_TILE[colored]
+                  : "bg-gradient-to-br from-accent-100 to-accent-200 text-accent-700",
             )}
             aria-hidden="true"
           >

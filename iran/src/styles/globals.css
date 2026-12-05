@@ -179,6 +179,92 @@
   --accent-soft-2: oklch(0.36 calc(var(--brand-c) * 0.5) var(--brand-h));
 }
 
+/*
+ * Shades of the brand colour (orange for Spotifood): 50 = a hint, 500 = the brand, 900 = deep.
+ * Used by the panels for tinted cards, icons, charts and the sidebar, so the colour comes in
+ * nuances instead of one flat orange. A restaurant with another brand colour gets its own shades.
+ */
+:root,
+[data-brand] {
+  --accent-50: oklch(0.977 calc(var(--brand-c) * 0.12) var(--brand-h));
+  --accent-100: oklch(0.952 calc(var(--brand-c) * 0.24) var(--brand-h));
+  --accent-200: oklch(0.905 calc(var(--brand-c) * 0.45) var(--brand-h));
+  --accent-300: oklch(0.84 calc(var(--brand-c) * 0.7) var(--brand-h));
+  --accent-400: oklch(0.76 calc(var(--brand-c) * 0.9) var(--brand-h));
+  --accent-500: var(--accent);
+  --accent-600: oklch(calc(var(--brand-l) - 0.08) var(--brand-c) var(--brand-h));
+  --accent-700: oklch(calc(var(--brand-l) - 0.16) calc(var(--brand-c) * 0.9) var(--brand-h));
+  --accent-800: oklch(calc(var(--brand-l) - 0.25) calc(var(--brand-c) * 0.72) var(--brand-h));
+  --accent-900: oklch(calc(var(--brand-l) - 0.33) calc(var(--brand-c) * 0.55) var(--brand-h));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]),
+  :root:not([data-theme="light"]) [data-brand] {
+    --accent-50: oklch(0.21 calc(var(--brand-c) * 0.16) var(--brand-h));
+    --accent-100: oklch(0.25 calc(var(--brand-c) * 0.26) var(--brand-h));
+    --accent-200: oklch(0.31 calc(var(--brand-c) * 0.4) var(--brand-h));
+    --accent-300: oklch(0.42 calc(var(--brand-c) * 0.6) var(--brand-h));
+    --accent-400: oklch(0.55 calc(var(--brand-c) * 0.85) var(--brand-h));
+    --accent-600: oklch(0.74 var(--brand-c) var(--brand-h));
+    --accent-700: oklch(0.8 calc(var(--brand-c) * 0.85) var(--brand-h));
+    --accent-800: oklch(0.86 calc(var(--brand-c) * 0.6) var(--brand-h));
+    --accent-900: oklch(0.92 calc(var(--brand-c) * 0.4) var(--brand-h));
+  }
+}
+:root[data-theme="dark"],
+:root[data-theme="dark"] [data-brand] {
+  --accent-50: oklch(0.21 calc(var(--brand-c) * 0.16) var(--brand-h));
+  --accent-100: oklch(0.25 calc(var(--brand-c) * 0.26) var(--brand-h));
+  --accent-200: oklch(0.31 calc(var(--brand-c) * 0.4) var(--brand-h));
+  --accent-300: oklch(0.42 calc(var(--brand-c) * 0.6) var(--brand-h));
+  --accent-400: oklch(0.55 calc(var(--brand-c) * 0.85) var(--brand-h));
+  --accent-600: oklch(0.74 var(--brand-c) var(--brand-h));
+  --accent-700: oklch(0.8 calc(var(--brand-c) * 0.85) var(--brand-h));
+  --accent-800: oklch(0.86 calc(var(--brand-c) * 0.6) var(--brand-h));
+  --accent-900: oklch(0.92 calc(var(--brand-c) * 0.4) var(--brand-h));
+}
+
+/*
+ * Panels (dashboard, admin): the decorative tones become nuances around the brand hue: saffron,
+ * golden, copper, tangerine, persimmon, rust, terracotta, cinnamon. Green stays green (it reads
+ * as "paid / ready"). Declared on the panel itself, where data-brand sets the hue.
+ */
+.warm-tones {
+  --tone-amber: oklch(0.74 calc(var(--brand-c) * 0.85) calc(var(--brand-h) + 28));
+  --tone-lime: oklch(0.7 calc(var(--brand-c) * 0.7) calc(var(--brand-h) + 42));
+  --tone-sky: oklch(0.6 calc(var(--brand-c) * 0.75) calc(var(--brand-h) + 14));
+  --tone-orange: oklch(0.66 var(--brand-c) var(--brand-h));
+  --tone-rose: oklch(0.58 calc(var(--brand-c) * 0.95) calc(var(--brand-h) - 20));
+  --tone-fuchsia: oklch(0.5 calc(var(--brand-c) * 0.8) calc(var(--brand-h) - 28));
+  --tone-violet: oklch(0.47 calc(var(--brand-c) * 0.62) calc(var(--brand-h) - 6));
+  --tone-indigo: oklch(0.41 calc(var(--brand-c) * 0.45) calc(var(--brand-h) + 4));
+  --tone-teal: oklch(0.55 calc(var(--brand-c) * 0.55) calc(var(--brand-h) + 20));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .warm-tones {
+    --tone-amber: oklch(0.8 calc(var(--brand-c) * 0.8) calc(var(--brand-h) + 28));
+    --tone-lime: oklch(0.78 calc(var(--brand-c) * 0.65) calc(var(--brand-h) + 42));
+    --tone-sky: oklch(0.72 calc(var(--brand-c) * 0.7) calc(var(--brand-h) + 14));
+    --tone-orange: oklch(0.74 var(--brand-c) var(--brand-h));
+    --tone-rose: oklch(0.7 calc(var(--brand-c) * 0.9) calc(var(--brand-h) - 20));
+    --tone-fuchsia: oklch(0.66 calc(var(--brand-c) * 0.8) calc(var(--brand-h) - 28));
+    --tone-violet: oklch(0.64 calc(var(--brand-c) * 0.6) calc(var(--brand-h) - 6));
+    --tone-indigo: oklch(0.6 calc(var(--brand-c) * 0.45) calc(var(--brand-h) + 4));
+    --tone-teal: oklch(0.68 calc(var(--brand-c) * 0.55) calc(var(--brand-h) + 20));
+  }
+}
+:root[data-theme="dark"] .warm-tones {
+  --tone-amber: oklch(0.8 calc(var(--brand-c) * 0.8) calc(var(--brand-h) + 28));
+  --tone-lime: oklch(0.78 calc(var(--brand-c) * 0.65) calc(var(--brand-h) + 42));
+  --tone-sky: oklch(0.72 calc(var(--brand-c) * 0.7) calc(var(--brand-h) + 14));
+  --tone-orange: oklch(0.74 var(--brand-c) var(--brand-h));
+  --tone-rose: oklch(0.7 calc(var(--brand-c) * 0.9) calc(var(--brand-h) - 20));
+  --tone-fuchsia: oklch(0.66 calc(var(--brand-c) * 0.8) calc(var(--brand-h) - 28));
+  --tone-violet: oklch(0.64 calc(var(--brand-c) * 0.6) calc(var(--brand-h) - 6));
+  --tone-indigo: oklch(0.6 calc(var(--brand-c) * 0.45) calc(var(--brand-h) + 4));
+  --tone-teal: oklch(0.68 calc(var(--brand-c) * 0.55) calc(var(--brand-h) + 20));
+}
+
 /* Dark sidebar: every token-based component inside (links, switchers, cards) adapts. */
 .on-dark {
   --surface: var(--sidebar-2);
@@ -296,6 +382,16 @@
   --color-info: var(--info);
   --color-info-soft: var(--info-soft);
   --color-accent-soft-2: var(--accent-soft-2);
+  --color-accent-50: var(--accent-50);
+  --color-accent-100: var(--accent-100);
+  --color-accent-200: var(--accent-200);
+  --color-accent-300: var(--accent-300);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+  --color-accent-800: var(--accent-800);
+  --color-accent-900: var(--accent-900);
   --color-sidebar: var(--sidebar);
   --color-sidebar-2: var(--sidebar-2);
   --color-sidebar-fg: var(--sidebar-fg);

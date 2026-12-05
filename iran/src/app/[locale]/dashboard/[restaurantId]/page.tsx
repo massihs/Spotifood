@@ -586,7 +586,9 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                   <div
                     className={cn(
                       "w-full origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-md",
-                      i === 6 ? "bg-accent" : "bg-accent/25 group-hover:bg-accent/45",
+                      i === 6
+                        ? "bg-gradient-to-t from-accent-700 to-accent-400"
+                        : "bg-gradient-to-t from-accent-300 to-accent-200 group-hover:from-accent-400 group-hover:to-accent-300",
                     )}
                     style={{
                       height: `${Math.max(4, (d.cents / max) * 100)}%`,
