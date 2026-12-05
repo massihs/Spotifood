@@ -31,6 +31,7 @@ import {
   Store,
   UtensilsCrossed,
   WifiOff,
+  Play,
 } from "@/components/icons";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
@@ -141,6 +142,15 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 >
                   {t("ctaDemo")}
                 </a>
+                <Link
+                  href="/how-it-works"
+                  className="inline-flex h-12 items-center gap-2.5 px-2 font-semibold text-white/85 transition hover:text-white"
+                >
+                  <span className="grid size-9 place-items-center rounded-full bg-white/15 ring-1 ring-white/25">
+                    <Play className="size-4 fill-current" aria-hidden="true" />
+                  </span>
+                  {t("howVideo.hero")}
+                </Link>
               </div>
               <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/65">
                 {(["noApp", "zarinpal", "invoice"] as const).map((k) => (
@@ -298,6 +308,37 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 </li>
               ))}
             </ol>
+            {/* The full product video: a big, visible way into "how it works". */}
+            <Link
+              href="/how-it-works"
+              className="group relative mt-12 block overflow-hidden rounded-3xl bg-ink shadow-[var(--shadow-float)] ring-1 ring-border sm:mt-16"
+            >
+              <img
+                src="/videos/spotifood-how-it-works.jpg"
+                alt=""
+                width={1280}
+                height={720}
+                loading="lazy"
+                className="aspect-video w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.02] group-hover:opacity-100"
+              />
+              <span className="absolute inset-0 hidden bg-gradient-to-t from-black/75 via-black/10 to-transparent sm:block" />
+              <span className="absolute inset-x-0 top-0 grid aspect-video place-items-center">
+                <span className="grid size-16 place-items-center rounded-full bg-accent text-accent-fg shadow-[0_12px_40px_-8px_var(--accent)] transition group-hover:scale-110 sm:size-24">
+                  <Play className="size-7 translate-x-0.5 fill-current sm:size-10" aria-hidden="true" />
+                </span>
+              </span>
+              <span className="flex flex-wrap items-end justify-between gap-3 p-5 text-white sm:absolute sm:inset-x-0 sm:bottom-0 sm:p-8">
+                <span>
+                  <span className="block text-xl font-black sm:text-3xl">{t("howVideo.title")}</span>
+                  <span className="mt-1 block text-sm text-white/75 sm:text-base">
+                    {t("howVideo.subtitle")}
+                  </span>
+                </span>
+                <span className="kashi-btn inline-flex h-10 items-center bg-white/15 px-4 text-sm font-semibold ring-1 ring-white/25">
+                  {t("howVideo.cta")}
+                </span>
+              </span>
+            </Link>
           </div>
         </section>
 

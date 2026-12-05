@@ -300,7 +300,26 @@
         "stock": "Stock et établissements",
         "reports": "Rapports et comptabilité",
         "team": "Équipe et contrôle"
+      },
+      "explainTitle": "Comment fonctionne Spotifood ?",
+      "explainSubtitle": "Huit parties, une seule plateforme : tout ce que montre la vidéo, en mots simples.",
+      "step": "Partie {n}",
+      "details": {
+        "setup": "Créez un compte, ajoutez votre menu avec photos et prix (ou importez-le depuis Excel ou un menu en ligne) et imprimez un QR code par table. Rien à installer : tout fonctionne dans le navigateur.",
+        "guests": "Le client scanne le code de la table, commande sur un menu illustré, suit sa commande en direct et paie en ligne. Site de commande en ligne, réservations et borne sont aussi prêts.",
+        "kitchen": "Chaque commande, de la table, de la caisse, du site ou des applis de livraison, arrive dans une seule file et part au bon poste de cuisine. Les serveurs commandent depuis leur téléphone ; le plan de salle est en direct.",
+        "pos": "Une caisse rapide pour la vente sur place, l'ouverture et la clôture de caisse, espèces, carte et paiement en ligne, et des factures officielles reliées au système fiscal. Elle marche même hors ligne.",
+        "growth": "Réservations et file d'attente avec confirmation par SMS, club fidélité avec points et coupons, campagnes SMS, enquête après chaque commande et musique sous licence pour la salle.",
+        "stock": "Chaque vente déduit les ingrédients du stock : alertes de rupture, liste de courses et coût de revient de chaque plat. Vente en gros aux entreprises et plusieurs établissements dans une seule vue.",
+        "reports": "Ventes du jour, canaux, heures de pointe et meilleures ventes ; rapport de fin de soirée automatique. Comptabilité complète : journal, dépenses, chèques et taxes.",
+        "team": "Chacun ne voit que les pages dont il a besoin ; pointage, plannings et salaires ; connexion simple de l'équipe sur un appareil partagé. Réglages, domaine personnalisé et support en direct."
       }
+    },
+    "howVideo": {
+      "hero": "Voir la vidéo",
+      "title": "Voyez comment fonctionne Spotifood",
+      "subtitle": "La vidéo complète, chapitre par chapitre — environ 4 minutes",
+      "cta": "Regarder la vidéo"
     }
   },
   "auth": {

@@ -1,4 +1,4 @@
-import { CircleUser, Store } from "@/components/icons";
+import { CircleUser, Play, Store } from "@/components/icons";
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { ThemeToggle } from "@/components/theme-toggle";
@@ -56,6 +56,18 @@ export async function SiteHeader({
           </a>
         </nav>
         <div className="ms-auto flex items-center gap-2">
+          {/* Phones and tablets: the product video stays one tap away. */}
+          <Link
+            href="/how-it-works"
+            aria-label={t("nav.how")}
+            className={cn(
+              "kashi-btn kashi-frame inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg lg:hidden",
+              active === "how" && "bg-accent-soft text-accent-text ring-0",
+            )}
+          >
+            <Play className="size-4 fill-current" aria-hidden="true" />
+            <span className="max-[520px]:sr-only">{t("nav.how")}</span>
+          </Link>
           <Link
             href="/restaurants"
             aria-label={t("nav.restaurants")}

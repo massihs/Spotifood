@@ -300,7 +300,26 @@
         "stock": "Stock and branches",
         "reports": "Reports and accounting",
         "team": "Team and control"
+      },
+      "explainTitle": "How does Spotifood work?",
+      "explainSubtitle": "Eight parts, one platform: everything in the video, in plain words.",
+      "step": "Part {n}",
+      "details": {
+        "setup": "Create an account, add your menu with photos and prices (or import it from Excel or an online menu) and print a QR code for each table. Nothing to install: it all runs in the browser.",
+        "guests": "Guests scan the table's code, order from a picture menu, follow their order live and pay online. An online ordering site, bookings and a kiosk are ready too.",
+        "kitchen": "Every order, from tables, the till, the website or delivery apps, lands in one queue and goes to the right kitchen station. Waiters take orders on their phone; the floor plan is live.",
+        "pos": "A fast till for walk-in sales, opening and closing the cash drawer, cash, card and online payments, and official invoices linked to the tax system. It even works offline.",
+        "growth": "Bookings and a waiting list with SMS confirmation, a loyalty club with points and coupons, SMS campaigns, a survey after each order, and licensed music for the room.",
+        "stock": "Each sale takes the ingredients out of stock: low-stock alerts, a shopping list and the cost of every dish. Wholesale to businesses, and several branches in one view.",
+        "reports": "Sales of the day, channels, busy hours and best sellers; an automatic end-of-night report. Full accounting with a journal, expenses, cheques and taxes.",
+        "team": "Each person sees only the pages they need; attendance, shifts and pay; simple team sign-in on a shared device. Settings, your own domain and live support."
       }
+    },
+    "howVideo": {
+      "hero": "Watch the video",
+      "title": "See how Spotifood works",
+      "subtitle": "The full video, chapter by chapter — about 4 minutes",
+      "cta": "Watch the video"
     }
   },
   "auth": {
