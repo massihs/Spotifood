@@ -22,7 +22,8 @@ export async function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl">
       <Beacon />
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        <Logo />
+        {/* Very small phones (under 360px): the mark alone, so the bar fits. */}
+        <Logo className="max-[359px]:[&>span]:hidden" />
         <nav className="ms-6 hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-fg-muted lg:flex">
           <Link
             href="/restaurants"
@@ -55,7 +56,9 @@ export async function SiteHeader({
             {t("nav.contact")}
           </a>
         </nav>
-        <div className="ms-auto flex items-center gap-2">
+        {/* Phones: only what fits in 360px (video, sign-in, sign-up); the guide and the guest
+            account stay in the footer. min-w-0 so the bar can never widen the page. */}
+        <div className="ms-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
           {/* Phones and tablets: the product video stays one tap away. */}
           <Link
             href="/how-it-works"
@@ -72,7 +75,7 @@ export async function SiteHeader({
             href="/restaurants"
             aria-label={t("nav.restaurants")}
             className={cn(
-              "kashi-btn kashi-frame inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg lg:hidden",
+              "kashi-btn kashi-frame hidden h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:inline-flex lg:hidden",
               active === "restaurants" && "bg-accent-soft text-accent-text ring-0",
             )}
           >
@@ -85,18 +88,18 @@ export async function SiteHeader({
           <Link
             href="/account"
             aria-label={t("nav.account")}
-            className="kashi-btn kashi-frame inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg"
+            className="kashi-btn kashi-frame hidden h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:inline-flex"
           >
             <CircleUser className="size-4" aria-hidden="true" />
             <span className="hidden 2xl:inline">{t("nav.account")}</span>
           </Link>
           <Link
             href="/login"
-            className="kashi-btn inline-flex h-9 items-center px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:px-4"
+            className="kashi-btn inline-flex h-9 items-center px-2 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:px-4"
           >
             {t("ctaSecondary")}
           </Link>
-          <Link href="/signup" className={buttonClasses("accent", "sm", "h-9 px-4")}>
+          <Link href="/signup" className={buttonClasses("accent", "sm", "h-9 px-3 sm:px-4")}>
             {/* Phones: the short label, so the bar never overflows in English or French. */}
             <span className="sm:hidden">{t("footer.signup")}</span>
             <span className="hidden sm:inline">{t("ctaPrimary")}</span>

@@ -324,10 +324,12 @@
     "home": {
       "hero": {
         "title": "For the nights when every table is full.",
-        "lead": "Guests order from the QR menu, the kitchen sees it right away, and the numbers add up at the end of the night. Spotifood keeps the menu, the till, the kitchen and the reports in one place, and runs on the phones, tablets and laptops you already have.",
-        "demo": "Try the demo first",
-        "video": "the 4-minute video",
-        "caption": "The kitchen screen on a working night. Each order shows how long ago it came in."
+        "lead": "QR menu, till, kitchen screen and reports in one app. Guests order from the table, the kitchen sees it right away, and the numbers add up at the end of the night.",
+        "demo": "See the demo",
+        "video": "4-minute video",
+        "caption": "The kitchen screen on a working night. Each order shows how long ago it came in.",
+        "note": "Nothing for guests to install; runs on the phones, tablets and laptops you already have.",
+        "phoneAlt": "The table menu on a guest's phone"
       },
       "night": {
         "title": "A working night, from the first table to closing time",
@@ -409,6 +411,11 @@
             "title": "Team and access",
             "body": "Each person sees only the pages they need"
           }
+        },
+        "groups": {
+          "room": "In the room",
+          "back": "Behind the scenes",
+          "outside": "Beyond the restaurant"
         }
       },
       "video": {
@@ -420,15 +427,25 @@
         "title": "Built for Iran, not translated for it",
         "p1": "Online payments go straight from your own Zarinpal gateway to your account. Invoices have official numbering, VAT is calculated and you can send them to the Moadian tax system.",
         "p2": "Prices are in toman and dates in the Persian calendar. The guest menu is in Persian, and shows in English and Arabic for foreign guests.",
-        "p3": "If the internet goes down, the till and the kitchen keep working on the restaurant's local network and everything syncs when it comes back."
+        "p3": "If the internet goes down, the till and the kitchen keep working on the restaurant's local network and everything syncs when it comes back.",
+        "p1Title": "Payments and official invoices",
+        "p2Title": "Persian, toman, Persian calendar",
+        "p3Title": "When the internet is down"
       },
       "contact": {
         "title": "Talk to us",
-        "body": "A question, or want to go through the demo together? Send us an email. If you have an account, you can also chat with support from inside the panel."
+        "body": "A question, or want to go through the demo together? Send us an email. If you have an account, you can also chat with support from inside the panel.",
+        "short": "A question? Write to us:"
       },
       "final": {
         "title": "Build your own menu and place a test order.",
         "body": "Creating an account takes a few minutes, and no bank card is needed to try it."
+      },
+      "food": {
+        "title": "Your menu, as your guests see it",
+        "body": "These are real dishes from Brielle, with the names and prices shown on its table menu on Spotifood.",
+        "cta": "Brielle's full menu",
+        "toman": "toman"
       }
     }
   },

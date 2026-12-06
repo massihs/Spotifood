@@ -324,10 +324,12 @@
     "home": {
       "hero": {
         "title": "Pour les soirs où toutes les tables sont pleines.",
-        "lead": "Le client commande sur le menu QR, la cuisine le voit tout de suite et, en fin de soirée, les comptes tombent juste. Spotifood réunit le menu, la caisse, la cuisine et les rapports, et fonctionne sur les téléphones, tablettes et ordinateurs que vous avez déjà.",
-        "demo": "Essayez d'abord la démo",
-        "video": "la vidéo de 4 minutes",
-        "caption": "L'écran cuisine un soir de service. Chaque commande affiche depuis combien de temps elle attend."
+        "lead": "Menu QR, caisse, écran cuisine et rapports dans une seule application. Le client commande à table, la cuisine le voit tout de suite et les comptes tombent juste en fin de soirée.",
+        "demo": "Voir la démo",
+        "video": "Vidéo de 4 minutes",
+        "caption": "L'écran cuisine un soir de service. Chaque commande affiche depuis combien de temps elle attend.",
+        "note": "Rien à installer pour les clients ; fonctionne sur les téléphones, tablettes et ordinateurs que vous avez déjà.",
+        "phoneAlt": "Le menu de la table sur le téléphone d'un client"
       },
       "night": {
         "title": "Un soir de service, de la première table à la fermeture",
@@ -409,6 +411,11 @@
             "title": "Équipe et accès",
             "body": "Chacun ne voit que les pages dont il a besoin"
           }
+        },
+        "groups": {
+          "room": "En salle",
+          "back": "En coulisses",
+          "outside": "Hors du restaurant"
         }
       },
       "video": {
@@ -420,15 +427,25 @@
         "title": "Conçu pour l'Iran, pas traduit pour lui",
         "p1": "Les paiements en ligne vont directement de votre propre passerelle Zarinpal à votre compte. Les factures ont une numérotation officielle, la TVA est calculée et vous pouvez les envoyer au système fiscal Moadian.",
         "p2": "Les prix sont en tomans et les dates au calendrier persan. Le menu client est en persan, et s'affiche en anglais et en arabe pour les clients étrangers.",
-        "p3": "Si internet coupe, la caisse et la cuisine continuent sur le réseau local du restaurant, et tout se synchronise au retour de la connexion."
+        "p3": "Si internet coupe, la caisse et la cuisine continuent sur le réseau local du restaurant, et tout se synchronise au retour de la connexion.",
+        "p1Title": "Paiements et factures officielles",
+        "p2Title": "Persan, toman, calendrier persan",
+        "p3Title": "Quand internet coupe"
       },
       "contact": {
         "title": "Parlons-en",
-        "body": "Une question, ou envie de parcourir la démo ensemble ? Écrivez-nous. Si vous avez un compte, vous pouvez aussi discuter avec le support depuis le panneau."
+        "body": "Une question, ou envie de parcourir la démo ensemble ? Écrivez-nous. Si vous avez un compte, vous pouvez aussi discuter avec le support depuis le panneau.",
+        "short": "Une question ? Écrivez-nous :"
       },
       "final": {
         "title": "Créez votre menu et passez une commande test.",
         "body": "La création du compte prend quelques minutes, et aucune carte bancaire n'est demandée pour essayer."
+      },
+      "food": {
+        "title": "Votre menu, tel que vos clients le voient",
+        "body": "Ce sont de vrais plats du restaurant Brielle, avec les noms et les prix affichés sur son menu de table Spotifood.",
+        "cta": "Le menu complet de Brielle",
+        "toman": "tomans"
       }
     }
   },
