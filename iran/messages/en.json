@@ -313,6 +313,35 @@
         "stock": "Each sale takes the ingredients out of stock: low-stock alerts, a shopping list and the cost of every dish. Wholesale to businesses, and several branches in one view.",
         "reports": "Sales of the day, channels, busy hours and best sellers; an automatic end-of-night report. Full accounting with a journal, expenses, cheques and taxes.",
         "team": "Each person sees only the pages they need; attendance, shifts and pay; simple team sign-in on a shared device. Settings, your own domain and live support."
+      },
+      "desktop": {
+        "title": "The desktop app for Windows and Mac",
+        "lead": "The same Spotifood, on the till computer. It prints tickets directly, and if the internet drops, the restaurant keeps going.",
+        "items": {
+          "till": {
+            "title": "The till in its own window",
+            "body": "The app opens the same pages as the website: till, orders, kitchen. Kitchen and bar tickets print straight from this computer to the network printers.",
+            "alt": "Spotifood till in the Windows app"
+          },
+          "offline": {
+            "title": "Internet down? Orders keep coming",
+            "body": "The till computer becomes the restaurant's server. Waiters take orders on their phones, on the same Wi-Fi, with the 6-digit code shown at the top.",
+            "alt": "Taking an order offline in the Mac app"
+          },
+          "kitchen": {
+            "title": "The kitchen still sees everything",
+            "body": "The kitchen screen opens on any screen or tablet on the same network, and tickets come out of the local printer.",
+            "alt": "Offline kitchen screen in the Windows app"
+          },
+          "sync": {
+            "title": "Internet back, everything in place",
+            "body": "Orders and payments go back to the website automatically, with no duplicates. The local number (like H-1) stays next to the website's number.",
+            "alt": "Offline orders sent to the website, in the Mac app"
+          }
+        },
+        "windows": "Download for Windows",
+        "mac": "Download for Mac",
+        "req": "Windows 10 and 11 (64-bit) • macOS 12 or later, Intel and Apple"
       }
     },
     "howVideo": {
@@ -604,7 +633,8 @@
     "adminSupport": "Support",
     "adminHelp": "Help center",
     "adminTeam": "Team",
-    "adminDashboards": "Restaurant dashboards"
+    "adminDashboards": "Restaurant dashboards",
+    "desktop": "Desktop app"
   },
   "dashboard": {
     "welcome": "Hello {name}",
@@ -5722,5 +5752,35 @@
     "forGuests": "For guests",
     "forRestaurants": "For restaurants",
     "restaurantsChatHint": "Restaurants chat with the Spotifood team straight from their dashboard (Help & support button at the top)."
+  },
+  "desktopPage": {
+    "title": "Desktop app",
+    "subtitle": "Spotifood for Windows and Mac: direct ticket printing and working without internet.",
+    "downloadTitle": "Download",
+    "winTitle": "Windows",
+    "winReq": "Windows 10 and 11, 64-bit",
+    "macTitle": "Mac",
+    "macReq": "macOS 12 or later, Intel and Apple silicon",
+    "download": "Download",
+    "installTitle": "Install",
+    "winSteps": {
+      "1": "Open Spotifood-Setup.exe.",
+      "2": "If Windows says it protected your PC, click “More info”, then “Run anyway”.",
+      "3": "When the firewall asks, allow private networks so the waiters' phones can connect."
+    },
+    "macSteps": {
+      "1": "Open Spotifood-mac.dmg and drag Spotifood to Applications.",
+      "2": "The first time, right-click the app, choose “Open”, then “Open” again.",
+      "3": "If macOS says the app is damaged, run in Terminal: xattr -cr /Applications/Spotifood.app"
+    },
+    "afterTitle": "After installing",
+    "after": {
+      "1": "Open the app and sign in with a manager account.",
+      "2": "Open the restaurant and confirm “Activate this PC”.",
+      "3": "From then on the app starts with the computer and offers new versions by itself."
+    },
+    "screensTitle": "Inside the app",
+    "linkedTitle": "This restaurant's computers",
+    "more": "How does it work?"
   }
 }

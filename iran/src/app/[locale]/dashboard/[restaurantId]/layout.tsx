@@ -104,6 +104,8 @@ function arrangeForHotel(
 /** The screen a menu entry opens ("overview" for the dashboard's root). */
 function screenOfHref(href: string, base: string) {
   const seg = href === base ? "overview" : href.slice(base.length + 1).split(/[/?#]/)[0];
+  // The desktop app page belongs with the settings (same right, same people).
+  if (seg === "desktop") return "settings";
   return isScreen(seg) ? seg : "overview";
 }
 
@@ -385,6 +387,14 @@ async function RestaurantShell({
         href: `${base}/billing`,
         label: t("nav.billing"),
         icon: <CreditCard />,
+        groupKey: "manage",
+        group: g.manage,
+      },
+      {
+        show: can(ctx, "restaurant.view"),
+        href: `${base}/desktop`,
+        label: t("nav.desktop"),
+        icon: <Laptop />,
         groupKey: "manage",
         group: g.manage,
       },

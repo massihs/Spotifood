@@ -313,6 +313,35 @@
         "stock": "Chaque vente déduit les ingrédients du stock : alertes de rupture, liste de courses et coût de revient de chaque plat. Vente en gros aux entreprises et plusieurs établissements dans une seule vue.",
         "reports": "Ventes du jour, canaux, heures de pointe et meilleures ventes ; rapport de fin de soirée automatique. Comptabilité complète : journal, dépenses, chèques et taxes.",
         "team": "Chacun ne voit que les pages dont il a besoin ; pointage, plannings et salaires ; connexion simple de l'équipe sur un appareil partagé. Réglages, domaine personnalisé et support en direct."
+      },
+      "desktop": {
+        "title": "Le logiciel pour Windows et Mac",
+        "lead": "Le même Spotifood, sur l'ordinateur de caisse. Il imprime les tickets directement et, si internet coupe, le restaurant continue de tourner.",
+        "items": {
+          "till": {
+            "title": "La caisse dans sa propre fenêtre",
+            "body": "Le logiciel ouvre les mêmes pages que le site : caisse, commandes, cuisine. Les tickets cuisine et bar partent directement de cet ordinateur vers les imprimantes réseau.",
+            "alt": "La caisse Spotifood dans le logiciel Windows"
+          },
+          "offline": {
+            "title": "Plus d'internet ? Les commandes continuent",
+            "body": "L'ordinateur de caisse devient le serveur du restaurant. Les serveurs prennent les commandes sur leur téléphone, sur le même Wi-Fi, avec le code à 6 chiffres affiché en haut.",
+            "alt": "Prise de commande hors ligne dans le logiciel Mac"
+          },
+          "kitchen": {
+            "title": "La cuisine voit tout",
+            "body": "L'écran cuisine s'ouvre sur n'importe quel écran ou tablette du même réseau, et les tickets sortent sur l'imprimante locale.",
+            "alt": "Écran cuisine hors ligne dans le logiciel Windows"
+          },
+          "sync": {
+            "title": "Internet revient, tout est en place",
+            "body": "Commandes et paiements remontent tout seuls sur le site, sans doublon. Le numéro local (comme H-1) reste à côté du numéro du site.",
+            "alt": "Commandes hors ligne envoyées au site, dans le logiciel Mac"
+          }
+        },
+        "windows": "Télécharger pour Windows",
+        "mac": "Télécharger pour Mac",
+        "req": "Windows 10 et 11 (64 bits) • macOS 12 ou plus récent, Intel et Apple"
       }
     },
     "howVideo": {
@@ -604,7 +633,8 @@
     "adminSupport": "Support",
     "adminHelp": "Centre d’aide",
     "adminTeam": "Équipe",
-    "adminDashboards": "Tableaux de bord des restaurants"
+    "adminDashboards": "Tableaux de bord des restaurants",
+    "desktop": "Logiciel de caisse"
   },
   "dashboard": {
     "welcome": "Bonjour {name}",
@@ -5730,5 +5760,35 @@
     "forGuests": "Pour les clients",
     "forRestaurants": "Pour les restaurants",
     "restaurantsChatHint": "Les restaurants écrivent à l’équipe Spotifood depuis leur tableau de bord (bouton Aide et support en haut)."
+  },
+  "desktopPage": {
+    "title": "Logiciel de caisse",
+    "subtitle": "Spotifood pour Windows et Mac : impression directe des tickets et travail sans internet.",
+    "downloadTitle": "Téléchargement",
+    "winTitle": "Windows",
+    "winReq": "Windows 10 et 11, 64 bits",
+    "macTitle": "Mac",
+    "macReq": "macOS 12 ou plus récent, Intel et Apple silicon",
+    "download": "Télécharger",
+    "installTitle": "Installation",
+    "winSteps": {
+      "1": "Ouvrez Spotifood-Setup.exe.",
+      "2": "Si Windows dit avoir protégé votre ordinateur : « Informations complémentaires », puis « Exécuter quand même ».",
+      "3": "Quand le pare-feu demande, autorisez les réseaux privés pour que les téléphones des serveurs se connectent."
+    },
+    "macSteps": {
+      "1": "Ouvrez Spotifood-mac.dmg et glissez Spotifood dans Applications.",
+      "2": "La première fois, clic droit sur l'app, « Ouvrir », puis encore « Ouvrir ».",
+      "3": "Si macOS dit que l'app est endommagée, tapez dans le Terminal : xattr -cr /Applications/Spotifood.app"
+    },
+    "afterTitle": "Après l'installation",
+    "after": {
+      "1": "Ouvrez le logiciel et connectez-vous avec un compte gérant.",
+      "2": "Ouvrez le restaurant et confirmez « Activer ce PC ».",
+      "3": "Ensuite, le logiciel démarre avec l'ordinateur et propose lui-même les nouvelles versions."
+    },
+    "screensTitle": "Dans le logiciel",
+    "linkedTitle": "Les ordinateurs de ce restaurant",
+    "more": "Comment ça marche ?"
   }
 }

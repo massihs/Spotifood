@@ -15,6 +15,7 @@ import {
   Sparkles,
   Users,
 } from "@/components/icons";
+import { DesktopShowcase } from "@/components/site/desktop-showcase";
 import { HowVideo } from "./how-video";
 
 type Props = PageProps<"/[locale]/how-it-works">;
@@ -83,7 +84,8 @@ export default async function HowItWorksPage({ params }: Props) {
               ))}
             </ol>
           </section>
-          <div className="mt-14 flex flex-wrap items-center justify-center gap-3">
+          <DesktopShowcase />
+          <div className="mt-20 flex flex-wrap items-center justify-center gap-3">
             <Link href="/signup" className={buttonClasses("accent", "lg")}>
               {t("ctaSignup")}
             </Link>

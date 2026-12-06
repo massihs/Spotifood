@@ -25,6 +25,7 @@ export function DesktopPanel({
   devices,
   downloads,
   now,
+  hideIntro = false,
 }: {
   restaurantId: string;
   readOnly: boolean;
@@ -32,6 +33,8 @@ export function DesktopPanel({
   downloads: { windows: string | null; mac: string | null };
   /** Server render time: the same "seen 5 min ago" on the server and in the browser. */
   now: number;
+  /** Only the linked PCs (the desktop page shows the rest its own way). */
+  hideIntro?: boolean;
 }) {
   const t = useTranslations("settings.desktop");
   const format = useFormatter();
@@ -40,47 +43,52 @@ export function DesktopPanel({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 sm:grid-cols-3">
-        {(["online", "offline", "sync"] as const).map((k, i) => (
-          <div key={k} className="rounded-2xl bg-surface-2 p-4">
-            <span className="kashi-tile grid size-9 place-items-center bg-surface text-accent-text shadow-[var(--shadow-soft)] [&_svg]:size-4">
-              {[<Laptop key="a" />, <WifiOff key="b" />, <MonitorSmartphone key="c" />][i]}
-            </span>
-            <p className="mt-2 text-sm font-bold">{t(`${k}Title`)}</p>
-            <p className="mt-1 text-xs text-fg-muted">{t(`${k}Body`)}</p>
+      {hideIntro ? null : (
+        <>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {(["online", "offline", "sync"] as const).map((k, i) => (
+              <div key={k} className="rounded-2xl bg-surface-2 p-4">
+                <span className="kashi-tile grid size-9 place-items-center bg-surface text-accent-text shadow-[var(--shadow-soft)] [&_svg]:size-4">
+                  {[<Laptop key="a" />, <WifiOff key="b" />, <MonitorSmartphone key="c" />][i]}
+                </span>
+                <p className="mt-2 text-sm font-bold">{t(`${k}Title`)}</p>
+                <p className="mt-1 text-xs text-fg-muted">{t(`${k}Body`)}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
 
-      <div className="flex flex-wrap gap-2">
-        {downloads.windows ? (
-          <a
-            href={downloads.windows}
-            className="kashi-btn inline-flex h-11 items-center gap-2 bg-fg px-5 text-sm font-semibold text-bg"
-          >
-            <Download className="size-4" aria-hidden="true" />
-            {t("windows")}
-          </a>
-        ) : null}
-        {downloads.mac ? (
-          <a
-            href={downloads.mac}
-            className="kashi-btn kashi-frame inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold [--kashi-fill:var(--surface-2)]"
-          >
-            <Apple className="size-4" aria-hidden="true" />
-            {t("mac")}
-          </a>
-        ) : null}
-        {!downloads.windows && !downloads.mac ? <p className="text-sm text-fg-muted">{t("soon")}</p> : null}
-      </div>
-      <ol className="list-decimal space-y-1 ps-5 text-sm text-fg-muted">
-        <li>{t("step1")}</li>
-        <li>{t("step2")}</li>
-        <li>{t("step3")}</li>
-      </ol>
-
+          <div className="flex flex-wrap gap-2">
+            {downloads.windows ? (
+              <a
+                href={downloads.windows}
+                className="kashi-btn inline-flex h-11 items-center gap-2 bg-fg px-5 text-sm font-semibold text-bg"
+              >
+                <Download className="size-4" aria-hidden="true" />
+                {t("windows")}
+              </a>
+            ) : null}
+            {downloads.mac ? (
+              <a
+                href={downloads.mac}
+                className="kashi-btn kashi-frame inline-flex h-11 items-center gap-2 px-5 text-sm font-semibold [--kashi-fill:var(--surface-2)]"
+              >
+                <Apple className="size-4" aria-hidden="true" />
+                {t("mac")}
+              </a>
+            ) : null}
+            {!downloads.windows && !downloads.mac ? (
+              <p className="text-sm text-fg-muted">{t("soon")}</p>
+            ) : null}
+          </div>
+          <ol className="list-decimal space-y-1 ps-5 text-sm text-fg-muted">
+            <li>{t("step1")}</li>
+            <li>{t("step2")}</li>
+            <li>{t("step3")}</li>
+          </ol>
+        </>
+      )}
       <div>
-        <p className="mb-2 text-sm font-bold">{t("linked")}</p>
+        {hideIntro ? null : <p className="mb-2 text-sm font-bold">{t("linked")}</p>}
         {devices.length ? (
           <ul className="divide-y divide-border overflow-hidden rounded-2xl border border-border">
             {devices.map((d) => (
