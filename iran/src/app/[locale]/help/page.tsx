@@ -1,9 +1,10 @@
-import { BookOpen, ChevronLeft, Search, Store, Utensils } from "@/components/icons";
+import { ChevronLeft, Search, Store, Utensils } from "@/components/icons";
 import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
+import { PageHero } from "@/components/site/page-hero";
 import { SiteHeader } from "@/components/site/site-header";
 import { Link } from "@/i18n/navigation";
 import { db } from "@/server/db/client";
@@ -24,14 +25,8 @@ export default async function HelpPage({ params, searchParams }: Props) {
   return (
     <div className="min-h-dvh bg-bg">
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-        <div className="text-center">
-          <span className="kashi-tile mx-auto grid size-14 place-items-center bg-accent text-accent-fg shadow-accent">
-            <BookOpen className="size-7" aria-hidden="true" />
-          </span>
-          <h1 className="mt-4 text-3xl font-black tracking-tight sm:text-4xl">{t("helpCenter")}</h1>
-          <p className="mt-2 text-fg-muted">{t("helpCenterSubtitle")}</p>
-        </div>
+      <PageHero title={t("helpCenter")} subtitle={t("helpCenterSubtitle")} width="max-w-3xl" />
+      <main className="mx-auto max-w-3xl px-4 pb-14 sm:px-6">
         <Suspense fallback={<div className="mt-8 h-60 animate-pulse rounded-3xl bg-surface-2" />}>
           <Articles searchParams={searchParams} />
         </Suspense>
@@ -67,7 +62,7 @@ async function Articles({ searchParams }: Pick<Props, "searchParams">) {
   );
   return (
     <>
-      <form className="relative mt-8" role="search">
+      <form className="relative" role="search">
         <Search
           className="pointer-events-none absolute start-4 top-1/2 size-5 -translate-y-1/2 text-fg-subtle"
           aria-hidden="true"

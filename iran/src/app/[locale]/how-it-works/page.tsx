@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
+import { PageHero } from "@/components/site/page-hero";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -49,18 +50,9 @@ export default async function HowItWorksPage({ params }: Props) {
   return (
     <div className="min-h-dvh bg-bg">
       <SiteHeader active="how" />
-      <main className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-96 text-accent opacity-20"
-        />
-        <div className="relative mx-auto max-w-6xl px-4 pt-14 pb-20 sm:px-6 sm:pt-20">
-          <h1 className="text-center text-3xl font-black tracking-tight text-balance sm:text-5xl">
-            {t("title")}
-          </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-center text-base text-pretty text-fg-muted sm:text-lg">
-            {t("subtitle")}
-          </p>
+      <main>
+        <PageHero title={t("title")} subtitle={t("subtitle")} plate="chickenpizza" />
+        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <HowVideo
             src="/videos/spotifood-how-it-works.mp4"
             poster="/videos/spotifood-how-it-works.jpg"

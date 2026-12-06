@@ -1,19 +1,11 @@
-import { Check, ChefHat, QrCode } from "@/components/icons";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "@/components/ui/logo";
 import { LanguageSwitcher } from "@/components/language-switcher";
 
-const PHOTOS = [
-  "/landing/pepperoni.jpg",
-  "/landing/salmon.jpg",
-  "/landing/rockshrimp.jpg",
-  "/landing/baconavocado.jpg",
-];
-
 /**
- * Sign in / sign up: the form on one side and, from laptops up, a dark brand panel (what
- * Spotifood does, a few dishes, a live "order ready" chip) on the other.
+ * Sign in / sign up: the form on one side and, from laptops up, the home page's warm panel
+ * (the same line, a real menu on a phone, two of Brielle's pizzas) on the other.
  */
 export default async function AuthLayout({ children }: LayoutProps<"/[locale]">) {
   const t = await getTranslations("landing");
@@ -22,7 +14,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
       <div className="relative flex min-h-dvh flex-col overflow-hidden px-5">
         <div
           aria-hidden="true"
-          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-72 text-accent opacity-20 lg:hidden"
+          className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent-100 to-transparent lg:hidden"
         />
         <header className="relative mx-auto flex w-full max-w-md items-center justify-between py-6">
           <Link href="/" aria-label="Spotifood">
@@ -37,54 +29,43 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
         </main>
       </div>
 
-      <aside className="landing-hero relative hidden overflow-hidden text-white lg:flex lg:flex-col lg:justify-between lg:p-12 xl:p-16">
-        <div className="landing-grid pointer-events-none absolute inset-0" aria-hidden="true" />
-        <div className="relative">
-          <p className="kashi-btn inline-flex items-center gap-2 bg-white/10 px-3.5 py-1.5 text-xs font-semibold text-white/85 ring-1 ring-white/15 ring-white/20 [--cut:5px]">
-            <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />
-            {t("badge")}
-          </p>
-          <h2 className="mt-6 max-w-lg text-4xl leading-[1.15] font-black tracking-tight text-balance xl:text-5xl">
-            {t.rich("titleRich", { hl: (c) => <span className="landing-highlight">{c}</span> })}
+      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-accent-100 via-accent-50 to-accent-200 lg:flex lg:flex-col lg:p-12 xl:p-16">
+        <div
+          aria-hidden="true"
+          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-96 text-accent-700 opacity-[0.08]"
+        />
+        <div className="relative max-w-lg">
+          <h2 className="text-4xl leading-[1.2] font-black tracking-tight text-balance text-accent-900 xl:text-5xl">
+            {t("home.hero.title")}
           </h2>
-          <ul className="mt-7 space-y-3 text-[15px] text-white/80">
-            {(["noApp", "zarinpal", "invoice"] as const).map((k) => (
-              <li key={k} className="flex items-center gap-3">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-accent/90 text-accent-fg">
-                  <Check className="size-3.5" aria-hidden="true" />
-                </span>
-                {t(`trust.${k}`)}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-5 text-[15px] leading-8 text-pretty text-accent-900/75">{t("home.hero.lead")}</p>
         </div>
-
-        <div className="relative mt-10">
-          <div className="grid grid-cols-2 gap-3 xl:gap-4">
-            {PHOTOS.map((src, i) => (
-              <img
-                key={src}
-                src={src}
-                alt=""
-                className={`aspect-[4/3] w-full rounded-2xl object-cover shadow-2xl ring-1 ring-white/10 ${i % 2 ? "translate-y-6" : ""}`}
-              />
-            ))}
-          </div>
-          <div className="landing-float absolute start-6 -top-6 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-[#1c1917] shadow-xl">
-            <span className="kashi-tile grid size-9 place-items-center bg-accent text-accent-fg">
-              <QrCode className="size-5" aria-hidden="true" />
-            </span>
-            <span className="text-sm font-bold">{t("mock.table")}</span>
-          </div>
-          <div className="landing-float-slow absolute end-6 -bottom-2 flex items-center gap-2.5 rounded-2xl bg-white/95 px-3.5 py-2.5 text-[#1c1917] shadow-xl">
-            <span className="kashi-tile grid size-9 place-items-center bg-emerald-500 text-white">
-              <ChefHat className="size-5" aria-hidden="true" />
-            </span>
-            <span className="text-sm font-bold">{t("float.ready")}</span>
+        <div className="relative mt-auto flex min-h-0 flex-1 items-end justify-center pt-10">
+          <img
+            src="/landing/home/plate-pepperoni.webp"
+            alt=""
+            width={900}
+            height={900}
+            className="absolute start-0 bottom-6 w-56 -rotate-12 drop-shadow-[0_25px_35px_rgba(80,30,0,0.3)] xl:w-64"
+          />
+          <img
+            src="/landing/home/plate-greek.webp"
+            alt=""
+            width={900}
+            height={900}
+            className="absolute end-0 top-14 w-44 rotate-6 drop-shadow-[0_25px_35px_rgba(80,30,0,0.3)] xl:w-52"
+          />
+          <div className="relative w-56 rounded-[2.4rem] bg-[#1b120c] p-2 shadow-[0_40px_80px_-20px_rgba(80,30,0,0.55)] xl:w-64">
+            <img
+              src="/landing/home/hero-phone.webp"
+              alt={t("home.hero.phoneAlt")}
+              width={600}
+              height={955}
+              className="block w-full rounded-[1.9rem]"
+            />
           </div>
         </div>
-
-        <p className="relative mt-12 max-w-lg text-sm leading-6 text-white/60">{t("subtitle")}</p>
+        <p className="relative mt-8 text-sm leading-6 text-accent-900/70">{t("home.hero.note")}</p>
       </aside>
     </div>
   );

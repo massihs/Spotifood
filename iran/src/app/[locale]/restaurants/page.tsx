@@ -12,6 +12,7 @@ import {
 } from "@/components/directory/filters";
 import { RestaurantCard, cityLabel } from "@/components/directory/restaurant-card";
 import { SiteFooter } from "@/components/site/site-footer";
+import { PageHero } from "@/components/site/page-hero";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import type { AppLocale } from "@/i18n/config";
@@ -40,24 +41,7 @@ export default async function RestaurantsPage({ params, searchParams }: Props) {
     <div className="min-h-dvh bg-bg">
       <SiteHeader active="restaurants" />
       <main>
-        <section className="relative overflow-hidden bg-bg">
-          <div
-            aria-hidden="true"
-            className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-80 text-accent opacity-20"
-          />
-          <div className="relative mx-auto max-w-6xl px-4 pt-5 pb-1 sm:px-6 sm:pt-14 sm:pb-6">
-            <span className="kashi-btn kashi-frame hidden items-center gap-2 px-3 py-1 text-xs font-medium text-fg-muted [--cut:5px] [--kashi-fill:var(--surface)] sm:inline-flex">
-              <span className="size-1.5 rounded-full bg-accent" />
-              {t("eyebrow")}
-            </span>
-            <h1 className="text-2xl font-bold tracking-tight text-balance sm:mt-4 sm:text-5xl">
-              {t("title")}
-            </h1>
-            <p className="mt-3 hidden max-w-2xl text-base leading-7 text-pretty text-fg-muted sm:block sm:text-lg">
-              {t("subtitle")}
-            </p>
-          </div>
-        </section>
+        <PageHero title={t("title")} subtitle={t("subtitle")} plate="pepperoni" compact />
         <Suspense fallback={<ResultsSkeleton />}>
           <Results searchParams={searchParams} />
         </Suspense>
