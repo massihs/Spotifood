@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Sheet, field, useRun } from "@/components/ui/sheet-kit";
-import { CALL_ICON, CALL_TONES } from "@/components/guest/call-icons";
+import { CALL_ICON, CALL_TILE } from "@/components/guest/call-icons";
 import { cn } from "@/lib/cn";
 import { saveGuestCallsAction } from "./actions";
 
@@ -66,7 +66,7 @@ export function GuestCallsPanel({
       </h2>
       <p className="mt-0.5 mb-3 text-sm text-fg-muted">{hotel ? t("hotelHint") : t("hint")}</p>
       <div className="space-y-2">
-        {list.map((c, i) => {
+        {list.map((c) => {
           const Icon = CALL_ICON[c.icon ?? "bell"] ?? BellRing;
           return (
             <div
@@ -83,7 +83,7 @@ export function GuestCallsPanel({
                 title={t("pickIcon")}
                 className={cn(
                   "group relative grid size-10 shrink-0 place-items-center rounded-xl ring-accent transition hover:ring-2",
-                  CALL_TONES[i % CALL_TONES.length],
+                  CALL_TILE,
                 )}
               >
                 <Icon className="size-5" aria-hidden="true" />

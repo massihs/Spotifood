@@ -279,7 +279,7 @@ function RoomTile({ room, onOpen }: { room: RoomView; onOpen: () => void }) {
       )}
     >
       <span className="flex items-start justify-between gap-1">
-        <span className="text-lg leading-none font-black tabular-nums">{room.label}</span>
+        <span className="text-lg leading-none font-extrabold tabular-nums">{room.label}</span>
         <span className="flex gap-1">
           {room.requests.length ? (
             <span className="inline-flex h-5 min-w-5 items-center justify-center gap-0.5 rounded-full bg-danger px-1 text-[10px] font-bold text-white">

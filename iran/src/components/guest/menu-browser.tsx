@@ -8,7 +8,6 @@ import {
   Rows3,
   Search,
   SlidersHorizontal,
-  Sparkles,
   Trash2,
   TrendingUp,
   X,
@@ -346,21 +345,20 @@ export function MenuBrowser({
                     aria-current={active === c.id ? "true" : undefined}
                     onClick={() => setActive(c.id)}
                     className={cn(
-                      "kashi-btn flex h-11 shrink-0 items-center gap-2 ps-1.5 pe-4 text-base font-bold whitespace-nowrap transition-colors nuit:px-4",
+                      "flex h-10 shrink-0 items-center gap-1.5 rounded-full ps-3.5 pe-4 text-[15px] font-semibold whitespace-nowrap transition-colors nuit:px-4",
                       "atelier:h-11 atelier:rounded-none atelier:border-b-2 atelier:px-0 atelier:text-[17px] atelier:font-medium atelier:shadow-none atelier:ring-0",
                       active === c.id
                         ? "bg-fg text-bg shadow-sm atelier:border-fg atelier:bg-transparent atelier:text-fg nuit:bg-accent nuit:text-accent-fg"
                         : "bg-surface text-fg-muted ring-1 ring-border hover:text-fg atelier:border-transparent atelier:bg-transparent",
                     )}
                   >
-                    <span
+                    <CategoryIcon
+                      icon={c.icon}
                       className={cn(
-                        "grid size-8 place-items-center rounded-full atelier:hidden nuit:hidden",
-                        active === c.id ? "bg-accent text-accent-fg" : "bg-accent-soft text-accent-text",
+                        "size-[18px] shrink-0 atelier:hidden nuit:hidden",
+                        active === c.id ? "opacity-90" : "text-fg-subtle",
                       )}
-                    >
-                      <CategoryIcon icon={c.icon} className="size-[18px]" />
-                    </span>
+                    />
                     {c.name}
                   </a>
                 ))}
@@ -378,7 +376,7 @@ export function MenuBrowser({
           <button
             type="button"
             onClick={() => setFilter("all")}
-            className="kashi-btn inline-flex h-8 items-center gap-1.5 bg-accent px-3 font-semibold text-accent-fg [--cut:5px]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-full bg-fg px-3 font-semibold text-bg"
           >
             {filterLabel(filter)}
             <X className="size-3.5" aria-hidden="true" />
@@ -391,9 +389,6 @@ export function MenuBrowser({
         {featured.length > 0 ? (
           <section className="pt-4" aria-labelledby="featured-title">
             <div className="flex items-center gap-2 px-4 atelier:px-5">
-              <span className="kashi-tile grid size-8 place-items-center bg-accent text-accent-fg shadow-accent atelier:hidden nuit:size-auto nuit:bg-transparent nuit:text-accent nuit:shadow-none">
-                <Sparkles className="size-4" aria-hidden="true" />
-              </span>
               <h2
                 id="featured-title"
                 className="font-menu-display text-2xl font-extrabold tracking-tight atelier:text-[28px] atelier:font-medium nuit:text-lg nuit:font-medium nuit:text-accent-text"
@@ -486,9 +481,6 @@ export function MenuBrowser({
               aria-labelledby={`h-${c.id}`}
             >
               <div className="flex items-center gap-3 px-4 atelier:items-end atelier:px-5">
-                <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text ring-1 ring-accent/10 atelier:hidden nuit:hidden">
-                  <CategoryIcon icon={c.icon} className="size-5" />
-                </span>
                 <h2
                   id={`h-${c.id}`}
                   className="min-w-0 font-menu-display text-2xl leading-tight font-extrabold tracking-tight atelier:flex-1 atelier:text-[32px] atelier:font-medium nuit:flex-1 nuit:font-medium nuit:text-accent-text"
@@ -539,15 +531,13 @@ export function MenuBrowser({
                   aria-current={active === c.id ? "true" : undefined}
                   className={cn(
                     "flex w-full items-center gap-3 rounded-2xl p-2.5 text-start transition-colors",
-                    active === c.id
-                      ? "bg-accent-soft ring-1 ring-accent/40"
-                      : "bg-surface-2 active:bg-surface-3",
+                    active === c.id ? "bg-surface-2 ring-1 ring-fg/20" : "bg-surface-2 active:bg-surface-3",
                   )}
                 >
                   <span
                     className={cn(
                       "grid size-10 shrink-0 place-items-center rounded-xl",
-                      active === c.id ? "bg-accent text-accent-fg" : "bg-surface text-accent-text",
+                      active === c.id ? "bg-fg text-bg" : "bg-surface text-fg-muted",
                     )}
                   >
                     <CategoryIcon icon={c.icon} className="size-5" />

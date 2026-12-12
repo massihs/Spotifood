@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * The public pages' header, in the home page's style: a warm peach band, a brown-orange title,
- * a plain sentence under it and, on wide screens, a real dish from Brielle's menu at the edge.
+ * The public pages' header: a plain band with a bottom rule, the title, a plain sentence under it
+ * and, on wide screens, a real dish from Brielle's menu at the edge.
  */
 export function PageHero({
   title,
@@ -27,15 +27,8 @@ export function PageHero({
 }) {
   return (
     <section
-      className={cn(
-        "relative isolate overflow-hidden bg-gradient-to-b from-accent-100 via-accent-50 to-bg",
-        className,
-      )}
+      className={cn("relative isolate overflow-hidden border-b border-border bg-surface-2", className)}
     >
-      <div
-        aria-hidden="true"
-        className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-80 text-accent-700 opacity-[0.08]"
-      />
       {plate ? (
         <img
           src={`/landing/home/plate-${plate}.webp`}
@@ -50,9 +43,9 @@ export function PageHero({
       >
         <h1
           className={cn(
-            "max-w-3xl font-black",
+            "max-w-3xl font-bold",
             compact ? "text-2xl" : "text-3xl",
-            "leading-tight tracking-tight text-balance text-accent-900 sm:text-5xl",
+            "leading-tight tracking-tight text-balance text-fg sm:text-[2.75rem]",
           )}
         >
           {title}

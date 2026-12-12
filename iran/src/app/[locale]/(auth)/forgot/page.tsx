@@ -11,7 +11,7 @@ export default async function ForgotPage({ params }: PageProps<"/[locale]/forgot
   const t = await getTranslations("auth.forgot");
   return (
     <div>
-      <h1 className="text-[1.75rem] leading-tight font-black">{t("title")}</h1>
+      <h1 className="text-[1.75rem] leading-tight font-bold">{t("title")}</h1>
       <p className="mt-1.5 text-fg-muted">{t("subtitle")}</p>
       <div className="mt-8">
         <ForgotForm />

@@ -1,5 +1,5 @@
 import { COMPANY } from "@/lib/company";
-import { ArrowLeft, ChevronDown, Play } from "@/components/icons";
+import { ArrowLeft, Check, ChevronDown, Play } from "@/components/icons";
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
@@ -67,38 +67,28 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
       <main>
         {/* ── Opening: warm, appetising, real (the guest menu and real dishes) ── */}
-        <section className="relative isolate overflow-hidden bg-gradient-to-b from-accent-100 via-accent-50 to-bg">
-          <div
-            aria-hidden="true"
-            className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 -z-10 h-[34rem] text-accent-700 opacity-[0.08]"
-          />
+        <section className="relative isolate overflow-hidden bg-bg">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:pt-20 lg:pb-24">
             <div className="lg:col-span-6">
-              <h1 className="text-[2.6rem] leading-[1.12] font-black tracking-tight text-balance text-accent-900 sm:text-6xl">
+              <h1 className="text-[2.5rem] leading-[1.15] font-bold tracking-tight text-balance text-fg sm:text-[3.5rem]">
                 {h("hero.title")}
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-9 text-pretty text-fg-muted sm:text-xl sm:leading-10">
                 {h("hero.lead")}
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
-                <Link
-                  href="/signup"
-                  className={buttonClasses("accent", "lg", "px-7 shadow-[0_14px_30px_-12px_var(--accent)]")}
-                >
+                <Link href="/signup" className={buttonClasses("accent", "lg", "px-7")}>
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
-                <a
-                  href={getPathname({ href: "/demo", locale })}
-                  className="kashi-btn inline-flex h-12 items-center bg-surface px-6 font-semibold text-fg ring-1 ring-accent-200 transition hover:ring-accent-400"
-                >
+                <a href={getPathname({ href: "/demo", locale })} className={buttonClasses("secondary", "lg")}>
                   {h("hero.demo")}
                 </a>
                 <Link
                   href="/how-it-works"
-                  className="inline-flex h-12 items-center gap-2.5 px-2 font-semibold text-accent-800 hover:text-accent-900"
+                  className="inline-flex h-12 items-center gap-2.5 px-2 font-semibold text-fg-muted transition-colors hover:text-fg"
                 >
-                  <span className="grid size-9 place-items-center rounded-full bg-accent-600 text-white">
+                  <span className="grid size-9 place-items-center rounded-full border border-border-strong text-fg">
                     <Play className="size-3.5 translate-x-px fill-current" aria-hidden="true" />
                   </span>
                   {h("hero.video")}
@@ -118,7 +108,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── A working night, from the first table to closing time ── */}
         <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-black tracking-tight text-balance sm:text-5xl">
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-[2.75rem] sm:leading-tight">
               {h("night.title")}
             </h2>
             <p className="mt-4 text-lg leading-8 text-fg-muted">{h("night.lead")}</p>
@@ -128,17 +118,15 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               <li
                 key={key}
                 className={cn(
-                  "grid items-center gap-8 overflow-hidden rounded-[2rem] p-6 sm:p-10 lg:grid-cols-12 lg:gap-12",
-                  i % 2 === 0
-                    ? "bg-gradient-to-br from-accent-100 to-accent-50"
-                    : "border border-border bg-surface",
+                  "grid items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:gap-12",
+                  i % 2 === 0 ? "bg-surface-2" : "border border-border bg-surface",
                 )}
               >
                 <div className={cn("lg:col-span-5", i % 2 === 1 && "lg:order-last")}>
-                  <p className="text-4xl font-black text-accent-500 tabular-nums sm:text-5xl">
+                  <p className="inline-flex rounded-full bg-surface px-3 py-1 text-sm font-semibold text-fg-muted tabular-nums ring-1 ring-border">
                     <span dir="ltr">{h(`night.${key}.time`)}</span>
                   </p>
-                  <h3 className="mt-4 text-2xl font-black tracking-tight sm:text-3xl">
+                  <h3 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
                     {h(`night.${key}.title`)}
                   </h3>
                   <p className="mt-4 text-base leading-8 text-fg-muted sm:text-lg sm:leading-9">
@@ -168,7 +156,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <h2 className="text-3xl font-black tracking-tight text-balance sm:text-4xl">
+                <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
                   {h("food.title")}
                 </h2>
                 <p className="mt-4 text-lg leading-8 text-fg-muted">{h("food.body")}</p>
@@ -192,10 +180,10 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                     loading="lazy"
                     className="aspect-square w-full rounded-2xl bg-[#f2f2f2] object-cover transition duration-500 hover:scale-[1.03]"
                   />
-                  <p className="mt-3 text-sm font-bold" dir="auto">
+                  <p className="mt-3 text-sm font-semibold" dir="auto">
                     {persian ? d.fa : d.en}
                   </p>
-                  <p className="text-sm text-accent-text">
+                  <p className="text-sm text-fg-muted tabular-nums">
                     {nf.format(d.price * 1000)} {h("food.toman")}
                   </p>
                 </li>
@@ -207,41 +195,24 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── Everything else in the same subscription, grouped by where it is used ── */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
           <div className="max-w-2xl">
-            <h2 className="text-3xl font-black tracking-tight text-balance sm:text-4xl">{h("more.title")}</h2>
+            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{h("more.title")}</h2>
             <p className="mt-4 text-lg leading-8 text-fg-muted">{h("more.lead")}</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            {GROUPS.map((g, gi) => (
-              <div
-                key={g.key}
-                className={cn(
-                  "rounded-[1.75rem] p-6 sm:p-7",
-                  gi === 1
-                    ? "bg-accent-800 text-white"
-                    : "border border-accent-100 bg-gradient-to-b from-accent-50 to-surface",
-                )}
-              >
-                <h3 className={cn("text-xl font-black", gi === 1 ? "text-white" : "text-accent-900")}>
-                  {h(`more.groups.${g.key}`)}
-                </h3>
+            {GROUPS.map((g) => (
+              <div key={g.key} className="rounded-3xl border border-border bg-surface p-6 sm:p-7">
+                <h3 className="text-lg font-semibold">{h(`more.groups.${g.key}`)}</h3>
                 <ul className="mt-5 space-y-4">
                   {g.items.map((k) => (
                     <li key={k} className="flex gap-3">
-                      <span
-                        className={cn(
-                          "mt-2.5 size-2 shrink-0 rotate-45",
-                          gi === 1 ? "bg-accent-300" : "bg-accent-500",
-                        )}
+                      <Check
+                        className="mt-1 size-4 shrink-0 text-fg-subtle"
+                        weight="bold"
                         aria-hidden="true"
                       />
                       <span>
-                        <span className="block font-bold">{h(`more.items.${k}.title`)}</span>
-                        <span
-                          className={cn(
-                            "mt-0.5 block text-sm leading-6",
-                            gi === 1 ? "text-white/70" : "text-fg-muted",
-                          )}
-                        >
+                        <span className="block font-semibold">{h(`more.items.${k}.title`)}</span>
+                        <span className="mt-0.5 block text-sm leading-6 text-fg-muted">
                           {h(`more.items.${k}.body`)}
                         </span>
                       </span>
@@ -257,16 +228,12 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <section className="px-4 sm:px-6">
           <Link
             href="/how-it-works"
-            className="group relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-[2rem] bg-[#1d130c] p-6 text-white sm:p-10 lg:grid-cols-12"
+            className="group relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-3xl bg-[#171412] p-6 text-white sm:p-10 lg:grid-cols-12"
           >
-            <span
-              aria-hidden="true"
-              className="girih pointer-events-none absolute inset-0 text-accent-400 opacity-[0.07]"
-            />
             <span className="relative lg:col-span-5">
-              <span className="block text-3xl font-black tracking-tight sm:text-4xl">{h("video.title")}</span>
+              <span className="block text-3xl font-bold tracking-tight sm:text-4xl">{h("video.title")}</span>
               <span className="mt-4 block text-lg leading-8 text-white/70">{h("video.body")}</span>
-              <span className="mt-6 inline-flex items-center gap-2 font-bold text-accent-300">
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-white underline-offset-4 group-hover:underline">
                 {h("video.cta")}
                 <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
               </span>
@@ -281,8 +248,8 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 className="aspect-video w-full object-cover transition duration-700 group-hover:scale-[1.02]"
               />
               <span className="absolute inset-0 grid place-items-center">
-                <span className="grid size-16 place-items-center rounded-full bg-accent-500 text-white shadow-[0_12px_40px_-8px_var(--accent)] transition group-hover:scale-110 sm:size-20">
-                  <Play className="size-7 translate-x-0.5 fill-current" aria-hidden="true" />
+                <span className="grid size-16 place-items-center rounded-full bg-white text-[#171412] shadow-lg transition-transform group-hover:scale-105 sm:size-[4.5rem]">
+                  <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
                 </span>
               </span>
             </span>
@@ -291,13 +258,13 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Made for Iran ── */}
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <h2 className="max-w-2xl text-3xl font-black tracking-tight text-balance sm:text-4xl">
+          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             {h("iran.title")}
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {(["p1", "p2", "p3"] as const).map((k) => (
-              <div key={k} className="border-t-2 border-accent-400 pt-5">
-                <h3 className="text-lg font-black text-accent-900">{h(`iran.${k}Title`)}</h3>
+              <div key={k} className="border-t border-border-strong pt-5">
+                <h3 className="text-lg font-semibold">{h(`iran.${k}Title`)}</h3>
                 <p className="mt-3 leading-8 text-fg-muted">{h(`iran.${k}`)}</p>
               </div>
             ))}
@@ -307,18 +274,19 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── FAQ ─────────────────────────────────────────── */}
         <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
           <div className="grid gap-8 lg:grid-cols-12">
-            <h2 className="text-3xl font-black tracking-tight sm:text-4xl lg:col-span-4">{t("faqTitle")}</h2>
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:col-span-4">{t("faqTitle")}</h2>
             <div className="lg:col-span-8">
               {FAQ.map((k) => (
                 <details
                   key={k}
                   className="group border-t border-border py-5 last:border-b [&_summary::-webkit-details-marker]:hidden"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                     {t(`faq.${k}.q`)}
-                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-accent-50 text-accent-700 transition group-open:rotate-180 group-open:bg-accent-500 group-open:text-white">
-                      <ChevronDown className="size-4" aria-hidden="true" />
-                    </span>
+                    <ChevronDown
+                      className="size-5 shrink-0 text-fg-subtle transition-transform group-open:rotate-180"
+                      aria-hidden="true"
+                    />
                   </summary>
                   <p className="mt-3 leading-8 text-fg-muted">{t(`faq.${k}.a`)}</p>
                 </details>
@@ -329,36 +297,36 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Last word + contact (phone and address appear once real ones are set) ── */}
         <section id="contact" className="scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-accent-500 to-accent-700 px-6 py-12 text-white sm:px-12 sm:py-16">
+          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 py-12 text-accent-fg sm:px-12 sm:py-16">
             <img
               src="/landing/home/plate-margherita.webp"
               alt=""
               width={900}
               height={900}
               loading="lazy"
-              className="pointer-events-none absolute -end-24 -bottom-28 hidden w-[26rem] rotate-12 drop-shadow-2xl md:block"
+              className="pointer-events-none absolute -end-24 -bottom-28 hidden w-[26rem] rotate-12 drop-shadow-xl md:block"
             />
             <div className="relative max-w-xl">
-              <h2 className="text-3xl font-black tracking-tight text-balance sm:text-5xl">
+              <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-[2.75rem] sm:leading-tight">
                 {h("final.title")}
               </h2>
               <p className="mt-4 text-lg leading-8 text-white/85">{h("final.body")}</p>
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/signup"
-                  className="kashi-btn inline-flex h-12 items-center gap-2 bg-white px-7 font-bold text-accent-800 transition hover:bg-accent-50"
+                  className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-white px-7 font-semibold text-[#1b1714] transition-colors hover:bg-white/90"
                 >
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
                 <a
                   href={getPathname({ href: "/demo", locale })}
-                  className="kashi-btn inline-flex h-12 items-center bg-white/15 px-6 font-semibold text-white ring-1 ring-white/30 hover:bg-white/20"
+                  className="inline-flex h-12 items-center rounded-[11px] px-6 font-semibold text-white ring-1 ring-white/40 transition-colors hover:bg-white/10"
                 >
                   {h("hero.demo")}
                 </a>
               </div>
-              <p className="mt-10 text-sm text-white/80">
+              <p className="mt-10 text-sm text-white/85">
                 {h("contact.short")}{" "}
                 <a
                   href={`mailto:${COMPANY.email}`}
@@ -495,7 +463,7 @@ async function RestaurantsStrip({ locale }: { locale: string }) {
               <Link
                 href={`/r/${r.slug}`}
                 tabIndex={i >= places.length ? -1 : undefined}
-                className="flex items-center gap-3 rounded-2xl bg-bg py-2 ps-2 pe-4 ring-1 ring-border transition hover:ring-accent-300"
+                className="flex items-center gap-3 rounded-2xl bg-bg py-2 ps-2 pe-4 ring-1 ring-border transition hover:ring-border-strong"
               >
                 <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
                   {r.logo ? (

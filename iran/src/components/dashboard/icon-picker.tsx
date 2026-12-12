@@ -6,7 +6,7 @@ import { CATEGORY_ICON_COMPONENTS } from "@/components/category-icon";
 import { cn } from "@/lib/cn";
 import { CATEGORY_ICON_GROUPS, type CategoryIconGroup, type CategoryIconKey } from "@/lib/category-icons";
 
-/** Grid of the 80 category icons, grouped; submits the chosen key as `name`. */
+/** Grid of the category icons, grouped; submits the chosen key as `name`. */
 export function IconPicker({ name, defaultValue }: { name: string; defaultValue: CategoryIconKey }) {
   const t = useTranslations("menu.icons");
   const [value, setValue] = useState<CategoryIconKey>(defaultValue);
@@ -17,11 +17,19 @@ export function IconPicker({ name, defaultValue }: { name: string; defaultValue:
       ) ?? "dishes",
   );
   const Current = CATEGORY_ICON_COMPONENTS[value];
+  // Some older keys now draw the same picture (cake and cupcake, say): offer each picture once,
+  // through the saved key when it is one of them.
+  const keys = CATEGORY_ICON_GROUPS[group].filter((key, i, all) => {
+    const glyph = CATEGORY_ICON_COMPONENTS[key];
+    if (key === value) return true;
+    if (glyph === Current && (all as readonly string[]).includes(value)) return false;
+    return all.findIndex((k) => CATEGORY_ICON_COMPONENTS[k] === glyph) === i;
+  });
 
   return (
     <fieldset className="min-w-0 space-y-3">
       <legend className="mb-2 flex items-center gap-2 text-sm font-medium">
-        <span className="grid size-8 place-items-center rounded-lg bg-accent text-accent-fg">
+        <span className="grid size-8 place-items-center rounded-lg bg-surface-2 text-fg">
           <Current className="size-[18px]" aria-hidden="true" />
         </span>
         {t("label")}
@@ -37,7 +45,7 @@ export function IconPicker({ name, defaultValue }: { name: string; defaultValue:
             onClick={() => setGroup(g)}
             className={cn(
               "kashi-btn shrink-0 px-3 py-1.5 text-xs font-medium whitespace-nowrap transition-colors [--cut:5px]",
-              group === g ? "bg-accent-soft text-accent-text" : "text-fg-muted hover:bg-surface-2",
+              group === g ? "bg-fg text-bg" : "text-fg-muted hover:bg-surface-2",
             )}
           >
             {t(`groups.${g}`)}
@@ -45,7 +53,7 @@ export function IconPicker({ name, defaultValue }: { name: string; defaultValue:
         ))}
       </div>
       <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-8" role="radiogroup" aria-label={t("label")}>
-        {CATEGORY_ICON_GROUPS[group].map((key) => {
+        {keys.map((key) => {
           const Icon = CATEGORY_ICON_COMPONENTS[key];
           const on = value === key;
           return (
@@ -60,11 +68,11 @@ export function IconPicker({ name, defaultValue }: { name: string; defaultValue:
               className={cn(
                 "grid aspect-square place-items-center rounded-xl border transition-colors",
                 on
-                  ? "border-accent bg-accent-soft text-accent-text"
+                  ? "border-fg bg-surface-2 text-fg"
                   : "border-border text-fg-muted hover:border-border-strong hover:text-fg",
               )}
             >
-              <Icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+              <Icon className="size-5" aria-hidden="true" />
             </button>
           );
         })}

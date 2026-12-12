@@ -128,11 +128,5 @@ export const CALL_ICON: Record<string, LucideIcon> = {
   help: CircleHelp,
   people: Users,
 };
-export const CALL_TONES = [
-  "bg-tone-orange/12 text-tone-orange",
-  "bg-tone-emerald/12 text-tone-emerald",
-  "bg-tone-sky/12 text-tone-sky",
-  "bg-tone-rose/12 text-tone-rose",
-  "bg-tone-violet/12 text-tone-violet",
-  "bg-tone-teal/12 text-tone-teal",
-];
+/** The tile behind a call option's icon: one calm colour for all, the icon tells them apart. */
+export const CALL_TILE = "bg-surface-2 text-fg";

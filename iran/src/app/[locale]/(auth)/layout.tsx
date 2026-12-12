@@ -12,10 +12,6 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
   return (
     <div className="grid min-h-dvh bg-bg lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
       <div className="relative flex min-h-dvh flex-col overflow-hidden px-5">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-gradient-to-b from-accent-100 to-transparent lg:hidden"
-        />
         <header className="relative mx-auto flex w-full max-w-md items-center justify-between py-6">
           <Link href="/" aria-label="Spotifood">
             <Logo />
@@ -29,16 +25,12 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
         </main>
       </div>
 
-      <aside className="relative hidden overflow-hidden bg-gradient-to-br from-accent-100 via-accent-50 to-accent-200 lg:flex lg:flex-col lg:p-12 xl:p-16">
-        <div
-          aria-hidden="true"
-          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-96 text-accent-700 opacity-[0.08]"
-        />
+      <aside className="relative hidden overflow-hidden border-s border-border bg-surface-2 lg:flex lg:flex-col lg:p-12 xl:p-16">
         <div className="relative max-w-lg">
-          <h2 className="text-4xl leading-[1.2] font-black tracking-tight text-balance text-accent-900 xl:text-5xl">
+          <h2 className="text-4xl leading-[1.2] font-bold tracking-tight text-balance text-fg xl:text-[2.75rem]">
             {t("home.hero.title")}
           </h2>
-          <p className="mt-5 text-[15px] leading-8 text-pretty text-accent-900/75">{t("home.hero.lead")}</p>
+          <p className="mt-5 text-[15px] leading-8 text-pretty text-fg-muted">{t("home.hero.lead")}</p>
         </div>
         <div className="relative mt-auto flex min-h-0 flex-1 items-end justify-center pt-10">
           <img
@@ -65,7 +57,7 @@ export default async function AuthLayout({ children }: LayoutProps<"/[locale]">)
             />
           </div>
         </div>
-        <p className="relative mt-8 text-sm leading-6 text-accent-900/70">{t("home.hero.note")}</p>
+        <p className="relative mt-8 text-sm leading-6 text-fg-muted">{t("home.hero.note")}</p>
       </aside>
     </div>
   );

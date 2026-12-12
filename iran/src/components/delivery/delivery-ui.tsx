@@ -119,7 +119,7 @@ export function DispatchBoard({
                     </div>
                     {o.address ? (
                       <p className="mt-2 flex gap-1.5 text-sm text-fg-muted">
-                        <MapPin className="mt-0.5 size-4 shrink-0 text-tone-rose" />
+                        <MapPin className="mt-0.5 size-4 shrink-0 text-fg-subtle" />
                         <span className="line-clamp-2">
                           {o.zoneName ? <b className="text-fg">{o.zoneName} • </b> : null}
                           {o.address}
@@ -223,7 +223,7 @@ export function CourierSettlement({
   return (
     <div className="rounded-2xl border border-border bg-surface">
       <p className="flex items-center gap-2 border-b border-border px-4 py-3 font-semibold">
-        <HandCoins className="size-5 text-tone-amber" />
+        <HandCoins className="size-5 text-fg-subtle" />
         {t("settlement")}
       </p>
       {error ? <p className="px-4 pt-3 text-sm text-danger">{error}</p> : null}
@@ -231,7 +231,7 @@ export function CourierSettlement({
       <ul className="divide-y divide-border">
         {balances.map((b) => (
           <li key={b.courierId} className="flex items-center gap-3 px-4 py-3">
-            <span className="kashi-tile grid size-10 place-items-center bg-tone-sky/15 text-tone-sky">
+            <span className="kashi-tile grid size-10 place-items-center bg-surface-2 text-fg-muted">
               <Bike className="size-5" />
             </span>
             <div className="min-w-0 flex-1">
@@ -302,7 +302,7 @@ export function DeliverySettings({
       <div className="rounded-2xl border border-border bg-surface">
         <div className="flex items-center justify-between border-b border-border px-4 py-3">
           <p className="flex items-center gap-2 font-semibold">
-            <MapPin className="size-5 text-tone-rose" />
+            <MapPin className="size-5 text-fg-subtle" />
             {t("zones")}
           </p>
           {canManage ? (
@@ -346,7 +346,7 @@ export function DeliverySettings({
       </div>
       <div className="rounded-2xl border border-border bg-surface">
         <p className="flex items-center gap-2 border-b border-border px-4 py-3 font-semibold">
-          <Bike className="size-5 text-tone-sky" />
+          <Bike className="size-5 text-fg-subtle" />
           {t("couriers")}
         </p>
         {canManage ? (

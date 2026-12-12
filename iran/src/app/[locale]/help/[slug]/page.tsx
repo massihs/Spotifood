@@ -43,20 +43,16 @@ async function Article({ params }: Pick<Props, "params">) {
     <>
       <SiteHeader />
       <main className="relative isolate">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-72 bg-gradient-to-b from-accent-100 via-accent-50 to-transparent"
-        />
         <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
           <Link
             href="/help"
-            className="kashi-btn inline-flex h-9 items-center gap-1.5 px-3 text-sm font-semibold text-fg-muted hover:bg-surface-2 hover:text-fg"
+            className="inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
           >
             <ArrowRight className="size-4 ltr:rotate-180" aria-hidden="true" />
             {t("helpCenter")}
           </Link>
-          <article className="mt-3 rounded-3xl border border-accent-100 bg-surface p-6 shadow-[var(--shadow-soft)] sm:p-8">
-            <h1 className="text-2xl font-black tracking-tight text-accent-900 sm:text-3xl">{a.title}</h1>
+          <article className="mt-3 rounded-2xl border border-border bg-surface p-6 sm:p-8">
+            <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{a.title}</h1>
             <p className="mt-5 text-[16px] leading-8 whitespace-pre-line">{a.body}</p>
           </article>
         </div>

@@ -93,7 +93,7 @@ async function Account({ searchParams }: Pick<Props, "searchParams">) {
     return (
       <div className="mx-auto max-w-md">
         <div className="mb-6 text-center">
-          <span className="kashi-tile mx-auto grid size-14 place-items-center bg-accent-soft text-accent-text">
+          <span className="kashi-tile mx-auto grid size-14 place-items-center bg-surface-2 text-fg-muted">
             <Salad className="size-7" aria-hidden="true" />
           </span>
           <h1 className="mt-4 text-2xl font-bold tracking-tight">{t("loginTitle")}</h1>
@@ -262,10 +262,6 @@ async function Account({ searchParams }: Pick<Props, "searchParams">) {
         <div className="space-y-5">
           {/* Hero: calories of the day */}
           <section className="relative overflow-hidden rounded-3xl bg-surface p-5 shadow-[var(--shadow-soft)] ring-1 ring-border sm:p-6">
-            <div
-              aria-hidden="true"
-              className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-40 text-accent opacity-20"
-            />
             <div className="relative flex flex-col items-center gap-6 sm:flex-row">
               <Ring
                 ratio={goalsOn ? ratio("kcal") : total.kcal > 0 ? 1 : 0}

@@ -25,7 +25,7 @@ export function ThemeToggle({ className }: { className?: string }) {
       title={`${t(current)} • ${t("switchTo", { mode: t(next) })}`}
       aria-label={t("switchTo", { mode: t(next) })}
       className={cn(
-        "inline-flex size-9 shrink-0 items-center justify-center rounded-full text-fg-muted ring-1 ring-border transition-colors hover:bg-surface-2 hover:text-fg",
+        "inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg",
         className,
       )}
     >

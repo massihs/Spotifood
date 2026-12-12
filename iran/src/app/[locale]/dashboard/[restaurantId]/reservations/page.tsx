@@ -145,7 +145,7 @@ async function Reservations({ params, searchParams }: Pick<Props, "params" | "se
                           ? t("today")
                           : format.dateTime(date, { weekday: "short", timeZone: "UTC" })}
                       </span>
-                      <span className="text-lg leading-none font-black tabular-nums">
+                      <span className="text-lg leading-none font-bold tabular-nums">
                         {format.dateTime(date, { day: "numeric", timeZone: "UTC" })}
                       </span>
                       <span
@@ -226,7 +226,7 @@ async function Reservations({ params, searchParams }: Pick<Props, "params" | "se
                   {x.icon}
                 </span>
                 <span>
-                  <span className="block text-xl leading-none font-black tabular-nums">{x.v}</span>
+                  <span className="block text-xl leading-none font-bold tabular-nums">{x.v}</span>
                   <span className="mt-1 block text-xs text-fg-muted">{t(x.k)}</span>
                 </span>
               </div>

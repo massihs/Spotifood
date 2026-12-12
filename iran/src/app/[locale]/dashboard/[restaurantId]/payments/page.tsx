@@ -81,7 +81,7 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
         <Card className="mb-5 p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex min-w-0 items-start gap-3">
-              <span className="kashi-tile grid size-11 shrink-0 place-items-center bg-accent-soft text-accent-text">
+              <span className="kashi-tile grid size-11 shrink-0 place-items-center bg-surface-2 text-fg-muted">
                 <Landmark className="size-5" aria-hidden="true" />
               </span>
               <div className="min-w-0">

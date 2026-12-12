@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * What a page shows when it has nothing yet: an icon in a soft halo, a short title, one line of
+ * What a page shows when it has nothing yet: a quiet icon, a short title, one line of
  * explanation and, when there is one, the action that fills it. Same look everywhere (lists,
  * boards, reports), instead of a lone sentence in a dashed box.
  */
@@ -26,26 +26,23 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        "relative overflow-hidden rounded-3xl border border-border bg-surface text-center",
+        "relative overflow-hidden rounded-2xl border border-border bg-surface text-center",
         sm ? "px-4 py-7" : "px-6 py-12 sm:py-14",
         className,
       )}
     >
-      {/* A faint girih lattice behind the icon, in the venue's colour. */}
-      <div
-        aria-hidden="true"
-        className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-32 text-accent opacity-[0.12] [--girih-size:36px]"
-      />
       <span
         aria-hidden="true"
         className={cn(
-          "relative mx-auto grid place-items-center rounded-2xl bg-accent-soft text-accent-text ring-8 ring-accent-soft/40",
-          sm ? "size-11 [&_svg]:size-5" : "size-14 [&_svg]:size-7",
+          "relative mx-auto grid place-items-center rounded-full bg-surface-2 text-fg-muted",
+          sm ? "size-10 [&_svg]:size-5" : "size-12 [&_svg]:size-6",
         )}
       >
         {icon}
       </span>
-      <p className={cn("relative font-bold text-balance", sm ? "mt-4 text-sm" : "mt-5 text-lg")}>{title}</p>
+      <p className={cn("relative font-semibold text-balance", sm ? "mt-3 text-sm" : "mt-4 text-base")}>
+        {title}
+      </p>
       {description ? (
         <p
           className={cn(

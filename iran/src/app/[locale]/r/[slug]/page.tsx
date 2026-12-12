@@ -130,7 +130,7 @@ async function Place({ params }: Pick<Props, "params">) {
         <>
           <p className="mt-1 text-sm leading-6 text-fg-muted">{t("profile.bookBody")}</p>
           {/* Tonight for two, one tap away (OpenTable style); other choices on the booking page. */}
-          <p className="mt-4 text-xs font-bold text-fg-subtle">
+          <p className="mt-4 text-xs font-semibold text-fg-subtle">
             {t("bar.today")} • {t("bar.people", { count: 2 })}
           </p>
           {tonight.length ? (
@@ -140,7 +140,7 @@ async function Place({ params }: Pick<Props, "params">) {
                   <Link
                     href={`/r/${place.slug}/book?${bookQuery}&t=${s.time}`}
                     aria-label={t("slots.at", { time: s.time })}
-                    className="inline-flex h-10 min-w-16 items-center justify-center rounded-xl bg-accent px-3 text-sm font-bold text-accent-fg tabular-nums hover:bg-accent-hover"
+                    className="inline-flex h-10 min-w-16 items-center justify-center rounded-lg bg-surface px-3 text-sm font-semibold tabular-nums ring-1 ring-border-strong transition-colors hover:text-accent-text hover:ring-accent"
                     dir="ltr"
                   >
                     {s.time}
@@ -318,7 +318,7 @@ async function Place({ params }: Pick<Props, "params">) {
                 )}
               </span>
               <div className="min-w-0">
-                <h1 className="text-3xl leading-tight font-black tracking-tight text-balance drop-shadow-sm sm:text-5xl">
+                <h1 className="text-3xl leading-tight font-bold tracking-tight text-balance drop-shadow-sm sm:text-5xl">
                   {place.name}
                 </h1>
                 <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm opacity-90">

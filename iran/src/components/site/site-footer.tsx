@@ -51,11 +51,11 @@ export async function SiteFooter() {
         </div>
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
-            <p className="text-sm font-bold">{c.title}</p>
+            <p className="text-sm font-semibold">{c.title}</p>
             <ul className="mt-3 space-y-2.5 text-sm text-fg-muted">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:text-accent-text">
+                  <Link href={l.href} className="transition-colors hover:text-fg">
                     {l.label}
                   </Link>
                 </li>

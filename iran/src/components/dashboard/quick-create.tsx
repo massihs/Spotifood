@@ -12,7 +12,6 @@ export type QuickCreateItem = {
   label: string;
   hint: string;
   icon: ReactNode;
-  tone: string;
 };
 
 /**
@@ -44,9 +43,13 @@ export function QuickCreate({ items }: { items: QuickCreateItem[] }) {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="kashi-btn inline-flex h-10 items-center gap-1.5 bg-accent ps-3 pe-3 text-sm font-bold text-accent-fg shadow-[var(--shadow-soft)] transition-transform active:scale-95 sm:pe-4"
+        className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-accent ps-2.5 pe-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover sm:pe-3.5"
       >
-        <Plus className={cn("size-5 transition-transform", open && "rotate-45")} aria-hidden="true" />
+        <Plus
+          className={cn("size-[18px] transition-transform", open && "rotate-45")}
+          weight="bold"
+          aria-hidden="true"
+        />
         <span className="max-sm:sr-only">{t("button")}</span>
       </button>
       {open ? (
@@ -64,9 +67,7 @@ export function QuickCreate({ items }: { items: QuickCreateItem[] }) {
                   onClick={() => setOpen(false)}
                   className="flex h-full flex-col gap-2 rounded-2xl p-3 transition-colors hover:bg-surface-2"
                 >
-                  <span
-                    className={cn("grid size-9 place-items-center rounded-xl [&_svg]:size-[18px]", i.tone)}
-                  >
+                  <span className="grid size-9 place-items-center rounded-lg bg-surface-2 text-fg-muted [&_svg]:size-[18px]">
                     {i.icon}
                   </span>
                   <span>

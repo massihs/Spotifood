@@ -99,11 +99,11 @@ export default function LedgerPage({ params, searchParams }: Props) {
   );
 }
 
-/** Cheque status chips: the venue's colour while in progress, green or red once settled. */
+/** Cheque status chips: neutral while in progress, green or red once settled. */
 const CHEQUE_TONE: Record<string, string> = {
-  in_hand: "bg-accent-soft text-accent-text",
-  issued: "bg-accent-soft text-accent-text",
-  deposited: "bg-accent-soft text-accent-text",
+  in_hand: "bg-surface-2 text-fg",
+  issued: "bg-surface-2 text-fg",
+  deposited: "bg-surface-2 text-fg",
   cleared: "bg-success-soft text-success",
   bounced: "bg-danger-soft text-danger",
   returned: "bg-surface-3 text-fg-muted",
@@ -117,14 +117,14 @@ const tdNum = "px-3 py-2 text-end tabular-nums";
 
 function Table({ children, min = 640 }: { children: React.ReactNode; min?: number }) {
   return (
-    <div className="overflow-x-auto rounded-xl border border-border bg-surface shadow-[var(--shadow-soft)]">
+    <div className="overflow-x-auto rounded-xl border border-border bg-surface">
       <table
         className={cn(
           "w-full text-sm [&_tbody_tr]:border-t [&_tbody_tr]:border-border",
-          // Header in a pale shade of the venue's colour, rows lit on hover, figures aligned.
-          "[&_thead]:bg-accent-soft/50 [&_thead_th]:font-semibold [&_thead_th]:text-accent-text",
-          "[&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-accent-soft/30",
-          "[&_tfoot]:border-t-2 [&_tfoot]:border-accent/25 [&_tfoot]:bg-accent-soft/40 [&_tfoot]:font-bold",
+          // A grey header, rows lit on hover, the totals row set apart.
+          "[&_thead]:bg-surface-2 [&_thead_th]:font-semibold [&_thead_th]:text-fg-muted",
+          "[&_tbody_tr]:transition-colors [&_tbody_tr:hover]:bg-surface-2/60",
+          "[&_tfoot]:border-t-2 [&_tfoot]:border-border-strong [&_tfoot]:bg-surface-2 [&_tfoot]:font-bold",
         )}
         style={{ minWidth: min }}
       >
@@ -233,14 +233,14 @@ async function Ledger({ params, searchParams }: Props) {
                       </span>
                     </div>
                     <div className="mt-1.5 space-y-1">
-                      <div className="h-2 overflow-hidden rounded-full bg-accent-soft/50">
+                      <div className="h-2 overflow-hidden rounded-full bg-surface-2">
                         <div
                           className="h-full rounded-full bg-accent"
                           style={{ width: `${(d.revenue / max) * 100}%` }}
                         />
                       </div>
                       {d.expense ? (
-                        <div className="h-1.5 overflow-hidden rounded-full bg-accent-soft/50">
+                        <div className="h-1.5 overflow-hidden rounded-full bg-surface-2">
                           <div
                             className="h-full rounded-full bg-accent/40"
                             style={{ width: `${(d.expense / max) * 100}%` }}
@@ -615,7 +615,7 @@ async function Ledger({ params, searchParams }: Props) {
                     {a.name}
                   </Link>
                   {a.isBusiness ? (
-                    <span className="kashi-btn ms-2 bg-accent-soft px-1.5 py-0.5 text-[10px] font-bold text-accent-text [--cut:5px]">
+                    <span className="ms-2 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-fg-muted">
                       B2B
                     </span>
                   ) : null}
@@ -872,7 +872,7 @@ async function Ledger({ params, searchParams }: Props) {
           </thead>
           <tbody>
             {cash.map((c) => (
-              <tr key={c.id} className={c.id === accountId ? "bg-accent-soft/40" : undefined}>
+              <tr key={c.id} className={c.id === accountId ? "bg-surface-2" : undefined}>
                 <td className={td}>
                   <Link href={q({ account: c.id })} className="font-semibold hover:underline">
                     {c.code} {c.name}
@@ -1140,7 +1140,7 @@ async function Ledger({ params, searchParams }: Props) {
       {/* Rooms of the books, then the pages of the open room. */}
       <nav aria-label={t("title")} className="mb-3">
         <div className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 sm:mx-0 sm:px-0">
-          <ul className="flex w-max min-w-full gap-1 rounded-xl bg-accent-soft/50 p-1 ring-1 ring-accent/15 ring-inset">
+          <ul className="flex w-max min-w-full gap-1 rounded-xl bg-surface-2 p-1">
             {GROUPS.map((g) => {
               const active = g.key === group.key;
               return (
@@ -1151,8 +1151,8 @@ async function Ledger({ params, searchParams }: Props) {
                     className={cn(
                       "flex h-10 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-semibold whitespace-nowrap transition-[background-color,color,box-shadow] duration-150",
                       active
-                        ? "bg-surface text-accent-text shadow-[0_1px_3px_hsl(var(--shadow-color)/0.12)] ring-1 ring-accent/25"
-                        : "text-fg-muted hover:bg-accent-soft hover:text-accent-text",
+                        ? "bg-surface text-fg shadow-[0_1px_2px_hsl(var(--shadow-color)/0.1)] ring-1 ring-border"
+                        : "text-fg-muted hover:bg-surface-3/60 hover:text-fg",
                     )}
                   >
                     <g.Icon
@@ -1176,8 +1176,8 @@ async function Ledger({ params, searchParams }: Props) {
                 className={cn(
                   "inline-flex h-8 items-center rounded-lg px-3 text-[13px] font-semibold transition-colors duration-150",
                   k === tab
-                    ? "bg-accent text-white"
-                    : "text-fg-muted ring-1 ring-border ring-inset hover:bg-accent-soft/50 hover:text-accent-text",
+                    ? "bg-fg text-bg"
+                    : "text-fg-muted ring-1 ring-border ring-inset hover:bg-surface-2 hover:text-fg",
                 )}
               >
                 {t(`tabs.${k}`)}
@@ -1188,9 +1188,9 @@ async function Ledger({ params, searchParams }: Props) {
       </nav>
 
       {/* Period: three presets, or any range. */}
-      <div className="mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface p-2 shadow-[var(--shadow-soft)]">
-        <span className="flex items-center gap-1.5 px-2 text-sm font-semibold text-accent-text">
-          <CalendarRange className="size-4 text-accent" aria-hidden="true" />
+      <div className="mb-5 flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface p-2">
+        <span className="flex items-center gap-1.5 px-2 text-sm font-semibold">
+          <CalendarRange className="size-4 text-fg-subtle" aria-hidden="true" />
           <bdi>
             {day(from)} – {day(to)}
           </bdi>
@@ -1203,8 +1203,8 @@ async function Ledger({ params, searchParams }: Props) {
               className={cn(
                 "inline-flex h-8 items-center rounded-lg px-3 text-[13px] font-semibold transition-colors duration-150",
                 preset?.k === p.k
-                  ? "bg-accent-soft text-accent-text ring-1 ring-accent/25 ring-inset"
-                  : "text-fg-muted hover:bg-accent-soft/50 hover:text-accent-text",
+                  ? "bg-surface-2 text-fg ring-1 ring-border-strong ring-inset"
+                  : "text-fg-muted hover:bg-surface-2 hover:text-fg",
               )}
             >
               {t(`quick.${p.k}`)}
@@ -1238,7 +1238,7 @@ async function Ledger({ params, searchParams }: Props) {
           <button className={buttonClasses("secondary", "sm")}>{t("apply")}</button>
         </form>
         {state?.lockedUntil ? (
-          <span className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-accent-soft/50 px-3 text-xs font-semibold text-accent-text">
+          <span className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-surface-2 px-3 text-xs font-semibold text-fg-muted">
             <Lock className="size-3.5" aria-hidden="true" />
             {t("lockedUntil", { day: day(state.lockedUntil) })}
           </span>

@@ -74,16 +74,14 @@ export function HourlyChart({
             >
               <div className="relative flex h-full w-full items-end justify-center">
                 <div
-                  className="absolute inset-x-0 bottom-0 rounded-t-md bg-fg/8 transition-colors group-hover:bg-fg/14"
+                  className="absolute inset-x-0 bottom-0 rounded-t-[4px] bg-fg/7 transition-colors group-hover:bg-fg/12"
                   style={{ height: `${((lastWeek[h] ?? 0) / max) * 100}%` }}
                 />
                 {past ? (
                   <div
                     className={cn(
-                      "relative w-[62%] origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-t-md",
-                      now
-                        ? "bg-gradient-to-t from-accent-700 to-accent-400 shadow-[0_0_0_3px_var(--accent-100)]"
-                        : "bg-gradient-to-t from-accent-500 to-accent-300 group-hover:from-accent-600 group-hover:to-accent-400",
+                      "relative w-[62%] origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-t-[4px]",
+                      now ? "bg-accent-700" : "bg-accent group-hover:bg-accent-600",
                     )}
                     style={{
                       height: `${Math.max((today[h] ?? 0) > 0 ? 3 : 0, ((today[h] ?? 0) / max) * 100)}%`,

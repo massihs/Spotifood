@@ -55,7 +55,7 @@ export async function GuestHeader({
           href="/table/orders"
           className="kashi-btn inline-flex h-9 items-center gap-1.5 bg-surface/95 px-3.5 text-sm font-semibold text-fg shadow-sm backdrop-blur atelier:shadow-none atelier:ring-1 atelier:ring-border"
         >
-          <ReceiptText className="size-4 text-accent-text" aria-hidden="true" />
+          <ReceiptText className="size-4 text-fg-muted" aria-hidden="true" />
           {t("ordersLink", { count: orderCount })}
         </Link>
       ) : null}
@@ -80,7 +80,7 @@ export async function GuestHeader({
   );
   const guestLine = (
     <>
-      <span className="kashi-btn inline-flex items-center bg-accent-soft px-2.5 py-0.5 font-semibold whitespace-nowrap text-accent-text [--cut:5px]">
+      <span className="inline-flex items-center rounded-md bg-surface-2 px-2.5 py-0.5 font-semibold whitespace-nowrap text-fg ring-1 ring-border">
         {t(guest.table.kind === "room" ? "tableBadgeRoom" : "tableBadge", { table: guest.table.label })}
       </span>
       <span className="inline-flex min-w-0 items-center gap-1 text-fg-muted">
@@ -165,9 +165,7 @@ export async function GuestHeader({
             fetchPriority="high"
             className="absolute inset-0 size-full scale-105 object-cover"
           />
-        ) : (
-          <div className="landing-grid absolute inset-0 opacity-30" aria-hidden="true" />
-        )}
+        ) : null}
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/5 to-black/45"
@@ -181,7 +179,7 @@ export async function GuestHeader({
           {logoTile(
             "absolute inset-x-0 -top-10 mx-auto size-20 rounded-[1.5rem] shadow-[var(--shadow-float-sm)] ring-4 ring-surface",
           )}
-          <h1 className="line-clamp-2 font-menu-display text-[22px] leading-tight font-black tracking-tight text-balance break-words sm:text-[26px]">
+          <h1 className="line-clamp-2 font-menu-display text-[22px] leading-tight font-extrabold tracking-tight text-balance break-words sm:text-[26px]">
             {name}
           </h1>
           <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 text-[13px]">

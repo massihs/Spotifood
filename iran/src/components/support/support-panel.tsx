@@ -189,11 +189,11 @@ export function SupportPanel({
         }}
         aria-label={t("open", { count: unread })}
         title={t("title")}
-        className="relative grid size-10 place-items-center rounded-[32%] bg-surface-2 text-fg hover:bg-surface-3"
+        className="relative grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
       >
         <LifeBuoy className="size-5" aria-hidden="true" />
         {unread ? (
-          <span className="absolute -end-1 -top-1 grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1 text-[11px] font-bold text-white tabular-nums ring-2 ring-bg">
+          <span className="absolute -end-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white tabular-nums ring-2 ring-bg">
             {unread}
           </span>
         ) : null}

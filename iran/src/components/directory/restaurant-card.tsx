@@ -99,7 +99,7 @@ export async function RestaurantCard({
                   key={c}
                   className="kashi-btn inline-flex items-center gap-1 bg-surface-2 px-2.5 py-1 text-xs font-semibold [--cut:5px]"
                 >
-                  <Icon className="size-3.5 text-accent-text" aria-hidden="true" />
+                  <Icon className="size-3.5 text-fg-subtle" aria-hidden="true" />
                   {t(`cuisine.${c}`)}
                 </li>
               );
@@ -114,7 +114,7 @@ export async function RestaurantCard({
                   <Link
                     href={`${bookHref}&t=${s.time}`}
                     aria-label={t("slots.at", { time: s.time })}
-                    className="inline-flex h-9 min-w-[3.75rem] items-center justify-center rounded-xl bg-accent px-2.5 text-sm font-bold text-accent-fg tabular-nums shadow-sm transition-colors hover:bg-accent-hover"
+                    className="inline-flex h-9 min-w-[3.75rem] items-center justify-center rounded-lg bg-surface px-2.5 text-sm font-semibold tabular-nums ring-1 ring-border-strong transition-colors hover:text-accent-text hover:ring-accent"
                     dir="ltr"
                   >
                     {s.time}

@@ -35,13 +35,11 @@ export async function DesktopShots({ className }: { className?: string }) {
             />
           </figure>
           <div className={cn("lg:col-span-4", i % 2 ? "lg:order-1" : "")}>
-            <p className="flex items-center gap-2 text-sm font-semibold text-accent-600">
+            <p className="flex items-center gap-2 text-sm font-medium text-fg-muted">
               <Icon className="size-4" aria-hidden="true" />
               {os === "win" ? tp("winTitle") : tp("macTitle")}
             </p>
-            <h3 className="mt-2 text-2xl leading-snug font-black text-balance text-accent-900">
-              {t(`items.${key}.title`)}
-            </h3>
+            <h3 className="mt-2 text-2xl leading-snug font-bold text-balance">{t(`items.${key}.title`)}</h3>
             <p className="mt-3 text-base leading-8 text-pretty text-fg-muted">{t(`items.${key}.body`)}</p>
           </div>
         </li>
@@ -60,7 +58,7 @@ export async function DesktopDownloadButtons({ className }: { className?: string
       {d.windows ? (
         <a
           href={d.windows}
-          className="kashi-btn inline-flex h-12 items-center gap-2 bg-accent-600 px-6 font-bold text-white hover:bg-accent-700"
+          className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-accent px-6 font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
         >
           <Download className="size-5" aria-hidden="true" />
           {t("windows")}
@@ -69,7 +67,7 @@ export async function DesktopDownloadButtons({ className }: { className?: string
       {d.mac ? (
         <a
           href={d.mac}
-          className="kashi-btn inline-flex h-12 items-center gap-2 bg-accent-900 px-6 font-bold text-white hover:bg-accent-800"
+          className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-ink px-6 font-semibold text-ink-fg transition-colors hover:bg-ink-hover"
         >
           <Apple className="size-5" aria-hidden="true" />
           {t("mac")}
@@ -85,7 +83,7 @@ export async function DesktopShowcase() {
   return (
     <section id="desktop" className="mt-24 scroll-mt-24">
       <div className="max-w-3xl">
-        <h2 className="text-3xl leading-tight font-black tracking-tight text-balance text-accent-900 sm:text-4xl">
+        <h2 className="text-3xl leading-tight font-bold tracking-tight text-balance sm:text-4xl">
           {t("title")}
         </h2>
         <p className="mt-4 text-base leading-8 text-pretty text-fg-muted sm:text-lg">{t("lead")}</p>

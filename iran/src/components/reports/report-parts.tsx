@@ -103,10 +103,7 @@ export function Bars({
             </span>
           </div>
           <div className="h-2 overflow-hidden rounded-full bg-surface-2">
-            <div
-              className="h-full rounded-full bg-gradient-to-r from-accent-300 to-accent-600 rtl:bg-gradient-to-l"
-              style={{ width: `${(r.value / max) * 100}%` }}
-            />
+            <div className="h-full rounded-full bg-accent" style={{ width: `${(r.value / max) * 100}%` }} />
           </div>
         </li>
       ))}
@@ -130,7 +127,7 @@ export function DailyChart({
       {rows.map((r) => (
         <div key={r.day} className="group relative flex h-full min-w-0 flex-1 flex-col justify-end">
           <div
-            className="rounded-t-md bg-gradient-to-t from-accent-600 to-accent-300 transition-colors group-hover:from-accent-700 group-hover:to-accent-400"
+            className="rounded-t-[4px] bg-accent transition-colors group-hover:bg-accent-600"
             style={{ height: `${Math.max(2, (r.totalCents / max) * 100)}%` }}
             title={`${day(r.day)} • ${money(r.totalCents)} • ${r.orders}`}
           />
@@ -155,10 +152,7 @@ export function HourChart({ rows }: { rows: { hour: number; orders: number }[] }
           title={`${h}:00 • ${by.get(h) ?? 0}`}
         >
           <div
-            className={cn(
-              "rounded-t-sm",
-              by.get(h) ? "bg-gradient-to-t from-accent-600 to-accent-300" : "bg-surface-2",
-            )}
+            className={cn("rounded-t-sm", by.get(h) ? "bg-accent" : "bg-surface-2")}
             style={{ height: `${Math.max(3, ((by.get(h) ?? 0) / max) * 100)}%` }}
           />
           <span className="mt-1 text-center text-[9px] text-fg-subtle">{h % 3 === 0 ? h : ""}</span>

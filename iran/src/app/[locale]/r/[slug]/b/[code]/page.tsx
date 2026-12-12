@@ -57,7 +57,7 @@ async function Status({ params }: Pick<Props, "params">) {
           <div className="rounded-3xl border border-border bg-surface p-5 text-center shadow-[var(--shadow-float)]">
             <Ticket className="mx-auto size-8 text-accent" />
             <p className="mt-2 text-sm text-fg-muted">{t("ticketNumber")}</p>
-            <p className="text-6xl font-black tabular-nums">{r.queueNumber}</p>
+            <p className="text-6xl font-bold tabular-nums">{r.queueNumber}</p>
             {r.status === "notified" ? (
               <p className="mt-3 animate-pulse rounded-2xl bg-success-soft px-4 py-3 text-lg font-bold text-success">
                 {t("tableReady")}
@@ -121,7 +121,7 @@ async function Status({ params }: Pick<Props, "params">) {
             >
               <Icon className="size-9" aria-hidden="true" />
             </span>
-            <h1 className="mt-3 text-2xl font-black">{t(`done.title.${r.status}`)}</h1>
+            <h1 className="mt-3 text-2xl font-bold">{t(`done.title.${r.status}`)}</h1>
             <p className="mx-auto mt-1 max-w-xs text-sm leading-6 text-fg-muted">
               {t(`done.body.${r.status}`)}
             </p>
@@ -151,7 +151,7 @@ async function Status({ params }: Pick<Props, "params">) {
               })}
             </Cell>
             <Cell icon={<Clock className="size-4" />} label={t("time")}>
-              <span dir="ltr" className="text-xl font-black tabular-nums">
+              <span dir="ltr" className="text-xl font-bold tabular-nums">
                 {format.dateTime(r.startsAt, { timeStyle: "short", timeZone: place.timezone })}
               </span>
             </Cell>

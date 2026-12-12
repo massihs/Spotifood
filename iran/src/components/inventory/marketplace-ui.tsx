@@ -154,7 +154,7 @@ export function ListingForm({
   return (
     <div className="max-w-2xl space-y-3 rounded-2xl border border-border bg-surface p-5">
       <div className="flex items-start gap-3">
-        <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
+        <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted">
           <Store className="size-5" />
         </span>
         <div>

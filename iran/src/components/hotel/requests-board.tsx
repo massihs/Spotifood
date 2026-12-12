@@ -160,7 +160,7 @@ export function RequestsBoard({
                         )}
                       >
                         <div className="flex items-start gap-3">
-                          <span className="kashi-tile grid size-12 shrink-0 place-items-center bg-ink text-lg font-black text-ink-fg tabular-nums">
+                          <span className="kashi-tile grid size-12 shrink-0 place-items-center bg-ink text-lg font-extrabold text-ink-fg tabular-nums">
                             {r.room}
                           </span>
                           <div className="min-w-0 flex-1">

@@ -38,7 +38,7 @@ export function AutomationsForm({
   const block = (key: "birthday" | "winback", icon: React.ReactNode, extra?: React.ReactNode) => (
     <div className="space-y-3 rounded-2xl border border-border bg-surface p-4">
       <div className="flex items-start gap-3">
-        <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
+        <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted">
           {icon}
         </span>
         <div className="min-w-0 flex-1">
@@ -128,7 +128,7 @@ export function AnnounceDish({
   return (
     <div className="space-y-3 rounded-2xl border border-border bg-surface p-4">
       <div className="flex items-start gap-3">
-        <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
+        <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted">
           <Megaphone className="size-5" />
         </span>
         <div>

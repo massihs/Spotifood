@@ -62,30 +62,30 @@ async function Desktop({ params }: Props) {
         <div className="grid gap-4 md:grid-cols-2">
           {os.map((o) => (
             <Card key={o.key} className="overflow-hidden">
-              <div className="flex items-center gap-4 bg-gradient-to-b from-accent-50 to-surface p-5 sm:p-6">
-                <span className="grid size-14 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-accent-400 to-accent-700 text-white shadow-[var(--shadow-soft)]">
+              <div className="flex items-center gap-4 p-5 sm:p-6">
+                <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-surface-2 text-fg">
                   {o.key === "mac" ? (
-                    <Apple className="size-7" aria-hidden="true" />
+                    <Apple className="size-6" aria-hidden="true" />
                   ) : (
-                    <Monitor className="size-7" aria-hidden="true" />
+                    <Monitor className="size-6" aria-hidden="true" />
                   )}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h2 className="text-xl font-black text-accent-900">{o.title}</h2>
+                  <h2 className="text-lg font-semibold">{o.title}</h2>
                   <p className="text-sm text-fg-muted">{o.req}</p>
                 </div>
                 {o.href ? (
                   <a
                     href={o.href}
-                    className="kashi-btn inline-flex h-11 shrink-0 items-center gap-2 bg-accent-600 px-5 text-sm font-bold text-white hover:bg-accent-700"
+                    className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
                   >
                     <Download className="size-4" aria-hidden="true" />
                     {t("download")}
                   </a>
                 ) : null}
               </div>
-              <div className="border-t border-accent-100 p-5 sm:p-6">
-                <p className="text-sm font-bold">
+              <div className="border-t border-border p-5 sm:p-6">
+                <p className="text-sm font-semibold">
                   {t("installTitle")}{" "}
                   <span dir="ltr" className="font-mono text-xs font-normal text-fg-subtle">
                     {o.file}
@@ -94,7 +94,7 @@ async function Desktop({ params }: Props) {
                 <ol className="mt-3 space-y-2.5">
                   {o.steps.map((s, i) => (
                     <li key={i} className="flex gap-3 text-sm leading-7 text-fg-muted">
-                      <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-accent-100 text-[11px] font-bold text-accent-800">
+                      <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-surface-2 text-[11px] font-semibold text-fg-muted ring-1 ring-border">
                         {i + 1}
                       </span>
                       <span className="min-w-0 [overflow-wrap:anywhere]">{s}</span>
@@ -110,8 +110,8 @@ async function Desktop({ params }: Props) {
           <CardHeader title={t("afterTitle")} />
           <ol className="grid gap-4 p-5 sm:grid-cols-3 sm:p-6">
             {steps("after").map((s, i) => (
-              <li key={i} className="rounded-2xl bg-accent-50 p-4 text-sm leading-7">
-                <span className="text-2xl font-black text-accent-500">{i + 1}</span>
+              <li key={i} className="rounded-xl bg-surface-2 p-4 text-sm leading-7">
+                <span className="text-sm font-semibold text-fg-subtle tabular-nums">{i + 1}</span>
                 <p className="mt-1 text-fg">{s}</p>
               </li>
             ))}

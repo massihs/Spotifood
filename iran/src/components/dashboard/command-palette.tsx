@@ -90,7 +90,7 @@ export function CommandPalette({ entries }: { entries: SearchEntry[] }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t("search")}
-        className="kashi-btn kashi-frame flex h-10 items-center gap-2 px-3 text-sm text-fg-subtle transition-colors [--kashi-fill:var(--surface-2)] hover:text-fg max-sm:w-10 max-sm:justify-center max-sm:px-0 sm:w-56 lg:w-72"
+        className="flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-fg-subtle transition-colors hover:text-fg max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:hover:bg-surface-2 sm:w-56 sm:border sm:border-border sm:bg-surface sm:hover:border-border-strong lg:w-72"
       >
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate text-start max-sm:hidden">{t("searchPlaceholder")}</span>

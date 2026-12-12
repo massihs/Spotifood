@@ -67,7 +67,7 @@ export function CustomerDisplay({
       ) : s.status === "paid" ? (
         <div className="grid flex-1 place-items-center p-10 text-center">
           <div className="space-y-5">
-            <p className="text-6xl font-black text-accent-text">{labels.thanks}</p>
+            <p className="text-6xl font-extrabold text-accent-text">{labels.thanks}</p>
             {s.number ? <p className="text-3xl font-bold">{`${labels.order} ${s.number}`}</p> : null}
             {s.changeCents ? (
               <p className="text-3xl">
@@ -103,7 +103,7 @@ export function CustomerDisplay({
             <p className="text-2xl font-semibold opacity-85">
               {s.status === "card" ? labels.card : s.status === "paying" ? labels.toPay : labels.total}
             </p>
-            <p className="mt-3 text-6xl font-black tabular-nums">{money(s.totalCents)}</p>
+            <p className="mt-3 text-6xl font-extrabold tabular-nums">{money(s.totalCents)}</p>
             {s.discountCents ? (
               <p className="mt-4 text-xl opacity-85">
                 {labels.discount} −{money(s.discountCents)}

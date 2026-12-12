@@ -36,7 +36,7 @@ import { KpiCard } from "@/components/dashboard/kpi-card";
 import { OnlinePause } from "@/components/dashboard/online-pause";
 import { QuickAvailability } from "@/components/dashboard/quick-availability";
 import { buttonClasses } from "@/components/ui/button";
-import { Card, CardHeader, TONE_TEXT, TONE_TILE, type Tone } from "@/components/ui/card";
+import { Card, CardHeader } from "@/components/ui/card";
 import { Link, redirect } from "@/i18n/navigation";
 import { homeScreen, screenAllowed, screenPath } from "@/lib/screens";
 import { cn } from "@/lib/cn";
@@ -200,7 +200,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         label: t("hotel.alertOpen", { n: hotel.open }),
         hint: t("attention.requestsHint"),
         Icon: ConciergeBell,
-        tone: "bg-danger text-white",
+        tone: "bg-danger-soft text-danger",
       },
     canOrders &&
       newOrders > 0 && {
@@ -208,7 +208,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         label: t("alerts.newOrders", { n: newOrders }),
         hint: t("attention.newOrdersHint"),
         Icon: BellRing,
-        tone: "bg-danger text-white",
+        tone: "bg-danger-soft text-danger",
       },
     canOrders &&
       pulse.steps.ready > 0 && {
@@ -224,7 +224,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         label: t("attention.dispatch", { n: toDispatch }),
         hint: t("attention.dispatchHint"),
         Icon: Bike,
-        tone: TONE_TILE.sky,
+        tone: "bg-surface-2 text-fg-muted",
       },
     showReservations &&
       live.pendingBookings > 0 && {
@@ -232,7 +232,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         label: t("alerts.pendingBookings", { n: live.pendingBookings }),
         hint: t("attention.bookingsHint"),
         Icon: CalendarClock,
-        tone: TONE_TILE.fuchsia,
+        tone: "bg-surface-2 text-fg-muted",
       },
     on("inventory") &&
       lowStock > 0 && {
@@ -255,7 +255,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         label: t("attention.setup", { n: steps.length - doneCount }),
         hint: t("attention.setupHint"),
         Icon: ListChecks,
-        tone: "bg-accent-soft text-accent-text",
+        tone: "bg-surface-2 text-fg-muted",
       },
   ].filter((x) => !!x);
 
@@ -264,14 +264,12 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
       href: `${base}/requests`,
       label: t("hotel.requests"),
       Icon: ConciergeBell,
-      tone: "orange" as Tone,
     },
     hotel &&
       can(ctx, "members.manage") && {
         href: `${base}/requests?tab=services`,
         label: t("hotel.services"),
         Icon: Shirt,
-        tone: "violet" as Tone,
       },
     // Already the page's main button, except for a hotel (whose main button is the requests).
     hotel &&
@@ -280,14 +278,12 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         href: `${base}/pos`,
         label: t("quickActions.pos"),
         Icon: Calculator,
-        tone: "emerald" as Tone,
       },
     on("kitchen") &&
       canOrders && {
         href: `${base}/kitchen`,
         label: t("quickActions.kitchen"),
         Icon: ChefHat,
-        tone: "orange" as Tone,
       },
     !hotel &&
       on("floor") &&
@@ -295,31 +291,26 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         href: `${base}/floor`,
         label: t("quickActions.floor"),
         Icon: LayoutGrid,
-        tone: "teal" as Tone,
       },
     showReservations && {
       href: `${base}/reservations`,
       label: t("quickActions.reservations"),
       Icon: CalendarClock,
-      tone: "fuchsia" as Tone,
     },
     can(ctx, "menu.view") && {
       href: `${base}/menu`,
       label: t("quickActions.menu"),
       Icon: UtensilsCrossed,
-      tone: "rose" as Tone,
     },
     can(ctx, "tables.view") && {
       href: `${base}/tables`,
       label: t("quickActions.qr"),
       Icon: QrCode,
-      tone: "sky" as Tone,
     },
     can(ctx, "accounting.manage") && {
       href: `${base}/reports`,
       label: t("quickActions.reports"),
       Icon: ChartColumn,
-      tone: "indigo" as Tone,
     },
   ].filter((x) => !!x);
 
@@ -333,9 +324,9 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
     </Link>
   );
   const channelMeta = {
-    dine_in: { Icon: UtensilsCrossed, bar: "bg-accent", tile: "bg-accent-soft text-accent-text" },
-    takeaway: { Icon: Store, bar: "bg-tone-sky", tile: TONE_TILE.sky },
-    delivery: { Icon: Bike, bar: "bg-tone-violet", tile: TONE_TILE.violet },
+    dine_in: { bar: "bg-accent" },
+    takeaway: { bar: "bg-tone-teal" },
+    delivery: { bar: "bg-tone-indigo" },
   } as const;
   const channelTotal = pulse.channels.reduce((n, c) => n + c.cents, 0);
 
@@ -387,15 +378,13 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         {!hotel && overview.products > 0 && (can(ctx, "menu.manage") || can(ctx, "orders.update_status")) ? (
           <QuickAvailability restaurantId={ctx.restaurant.id} variant="chip" />
         ) : null}
-        {quick.map(({ href, label, Icon, tone }) => (
+        {quick.map(({ href, label, Icon }) => (
           <Link
             key={href}
             href={href}
-            className="group kashi-btn kashi-frame inline-flex h-10 shrink-0 items-center gap-2 ps-2.5 pe-3.5 text-sm font-semibold whitespace-nowrap transition-transform [--kashi-fill-hover:var(--accent-soft)] [--kashi-frame-color:var(--border)] active:scale-[0.97]"
+            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-border bg-surface ps-3 pe-3.5 text-sm font-medium whitespace-nowrap transition-colors hover:border-border-strong hover:bg-surface-2"
           >
-            <span className={cn("grid size-6 place-items-center", TONE_TEXT[tone])}>
-              <Icon className="size-4" aria-hidden="true" />
-            </span>
+            <Icon className="size-[18px] text-fg-subtle" aria-hidden="true" />
             {label}
           </Link>
         ))}
@@ -411,17 +400,8 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
           <Card className="p-5 sm:p-6 lg:col-span-2">
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
               <div className="min-w-0">
-                <p className="flex items-center gap-2 text-sm font-medium text-fg-muted">
-                  <span
-                    className="grid size-7 place-items-center rounded-lg text-white"
-                    style={{ background: "var(--brand-gradient)" }}
-                    aria-hidden="true"
-                  >
-                    <Wallet className="size-4" />
-                  </span>
-                  {t("revenueToday")}
-                </p>
-                <p className="mt-2 text-3xl font-black tracking-tight tabular-nums sm:text-4xl">
+                <p className="text-sm font-medium text-fg-muted">{t("revenueToday")}</p>
+                <p className="mt-1.5 text-3xl font-bold tracking-tight tabular-nums sm:text-[2.5rem] sm:leading-tight">
                   {money(today.revenueTodayCents)}
                 </p>
                 <Trend delta={revenueDelta} label={t("vsSameTime", { day: weekday })} />
@@ -464,11 +444,11 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     href={href}
                     className="group flex items-center gap-3 px-5 py-3.5 transition-colors hover:bg-surface-2"
                   >
-                    <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", tone)}>
+                    <span className={cn("grid size-9 shrink-0 place-items-center rounded-lg", tone)}>
                       <Icon className="size-[18px]" aria-hidden="true" />
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-bold">{label}</span>
+                      <span className="block truncate text-sm font-semibold">{label}</span>
                       <span className="block truncate text-xs text-fg-muted">{hint}</span>
                     </span>
                     <ChevronRight
@@ -481,10 +461,10 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
             </ul>
           ) : (
             <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-10 text-center">
-              <span className="kashi-tile grid size-12 place-items-center bg-success-soft text-success">
-                <Check className="size-6" strokeWidth={3} aria-hidden="true" />
+              <span className="grid size-11 place-items-center rounded-full bg-success-soft text-success">
+                <Check className="size-5" weight="bold" aria-hidden="true" />
               </span>
-              <p className="font-bold">{t("attention.clear")}</p>
+              <p className="font-semibold">{t("attention.clear")}</p>
               <p className="text-sm text-fg-muted">{t("attention.clearHint")}</p>
             </div>
           )}
@@ -498,7 +478,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
             <CardHeader title={t("channels.title")} />
             {pulse.channels.length ? (
               <div className="space-y-4 p-5">
-                <div className="flex h-2.5 overflow-hidden rounded-full bg-surface-2">
+                <div className="flex h-2 gap-0.5 overflow-hidden rounded-full bg-surface-2">
                   {pulse.channels.map((c) => (
                     <span
                       key={c.channel}
@@ -512,9 +492,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     const M = channelMeta[c.channel];
                     return (
                       <li key={c.channel} className="flex items-center gap-3">
-                        <span className={cn("grid size-9 shrink-0 place-items-center rounded-xl", M.tile)}>
-                          <M.Icon className="size-4" aria-hidden="true" />
-                        </span>
+                        <span className={cn("size-2.5 shrink-0 rounded-full", M.bar)} aria-hidden="true" />
                         <span className="min-w-0 flex-1">
                           <span className="block text-sm font-semibold">{t(`channels.${c.channel}`)}</span>
                           <span className="block text-xs text-fg-muted">{t("ordersN", { n: c.orders })}</span>
@@ -556,11 +534,11 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     key={key}
                     href={`${base}/orders?view=${view}`}
                     className={cn(
-                      "flex flex-col items-center justify-center gap-1 rounded-2xl px-2 py-4 text-center transition-transform hover:-translate-y-0.5",
+                      "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-4 text-center transition-opacity hover:opacity-80",
                       n ? tone : "bg-surface-2 text-fg-muted",
                     )}
                   >
-                    <span className="text-3xl font-black tabular-nums">{n}</span>
+                    <span className="text-3xl font-bold tabular-nums">{n}</span>
                     <span className="text-xs font-semibold">{t(`pipeline.${key}`)}</span>
                   </Link>
                 ))}
@@ -573,7 +551,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
             <CardHeader
               title={t("last7")}
               action={
-                <span className="text-sm font-bold text-fg-muted tabular-nums">{money(weekTotal)}</span>
+                <span className="text-sm font-semibold text-fg-muted tabular-nums">{money(weekTotal)}</span>
               }
             />
             <div className="flex flex-1 items-end gap-2 p-5">
@@ -585,10 +563,8 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                 >
                   <div
                     className={cn(
-                      "w-full origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-md",
-                      i === 6
-                        ? "bg-gradient-to-t from-accent-700 to-accent-400"
-                        : "bg-gradient-to-t from-accent-300 to-accent-200 group-hover:from-accent-400 group-hover:to-accent-300",
+                      "w-full origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-t-[5px] rounded-b-[2px]",
+                      i === 6 ? "bg-accent" : "bg-fg/10 group-hover:bg-fg/16",
                     )}
                     style={{
                       height: `${Math.max(4, (d.cents / max) * 100)}%`,
@@ -611,7 +587,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
             title={t("setupTitle")}
             description={t("setupSubtitle")}
             action={
-              <span className="kashi-btn bg-accent-soft px-2.5 py-0.5 text-xs font-semibold text-accent-text tabular-nums [--cut:5px]">
+              <span className="rounded-full bg-surface-2 px-2.5 py-0.5 text-xs font-semibold text-fg-muted tabular-nums">
                 {doneCount}/{steps.length}
               </span>
             }
@@ -629,11 +605,11 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                   <span
                     className={cn(
                       "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold",
-                      s.done ? "bg-accent text-accent-fg" : "text-fg-muted ring-1 ring-border-strong",
+                      s.done ? "bg-success-soft text-success" : "text-fg-muted ring-1 ring-border-strong",
                     )}
                     aria-hidden="true"
                   >
-                    {s.done ? <Check className="size-4" strokeWidth={3} /> : i + 1}
+                    {s.done ? <Check className="size-4" weight="bold" /> : i + 1}
                   </span>
                   <span className={cn("text-sm", s.done && "text-fg-muted line-through")}>
                     {t(`setup.${s.key}`)}
@@ -668,7 +644,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                       >
                         <span
                           className={cn(
-                            "kashi-tile grid size-10 shrink-0 place-items-center overflow-hidden bg-accent-soft px-1 font-bold text-accent-text tabular-nums",
+                            "grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg border border-border bg-surface-2 px-1 font-semibold text-fg tabular-nums",
                             (o.tableLabel?.length ?? 0) > 3 ? "text-[10px] break-all" : "text-sm",
                           )}
                           aria-hidden="true"
@@ -682,7 +658,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                             </bdi>
                             <span
                               className={cn(
-                                "kashi-btn px-2 py-0.5 text-[11px] font-bold [--cut:5px]",
+                                "rounded-md px-2 py-0.5 text-[11px] font-semibold",
                                 STATUS_CHIP[o.status],
                               )}
                             >
@@ -695,7 +671,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                         </span>
                         <span
                           className={cn(
-                            "kashi-btn inline-flex shrink-0 items-center gap-1 px-2 py-0.5 text-xs font-bold tabular-nums [--cut:5px]",
+                            "inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-0.5 text-xs font-semibold tabular-nums",
                             late
                               ? "bg-danger text-white"
                               : warn
@@ -733,10 +709,10 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     </span>
                     <span
                       className={cn(
-                        "kashi-btn shrink-0 px-2 py-0.5 text-[11px] font-bold [--cut:5px]",
+                        "shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold",
                         b.status === "pending"
                           ? "bg-warning-soft text-warning"
-                          : "bg-tone-fuchsia/12 text-tone-fuchsia",
+                          : "bg-surface-2 text-fg-muted",
                       )}
                     >
                       {tRes(b.status)}
@@ -759,13 +735,8 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
             <ol className="space-y-3 p-5">
               {live.top.map((p, i) => (
                 <li key={p.name} className="flex items-center gap-3">
-                  <span
-                    className={cn(
-                      "grid size-7 shrink-0 place-items-center rounded-lg text-xs font-black tabular-nums",
-                      i === 0 ? "bg-accent text-accent-fg" : "bg-surface-2 text-fg-muted",
-                    )}
-                  >
-                    {i === 0 ? <Flame className="size-4" aria-hidden="true" /> : i + 1}
+                  <span className="w-5 shrink-0 text-center text-sm font-semibold text-fg-subtle tabular-nums">
+                    {i + 1}
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="flex items-baseline justify-between gap-2">
@@ -776,7 +747,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     </span>
                     <span className="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-surface-2">
                       <span
-                        className="block h-full rounded-full bg-accent"
+                        className={cn("block h-full rounded-full", i === 0 ? "bg-accent" : "bg-fg/20")}
                         style={{ width: `${(p.quantity / live.top[0]!.quantity) * 100}%` }}
                       />
                     </span>
@@ -800,7 +771,7 @@ function Trend({ delta, label }: { delta: number | null; label: string }) {
   return (
     <p
       className={cn(
-        "kashi-btn mt-2 inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-semibold [--cut:5px]",
+        "mt-2 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold",
         up ? "bg-success-soft text-success" : "bg-danger-soft text-danger",
       )}
     >
@@ -823,7 +794,7 @@ function Mini({ label, delta, children }: { label: string; delta?: number | null
     <div className="min-w-0">
       <dt className="truncate text-xs text-fg-muted">{label}</dt>
       <dd className="mt-0.5 flex items-baseline gap-1.5">
-        <span className="truncate text-lg font-black tabular-nums sm:text-xl">{children}</span>
+        <span className="truncate text-lg font-semibold tabular-nums sm:text-xl">{children}</span>
         {delta != null ? (
           <bdi
             dir="ltr"
@@ -841,7 +812,7 @@ function Mini({ label, delta, children }: { label: string; delta?: number | null
 function Empty({ icon, text }: { icon: ReactNode; text: string }) {
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-2 px-5 py-10 text-center text-sm text-fg-muted">
-      <span className="kashi-tile grid size-11 place-items-center bg-surface-2 text-fg-subtle [&_svg]:size-5">
+      <span className="grid size-10 place-items-center rounded-full bg-surface-2 text-fg-subtle [&_svg]:size-5">
         {icon}
       </span>
       {text}

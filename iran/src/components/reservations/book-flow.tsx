@@ -266,7 +266,7 @@ export function BookFlow({
                     )}
                   >
                     <span className="text-xs font-medium opacity-80">{d.weekday}</span>
-                    <span className="text-xl leading-7 font-black tabular-nums">{d.label}</span>
+                    <span className="text-xl leading-7 font-bold tabular-nums">{d.label}</span>
                     <span className="text-[11px] opacity-70">{d.month}</span>
                   </button>
                 ))}

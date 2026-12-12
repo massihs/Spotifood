@@ -378,7 +378,7 @@ export function HostView({
         {!editing ? (
           <div className="flex items-center gap-3 rounded-2xl bg-surface px-4 py-2.5 ring-1 ring-border">
             <Clock className="size-4 shrink-0 text-fg-muted" aria-hidden="true" />
-            <span className="w-12 shrink-0 text-lg font-black tabular-nums" dir="ltr">
+            <span className="w-12 shrink-0 text-lg font-extrabold tabular-nums" dir="ltr">
               {label(minuteOf(viewAt))}
             </span>
             <input
@@ -502,7 +502,7 @@ export function HostView({
                     >
                       <span
                         className={cn(
-                          "leading-none font-black @max-xl:text-xs",
+                          "leading-none font-extrabold @max-xl:text-xs",
                           small ? "text-sm" : "text-base",
                         )}
                       >
@@ -716,7 +716,7 @@ function BookingRow({
     >
       <div className="flex items-start gap-3">
         <span className="grid min-w-14 shrink-0 place-items-center rounded-xl bg-surface-2 px-2 py-1.5 text-center">
-          <span className="text-sm font-black tabular-nums" dir="ltr">
+          <span className="text-sm font-extrabold tabular-nums" dir="ltr">
             {clock(b.startsAt, timeZone)}
           </span>
           <span className="inline-flex items-center gap-0.5 text-[11px] font-semibold text-fg-muted">
@@ -893,7 +893,7 @@ function TablePanel({
               >
                 <Minus className="size-4" />
               </button>
-              <span className="w-8 text-center font-black tabular-nums">{size}</span>
+              <span className="w-8 text-center font-extrabold tabular-nums">{size}</span>
               <button
                 type="button"
                 onClick={() => setSize((n) => Math.min(maxParty, n + 1))}
@@ -926,7 +926,7 @@ function TablePanel({
         <ul className="mb-4 space-y-2">
           {upcoming.map((b) => (
             <li key={b.id} className="flex items-center gap-3 rounded-xl bg-surface-2 p-2.5">
-              <span className="text-sm font-black tabular-nums" dir="ltr">
+              <span className="text-sm font-extrabold tabular-nums" dir="ltr">
                 {clock(b.startsAt, timeZone)}
               </span>
               <span className="min-w-0 flex-1 truncate text-sm font-semibold">

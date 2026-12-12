@@ -109,7 +109,7 @@ export function GamesLobby({
                     c.myTurn ? "border-accent ring-2 ring-accent/30" : "border-border",
                   )}
                 >
-                  <span className="kashi-tile grid size-11 place-items-center bg-accent-soft text-accent-text">
+                  <span className="kashi-tile grid size-11 place-items-center bg-surface-2 text-fg-muted">
                     <Play className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1 text-sm">

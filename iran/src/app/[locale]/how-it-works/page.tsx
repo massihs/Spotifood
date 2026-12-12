@@ -12,7 +12,7 @@ import {
   ChefHat,
   HeartHandshake,
   QrCode,
-  Sparkles,
+  Settings,
   Users,
 } from "@/components/icons";
 import { DesktopShowcase } from "@/components/site/desktop-showcase";
@@ -22,7 +22,7 @@ type Props = PageProps<"/[locale]/how-it-works">;
 
 /** Chapters of the video: start (seconds) and translation key. */
 const CHAPTERS = [
-  [12, "setup", Sparkles],
+  [12, "setup", Settings],
   [55, "guests", QrCode],
   [91, "kitchen", ChefHat],
   [120, "pos", Calculator],
@@ -63,22 +63,20 @@ export default async function HowItWorksPage({ params }: Props) {
           />
           {/* The same story in words: what each part does and how. */}
           <section className="mt-20">
-            <h2 className="text-center text-2xl font-black tracking-tight sm:text-4xl">
-              {t("explainTitle")}
-            </h2>
+            <h2 className="text-center text-2xl font-bold tracking-tight sm:text-4xl">{t("explainTitle")}</h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-fg-muted sm:text-lg">
               {t("explainSubtitle")}
             </p>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CHAPTERS.map(([, key, Icon], i) => (
-                <li key={key} className="rounded-3xl border border-border bg-surface p-5">
+                <li key={key} className="rounded-2xl border border-border bg-surface p-5">
                   <div className="flex items-center gap-3">
-                    <span className="kashi-tile grid size-11 shrink-0 place-items-center bg-accent-soft text-accent-text">
+                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-2 text-fg-muted">
                       <Icon className="size-5" aria-hidden="true" />
                     </span>
-                    <span className="text-xs font-bold text-fg-subtle">{t("step", { n: i + 1 })}</span>
+                    <span className="text-xs font-semibold text-fg-subtle">{t("step", { n: i + 1 })}</span>
                   </div>
-                  <h3 className="mt-4 text-lg font-bold">{t(`chapters.${key}`)}</h3>
+                  <h3 className="mt-4 text-lg font-semibold">{t(`chapters.${key}`)}</h3>
                   <p className="mt-2 text-sm leading-7 text-fg-muted">{t(`details.${key}`)}</p>
                 </li>
               ))}

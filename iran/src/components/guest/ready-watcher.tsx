@@ -54,7 +54,7 @@ export function ReadyWatcher() {
           }}
           className="mb-4 flex w-full items-center gap-3 rounded-2xl border border-border bg-surface p-3.5 text-start text-sm font-semibold shadow-[var(--shadow-soft)] lg:col-span-2"
         >
-          <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
+          <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted">
             <BellRing className="size-5" aria-hidden="true" />
           </span>
           {t("notifyMe")}

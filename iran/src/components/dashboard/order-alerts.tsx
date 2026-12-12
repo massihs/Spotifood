@@ -1,6 +1,6 @@
 "use client";
 
-import { BellOff, BellRing, Check, X } from "@/components/icons";
+import { BellRing, Check, Volume2, VolumeX, X } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
@@ -251,14 +251,14 @@ export function OrderAlerts({
         title={enabled ? t("on") : t("off")}
         aria-label={enabled ? t("on") : t("off")}
         className={cn(
-          "grid size-10 place-items-center rounded-full transition-colors",
-          enabled ? "bg-accent-soft text-accent-text" : "bg-surface-2 text-fg-subtle",
+          "grid size-9 place-items-center rounded-lg transition-colors hover:bg-surface-2",
+          enabled ? "text-fg-muted hover:text-fg" : "text-fg-subtle",
         )}
       >
         {enabled ? (
-          <BellRing className="size-5" aria-hidden="true" />
+          <Volume2 className="size-5" aria-hidden="true" />
         ) : (
-          <BellOff className="size-5" aria-hidden="true" />
+          <VolumeX className="size-5" aria-hidden="true" />
         )}
       </button>
 

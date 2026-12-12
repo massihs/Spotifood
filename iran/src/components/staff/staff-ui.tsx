@@ -45,10 +45,8 @@ export function ClockButton({ rid, since }: { rid: string; since: string | null 
       onClick={() => run(() => clockAction(rid, on ? "out" : "in"))}
       title={on ? t("out") : t("in")}
       className={cn(
-        "kashi-btn inline-flex h-10 items-center gap-1.5 px-3 text-sm font-semibold transition-colors disabled:opacity-60",
-        on
-          ? "bg-success-soft text-success ring-1 ring-success/30"
-          : "bg-surface-2 text-fg-muted hover:text-fg",
+        "inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium transition-colors disabled:opacity-60",
+        on ? "bg-success-soft text-success" : "text-fg-muted hover:bg-surface-2 hover:text-fg",
       )}
     >
       {on ? (

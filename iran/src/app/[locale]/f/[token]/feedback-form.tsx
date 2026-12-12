@@ -97,7 +97,7 @@ export function FeedbackForm({
         prize ? (
           <div className="rounded-2xl bg-accent-soft p-5">
             <p className="text-sm text-fg-muted">{prize.couponCode ? t("youWon") : t("noLuck")}</p>
-            <p className="mt-1 text-2xl font-black">{prize.label}</p>
+            <p className="mt-1 text-2xl font-bold">{prize.label}</p>
             {prize.couponCode ? (
               <>
                 <p className="mt-3 font-mono text-xl font-bold tracking-widest" dir="ltr">

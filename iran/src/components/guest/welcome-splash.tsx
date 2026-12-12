@@ -65,7 +65,7 @@ export function WelcomeSplash({
             {logo ? (
               <img src={logo} alt="" width={128} height={128} className="size-full object-contain p-3" />
             ) : (
-              <span className="text-6xl font-black text-neutral-800" aria-hidden="true">
+              <span className="text-6xl font-bold text-neutral-800" aria-hidden="true">
                 {initial}
               </span>
             )}
@@ -73,7 +73,7 @@ export function WelcomeSplash({
           </div>
         </div>
         <p className="splash-text mt-8 text-sm font-medium tracking-wide opacity-80">{welcome}</p>
-        <h1 className="splash-text mt-1 max-w-xs text-3xl leading-tight font-black [animation-delay:0.75s]">
+        <h1 className="splash-text mt-1 max-w-xs text-3xl leading-tight font-bold [animation-delay:0.75s]">
           {name}
         </h1>
         <p className="splash-text kashi-btn mt-3 bg-white/15 px-3 py-1 text-xs font-semibold backdrop-blur [--cut:5px] [animation-delay:0.9s]">

@@ -127,7 +127,7 @@ export function ShiftBar({
 
   return (
     <div className="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-3 shadow-[var(--shadow-soft)]">
-      <span className="kashi-tile grid size-10 place-items-center bg-accent-soft text-accent-text">
+      <span className="kashi-tile grid size-10 place-items-center bg-surface-2 text-fg-muted">
         <LockOpen className="size-5" aria-hidden="true" />
       </span>
       <div className="min-w-[12rem] flex-1 text-sm">

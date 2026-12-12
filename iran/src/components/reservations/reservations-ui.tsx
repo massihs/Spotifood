@@ -189,7 +189,7 @@ export function QueueBoard({ rid, rows }: { rid: string; rows: ReservationRow[] 
             >
               <span
                 className={cn(
-                  "grid size-14 shrink-0 place-items-center rounded-2xl text-2xl font-black tabular-nums",
+                  "grid size-14 shrink-0 place-items-center rounded-2xl text-2xl font-bold tabular-nums",
                   r.status === "notified"
                     ? "bg-tone-fuchsia text-white"
                     : i === 0

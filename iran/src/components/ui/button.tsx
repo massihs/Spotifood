@@ -5,11 +5,9 @@ export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "gh
 export type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 const variants: Record<ButtonVariant, string> = {
-  primary:
-    "bg-accent text-accent-fg hover:bg-accent-hover shadow-[inset_0_1px_0_rgb(255_255_255/0.22),var(--shadow-accent-sm)]",
-  accent:
-    "bg-accent text-accent-fg hover:bg-accent-hover shadow-[inset_0_1px_0_rgb(255_255_255/0.22),var(--shadow-accent-sm)]",
-  secondary: "kashi-frame text-fg [--kashi-frame-color:var(--border)]",
+  primary: "bg-accent text-accent-fg hover:bg-accent-hover",
+  accent: "bg-accent text-accent-fg hover:bg-accent-hover",
+  secondary: "kashi-frame text-fg shadow-[var(--shadow-soft)]",
   outline: "kashi-frame text-fg",
   ghost: "text-fg-muted hover:text-fg hover:bg-surface-2",
   danger: "bg-danger text-white hover:opacity-90",
@@ -29,7 +27,7 @@ export function buttonClasses(
 ) {
   return cn(
     "inline-flex items-center justify-center font-semibold whitespace-nowrap select-none",
-    "transition-[background-color,box-shadow,transform,opacity] active:scale-[0.98]",
+    "transition-[background-color,border-color,opacity] active:opacity-90",
     "disabled:pointer-events-none disabled:opacity-40",
     variants[variant],
     sizes[size],

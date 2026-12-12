@@ -425,56 +425,48 @@ async function RestaurantShell({
           key: "sale",
           href: `${base}/pos`,
           icon: <Calculator />,
-          tone: "bg-tone-emerald/12 text-tone-emerald",
         },
       sees("waiter") &&
         can(ctx, "orders.create") && {
           key: "tableOrder",
           href: `${base}/waiter`,
           icon: <NotebookPen />,
-          tone: "bg-tone-sky/12 text-tone-sky",
         },
       sees("reservations") &&
         can(ctx, "orders.create") && {
           key: "booking",
           href: `${base}/reservations?tab=bookings&create=booking`,
           icon: <CalendarPlus />,
-          tone: "bg-tone-violet/12 text-tone-violet",
         },
       sees("menu") &&
         can(ctx, "menu.manage") && {
           key: "dish",
           href: `${base}/menu/products/new`,
           icon: <UtensilsCrossed />,
-          tone: "bg-tone-orange/12 text-tone-orange",
         },
       sees("customers") &&
         can(ctx, "customers.manage") && {
           key: "customer",
           href: `${base}/customers?create=customer`,
           icon: <UserPlus />,
-          tone: "bg-tone-rose/12 text-tone-rose",
         },
       sees("reports") &&
         can(ctx, "accounting.manage") && {
           key: "expense",
           href: `${base}/reports?tab=expenses&create=expense`,
           icon: <Wallet />,
-          tone: "bg-tone-amber/18 text-tone-amber",
         },
       sees("inventory") &&
         can(ctx, "inventory.manage") && {
           key: "stock",
           href: `${base}/inventory?create=item`,
           icon: <Boxes />,
-          tone: "bg-tone-teal/12 text-tone-teal",
         },
       sees("team") &&
         can(ctx, "members.manage") && {
           key: "member",
           href: `${base}/team`,
           icon: <Users />,
-          tone: "bg-tone-indigo/12 text-tone-indigo",
         },
     ].filter(Boolean) as Omit<QuickCreateItem, "label" | "hint">[]
   ).map((i) => ({ ...i, label: tc(i.key), hint: tch(i.key) }));
@@ -529,9 +521,9 @@ async function RestaurantShell({
                 href={adminHome(ctx.user)}
                 title={t("nav.admin")}
                 aria-label={t("nav.admin")}
-                className="kashi-tile grid size-10 place-items-center bg-ink text-ink-fg hover:opacity-90 dark:bg-surface-2 dark:text-fg dark:ring-1 dark:ring-border"
+                className="grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
               >
-                <Shield className="size-4" aria-hidden="true" />
+                <Shield className="size-5" aria-hidden="true" />
               </Link>
             ) : null}
             {clock ? (
@@ -577,7 +569,7 @@ async function RestaurantShell({
                   {desktop.windows ? (
                     <a
                       href={desktop.windows}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-surface text-xs font-semibold ring-1 ring-border hover:bg-accent-soft hover:text-accent-text"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-surface text-xs font-semibold ring-1 ring-border hover:bg-surface-3"
                     >
                       <Download className="size-3.5" aria-hidden="true" />
                       {t("nav.desktopWindows")}
@@ -586,7 +578,7 @@ async function RestaurantShell({
                   {desktop.mac ? (
                     <a
                       href={desktop.mac}
-                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-surface text-xs font-semibold ring-1 ring-border hover:bg-accent-soft hover:text-accent-text"
+                      className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-surface text-xs font-semibold ring-1 ring-border hover:bg-surface-3"
                     >
                       <Apple className="size-3.5" aria-hidden="true" />
                       {t("nav.desktopMac")}

@@ -114,7 +114,7 @@ async function Orders({ params, searchParams }: Pick<Props, "params" | "searchPa
           {
             key: "active",
             value: String(groups.active.length),
-            tone: "bg-accent-soft text-accent-text",
+            tone: "bg-surface-2 text-fg-muted",
             icon: <ReceiptText className="size-5" aria-hidden="true" />,
           },
           {
@@ -126,7 +126,7 @@ async function Orders({ params, searchParams }: Pick<Props, "params" | "searchPa
           {
             key: "unpaid",
             value: money(stats.unpaidCents),
-            tone: "bg-warning-soft text-warning",
+            tone: "bg-surface-2 text-fg-muted",
             icon: <Wallet className="size-5" aria-hidden="true" />,
           },
           {
@@ -135,19 +135,19 @@ async function Orders({ params, searchParams }: Pick<Props, "params" | "searchPa
             tone:
               stats.avgWait != null && stats.avgWait >= 20
                 ? "bg-danger-soft text-danger"
-                : "bg-info-soft text-info",
+                : "bg-surface-2 text-fg-muted",
             icon: <Timer className="size-5" aria-hidden="true" />,
           },
         ].map((k) => (
           <div
             key={k.key}
-            className="flex min-w-44 shrink-0 items-center gap-3 rounded-2xl bg-surface p-3.5 shadow-[var(--shadow-soft)] ring-1 ring-border sm:min-w-0"
+            className="flex min-w-44 shrink-0 items-center gap-3 rounded-2xl bg-surface p-3.5 ring-1 ring-border sm:min-w-0"
           >
-            <span className={cn("grid size-10 shrink-0 place-items-center rounded-xl", k.tone)}>
+            <span className={cn("grid size-10 shrink-0 place-items-center rounded-lg", k.tone)}>
               {k.icon}
             </span>
             <span className="min-w-0">
-              <span className="block truncate text-lg leading-tight font-black tabular-nums">{k.value}</span>
+              <span className="block truncate text-lg leading-tight font-bold tabular-nums">{k.value}</span>
               <span className="block truncate text-xs text-fg-muted">{t(`kpi.${k.key}`)}</span>
             </span>
           </div>
@@ -337,7 +337,7 @@ function OrdersBoard({
               <h2 className="min-w-0 flex-1 truncate font-bold">{c.title}</h2>
               <span
                 className={cn(
-                  "grid h-6 min-w-6 place-items-center rounded-full px-2 text-xs font-black tabular-nums",
+                  "grid h-6 min-w-6 place-items-center rounded-full px-2 text-xs font-bold tabular-nums",
                   c.orders.length ? c.tone : "bg-surface text-fg-muted",
                 )}
               >

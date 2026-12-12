@@ -21,7 +21,7 @@ const ghost = "h-11 rounded-xl px-4 font-semibold ring-1 ring-border disabled:op
 function Head({ icon, title, hint }: { icon: React.ReactNode; title: string; hint: string }) {
   return (
     <div className="flex items-start gap-3">
-      <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
+      <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted">
         {icon}
       </span>
       <div>

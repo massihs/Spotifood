@@ -4,6 +4,7 @@ import { formatMoney } from "@/lib/money";
 import { useTranslations, useLocale } from "next-intl";
 import { useCallback, useEffect, useRef, useState, useTransition } from "react";
 import { cn } from "@/lib/cn";
+import { Bell } from "@/components/icons";
 import { PushButton } from "@/components/push/push-button";
 import { useLiveEvent } from "@/components/realtime/live";
 import { TimeAgo } from "@/components/ui/time-ago";
@@ -103,20 +104,11 @@ export function NotificationBell({
           setOpen((v) => !v);
           if (!open) load();
         }}
-        className="relative grid size-11 place-items-center rounded-[32%] bg-surface-2 text-fg hover:bg-surface-3"
+        className="relative grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg aria-expanded:bg-surface-2 aria-expanded:text-fg"
       >
-        <svg
-          viewBox="0 0 24 24"
-          className="size-5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          aria-hidden="true"
-        >
-          <path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" />
-        </svg>
+        <Bell className="size-5" aria-hidden="true" />
         {unread > 0 ? (
-          <span className="absolute -end-1 -top-1 grid min-w-5 place-items-center rounded-full bg-accent px-1 text-[11px] leading-5 font-bold text-accent-fg tabular-nums ring-2 ring-bg">
+          <span className="absolute -end-0.5 -top-0.5 grid h-[18px] min-w-[18px] place-items-center rounded-full bg-danger px-1 text-[10px] font-bold text-white tabular-nums ring-2 ring-bg">
             {unread > 99 ? "99+" : unread}
           </span>
         ) : null}
@@ -148,7 +140,7 @@ export function NotificationBell({
               <li className="px-4 py-6 text-center text-sm text-fg-muted">{t("empty")}</li>
             ) : (
               items.map((n) => (
-                <li key={n.id} className={cn("px-4 py-3 text-sm", !n.read && "bg-accent-soft/40")}>
+                <li key={n.id} className={cn("px-4 py-3 text-sm", !n.read && "bg-surface-2/70")}>
                   <p className={cn(!n.read && "font-medium")}>{label(n)}</p>
                   <p className="text-xs text-fg-subtle">
                     <TimeAgo date={n.createdAt} timeZone={timeZone} />

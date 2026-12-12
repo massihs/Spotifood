@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState, useTransition } from "react";
 import { callWaiterAction } from "@/app/[locale]/table/actions";
 import { cn } from "@/lib/cn";
-import { CALL_ICON, CALL_TONES } from "./call-icons";
+import { CALL_ICON, CALL_TILE } from "./call-icons";
 
 export type CallOption = { key: string; label: string | null; icon: string };
 const BUILTIN = [
@@ -134,9 +134,8 @@ export function WaiterCall({
               </div>
             ) : (
               <div className="grid grid-cols-3 gap-3">
-                {options.map(({ key, label, icon }, i) => {
+                {options.map(({ key, label, icon }) => {
                   const Icon = CALL_ICON[icon] ?? BellRing;
-                  const tone = CALL_TONES[i % CALL_TONES.length];
                   return (
                     <button
                       key={key}
@@ -147,7 +146,7 @@ export function WaiterCall({
                       }
                       className="flex flex-col items-center gap-2 rounded-2xl border border-border p-4 text-sm font-semibold active:scale-95 disabled:opacity-50"
                     >
-                      <span className={cn("grid size-12 place-items-center rounded-2xl", tone)}>
+                      <span className={cn("grid size-12 place-items-center rounded-2xl", CALL_TILE)}>
                         <Icon className="size-6" />
                       </span>
                       {name({ key, label, icon })}

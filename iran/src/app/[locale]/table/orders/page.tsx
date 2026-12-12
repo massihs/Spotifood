@@ -148,7 +148,7 @@ async function GuestOrders({ searchParams }: Pick<PageProps<"/[locale]/table/ord
                         <div className="min-w-0 flex-1">
                           <p
                             className={cn(
-                              "text-xl leading-tight font-black tracking-tight",
+                              "text-xl leading-tight font-bold tracking-tight",
                               cancelled ? "text-danger" : done ? "text-success" : "text-accent-text",
                             )}
                           >
@@ -279,7 +279,7 @@ async function GuestOrders({ searchParams }: Pick<PageProps<"/[locale]/table/ord
               <aside className="lg:sticky lg:top-24 lg:col-start-2">
                 <div className="mt-4 flex items-center justify-between rounded-3xl bg-ink px-5 py-5 text-ink-fg shadow-[var(--shadow-float-sm)] lg:mt-0">
                   <span className="font-bold opacity-85">{t("guest.yourTotal")}</span>
-                  <Amount text={money(total)} className="text-2xl font-black" />
+                  <Amount text={money(total)} className="text-2xl font-bold" />
                 </div>
                 <PaymentPanel
                   state={payState}
@@ -290,7 +290,7 @@ async function GuestOrders({ searchParams }: Pick<PageProps<"/[locale]/table/ord
                   href="/account"
                   className="mt-4 flex items-center gap-3 rounded-2xl border border-border bg-surface px-4 py-3 hover:bg-surface-2"
                 >
-                  <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
+                  <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted">
                     <Salad className="size-5" aria-hidden="true" />
                   </span>
                   <span className="min-w-0 flex-1">

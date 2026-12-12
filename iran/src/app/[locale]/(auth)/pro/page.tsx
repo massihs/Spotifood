@@ -85,7 +85,7 @@ async function Pro() {
                       className="size-12 shrink-0 rounded-xl bg-surface object-contain p-1 ring-1 ring-border"
                     />
                   ) : (
-                    <span className="kashi-tile grid size-12 shrink-0 place-items-center bg-accent-soft text-lg font-bold text-accent-text">
+                    <span className="kashi-tile grid size-12 shrink-0 place-items-center bg-surface-2 text-lg font-semibold text-fg">
                       {[...s.name][0]}
                     </span>
                   )}

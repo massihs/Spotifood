@@ -23,10 +23,6 @@ export function ErrorScreen({
   const t = useTranslations("errors");
   return (
     <div className="relative flex min-h-dvh flex-col overflow-hidden bg-bg px-5">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-96 bg-gradient-to-b from-accent-100 via-accent-50 to-transparent"
-      />
       <header className="relative mx-auto w-full max-w-lg py-6">
         <Link href="/" aria-label="Spotifood" className="inline-block">
           <Logo />
@@ -44,10 +40,10 @@ export function ErrorScreen({
           height={900}
           className="w-44 -rotate-12 drop-shadow-[0_25px_35px_rgba(80,30,0,0.28)] sm:w-52"
         />
-        <p className="mt-8 text-sm font-bold tracking-widest text-accent-600 tabular-nums">
+        <p className="mt-8 text-sm font-semibold tracking-widest text-fg-subtle tabular-nums">
           {kind === "notFound" ? "404" : t("errorCode")}
         </p>
-        <h1 className="mt-2 text-3xl font-black tracking-tight text-balance text-accent-900 sm:text-4xl">
+        <h1 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
           {kind === "notFound" ? t("notFoundTitle") : t("errorTitle")}
         </h1>
         <p className="mt-3 max-w-sm text-pretty text-fg-muted">

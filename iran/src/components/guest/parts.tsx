@@ -8,7 +8,7 @@ import {
   Leaf,
   Minus,
   Plus,
-  Sparkles,
+  Star,
   Sprout,
   Trash2,
   TrendingUp,
@@ -75,10 +75,10 @@ export const TAG_META: Record<string, { Icon: LucideIcon; tone: string }> = {
   vegan: { Icon: Sprout, tone: "bg-tone-lime/15 text-tone-lime" },
   spicy: { Icon: Flame, tone: "bg-tone-rose/12 text-tone-rose" },
   gluten_free: { Icon: WheatOff, tone: "bg-tone-amber/18 text-tone-amber" },
-  new: { Icon: Sparkles, tone: "bg-tone-sky/12 text-tone-sky" },
-  signature: { Icon: Award, tone: "bg-tone-violet/12 text-tone-violet" },
-  halal: { Icon: BadgeCheck, tone: "bg-tone-teal/12 text-tone-teal" },
-  homemade: { Icon: House, tone: "bg-tone-orange/12 text-tone-orange" },
+  new: { Icon: Star, tone: "bg-surface-2 text-fg-muted" },
+  signature: { Icon: Award, tone: "bg-surface-2 text-fg-muted" },
+  halal: { Icon: BadgeCheck, tone: "bg-surface-2 text-fg-muted" },
+  homemade: { Icon: House, tone: "bg-surface-2 text-fg-muted" },
 };
 
 export function tagLabel(t: (k: string) => string, has: (k: string) => boolean, tag: string) {
@@ -116,7 +116,7 @@ export function PopularBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "kashi-btn inline-flex items-center gap-1 bg-tone-orange px-2 py-0.5 text-[11px] font-bold text-white shadow-sm [--cut:5px] atelier:bg-fg atelier:text-bg atelier:shadow-none nuit:bg-accent nuit:text-accent-fg",
+        "inline-flex items-center gap-1 rounded-md bg-fg px-2 py-0.5 text-[11px] font-semibold text-bg nuit:bg-accent nuit:text-accent-fg",
         className,
       )}
     >
@@ -147,7 +147,7 @@ export function InCartBadge({ n, className }: { n: number; className?: string })
 /** Photo-less dishes get a soft tile with their category icon, so every card keeps its rhythm. */
 export function DishPlaceholder({ icon, className }: { icon: string; className?: string }) {
   return (
-    <div className={cn("grid place-items-center bg-accent-soft text-accent-text/70", className)}>
+    <div className={cn("grid place-items-center bg-surface-2 text-fg-subtle", className)}>
       <CategoryIcon icon={icon} className="size-1/3 min-h-6 min-w-6" />
     </div>
   );

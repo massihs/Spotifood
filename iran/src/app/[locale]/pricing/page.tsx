@@ -67,7 +67,7 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
   return (
     <>
       {trial ? (
-        <p className="kashi-btn mx-auto mt-6 w-fit bg-accent-soft px-4 py-1.5 text-sm font-semibold text-accent-text">
+        <p className="mx-auto mt-6 w-fit rounded-full bg-surface px-4 py-1.5 text-sm font-medium text-fg-muted ring-1 ring-border">
           {t("trial", { days: TRIAL_DAYS })}
         </p>
       ) : null}
@@ -80,13 +80,13 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
             scroll={false}
             aria-current={(k === "yearly") === yearly ? "true" : undefined}
             className={cn(
-              "kashi-btn inline-flex h-10 items-center gap-2 px-5 text-sm font-bold transition-colors",
+              "inline-flex h-10 items-center gap-2 rounded-full px-5 text-sm font-semibold transition-colors",
               (k === "yearly") === yearly ? "bg-ink text-ink-fg" : "text-fg-muted hover:text-fg",
             )}
           >
             {t(`period.${k}`)}
             {k === "yearly" ? (
-              <span className="kashi-btn bg-success-soft px-2 py-0.5 text-[11px] font-bold text-success [--cut:5px]">
+              <span className="rounded-full bg-success-soft px-2 py-0.5 text-[11px] font-semibold text-success">
                 {t("period.save")}
               </span>
             ) : null}
@@ -102,30 +102,20 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
             <li
               key={p.id}
               className={cn(
-                "relative flex w-[82%] shrink-0 snap-center flex-col rounded-3xl bg-surface p-6 shadow-[var(--shadow-soft)] ring-1 ring-border transition-transform hover:-translate-y-1 sm:w-auto",
-                hot && "max-sm:order-first",
-                hot &&
-                  "bg-[#1c1917] text-white shadow-[0_30px_70px_-30px_rgb(234_88_12/0.65)] ring-0 lg:-my-3 lg:py-9",
+                "relative flex w-[82%] shrink-0 snap-center flex-col rounded-2xl bg-surface p-6 ring-1 ring-border sm:w-auto",
+                hot && "ring-2 ring-accent max-sm:order-first lg:-my-3 lg:py-9",
               )}
             >
-              {hot ? (
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-6 -top-px h-px bg-gradient-to-r from-transparent via-accent to-transparent"
-                />
-              ) : null}
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xl font-bold">{name(p)}</h2>
                 {hot ? (
-                  <span className="kashi-btn bg-accent px-2.5 py-0.5 text-xs font-bold text-accent-fg [--cut:5px]">
+                  <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-fg">
                     {t("popular")}
                   </span>
                 ) : null}
               </div>
               {KNOWN.includes(p.code) ? (
-                <p className={cn("mt-1 text-sm", hot ? "text-white/60" : "text-fg-muted")}>
-                  {t(`plans.${p.code}.tagline`)}
-                </p>
+                <p className="mt-1 text-sm text-fg-muted">{t(`plans.${p.code}.tagline`)}</p>
               ) : null}
               <p className="mt-4 min-h-[4.5rem]">
                 {custom ? (
@@ -142,10 +132,10 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
                       const cut = full.lastIndexOf(" ");
                       return (
                         <>
-                          <span className="block text-3xl leading-tight font-black whitespace-nowrap tabular-nums">
+                          <span className="block text-3xl leading-tight font-bold whitespace-nowrap tabular-nums">
                             {cut > 0 ? full.slice(0, cut) : full}
                           </span>
-                          <span className={cn("text-sm", hot ? "text-white/60" : "text-fg-muted")}>
+                          <span className="text-sm text-fg-muted">
                             {cut > 0 ? `${full.slice(cut + 1)} ` : ""}
                             {tb("perMonth")}
                           </span>
@@ -153,29 +143,17 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
                       );
                     })()}
                     {yearly ? (
-                      <span className={cn("mt-1 block text-xs", hot ? "text-white/60" : "text-fg-muted")}>
+                      <span className="mt-1 block text-xs text-fg-muted">
                         {t("billedYearly", { amount: money(p.priceMonthlyCents * 10) })}
                       </span>
                     ) : null}
                   </>
                 )}
               </p>
-              <ul
-                className={cn(
-                  "mt-6 flex-1 space-y-2.5 border-t pt-6 text-sm",
-                  hot ? "border-white/10" : "border-border",
-                )}
-              >
+              <ul className="mt-6 flex-1 space-y-2.5 border-t border-border pt-6 text-sm">
                 {planFeatureLines(p.limits, tb).map((f) => (
                   <li key={f} className="flex items-start gap-2.5">
-                    <span
-                      className={cn(
-                        "mt-0.5 grid size-5 shrink-0 place-items-center rounded-full",
-                        hot ? "bg-accent text-accent-fg" : "bg-success-soft text-success",
-                      )}
-                    >
-                      <Check className="size-3" aria-hidden="true" />
-                    </span>
+                    <Check className="mt-0.5 size-4 shrink-0 text-success" weight="bold" aria-hidden="true" />
                     {f}
                   </li>
                 ))}
@@ -232,9 +210,9 @@ async function Compare({
   ];
   return (
     <section className="mt-20">
-      <h2 className="text-center text-2xl font-black tracking-tight sm:text-3xl">{t("compare.title")}</h2>
+      <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">{t("compare.title")}</h2>
       <p className="mx-auto mt-2 max-w-xl text-center text-fg-muted">{t("compare.subtitle")}</p>
-      <div className="mt-8 overflow-x-auto rounded-3xl bg-surface shadow-[var(--shadow-soft)] ring-1 ring-border">
+      <div className="mt-8 overflow-x-auto rounded-2xl bg-surface ring-1 ring-border">
         <table className="w-full min-w-[640px] text-sm">
           <thead>
             <tr className="border-b border-border">
@@ -243,7 +221,7 @@ async function Compare({
                 <th
                   key={p.id}
                   className={cn(
-                    "px-4 py-4 text-center text-base font-bold",
+                    "px-4 py-4 text-center text-base font-semibold",
                     p.code === "professional" && "text-accent-text",
                   )}
                 >
@@ -263,7 +241,7 @@ async function Compare({
                       key={p.id}
                       className={cn(
                         "px-4 py-3 text-center tabular-nums",
-                        p.code === "professional" && "bg-accent-soft/30",
+                        p.code === "professional" && "bg-surface-2/60",
                       )}
                     >
                       {v === true ? (
@@ -291,12 +269,12 @@ async function Faq() {
   const keys = ["trial", "change", "payment", "invoice", "cancel", "data"] as const;
   return (
     <section className="mx-auto mt-20 max-w-3xl">
-      <h2 className="text-center text-2xl font-black tracking-tight sm:text-3xl">{t("title")}</h2>
+      <h2 className="text-center text-2xl font-bold tracking-tight sm:text-3xl">{t("title")}</h2>
       <div className="mt-8 space-y-3">
         {keys.map((k) => (
           <details
             key={k}
-            className="group rounded-2xl bg-surface px-5 py-4 shadow-[var(--shadow-soft)] ring-1 ring-border open:ring-accent/40"
+            className="group rounded-xl bg-surface px-5 py-4 ring-1 ring-border open:ring-border-strong"
           >
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
               {t(`${k}.q`)}
@@ -322,11 +300,9 @@ async function TrustStrip() {
       {items.map(({ Icon, text }) => (
         <li
           key={text}
-          className="flex items-center gap-3 rounded-2xl bg-surface p-4 text-sm font-semibold shadow-[var(--shadow-soft)] ring-1 ring-border"
+          className="flex items-center gap-3 rounded-xl bg-surface p-4 text-sm font-medium ring-1 ring-border"
         >
-          <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text">
-            <Icon className="size-5" aria-hidden="true" />
-          </span>
+          <Icon className="size-5 shrink-0 text-fg-subtle" aria-hidden="true" />
           {text}
         </li>
       ))}

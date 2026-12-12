@@ -16,7 +16,6 @@ import {
   Settings2,
   ShieldAlert,
   Siren,
-  Sparkles,
   UserRoundSearch,
   UsersRound,
   Wallet,
@@ -24,6 +23,7 @@ import {
   Package,
   CalendarDays,
   type LucideIcon,
+  UtensilsCrossed,
 } from "@/components/icons";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
@@ -76,7 +76,7 @@ const ICONS: Record<Tab, LucideIcon> = {
   full: ClipboardList,
   security: ShieldAlert,
   anomalies: Siren,
-  menu: Sparkles,
+  menu: UtensilsCrossed,
   settings: Settings2,
 };
 /** Reports that show what each person did: for those allowed to review it. */
@@ -207,20 +207,20 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
                           href={tabHref(k)}
                           aria-current={tab === k ? "page" : undefined}
                           className={cn(
-                            "flex items-center gap-2.5 rounded-xl px-2 py-1.5 text-sm",
+                            "flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm",
                             tab === k
-                              ? "bg-accent-soft font-semibold text-accent-text"
+                              ? "bg-surface-2 font-semibold text-fg"
                               : "text-fg-muted hover:bg-surface-2 hover:text-fg",
                           )}
                         >
-                          <span
+                          <Icon
                             className={cn(
-                              "grid size-7 shrink-0 place-items-center rounded-lg",
-                              tab === k ? "bg-accent text-accent-fg" : "bg-surface-2",
+                              "size-[18px] shrink-0",
+                              tab === k ? "text-accent" : "text-fg-subtle",
                             )}
-                          >
-                            <Icon className="size-4" aria-hidden="true" />
-                          </span>
+                            weight={tab === k ? "fill" : "regular"}
+                            aria-hidden="true"
+                          />
                           <span className="truncate">{t(`tabs.${k}`)}</span>
                         </Link>
                       </li>
@@ -233,7 +233,7 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
         <div className="min-w-0">
           {tab === "overview" ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
                 <Kpi
                   label={t("revenue")}
                   value={money(pnl.revenueCents)}
@@ -481,7 +481,7 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
           ) : null}
           {tab === "expenses" ? (
             <div className="space-y-4">
-              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
                 <Kpi
                   label={t("totalExpenses")}
                   value={money(pnl.expensesCents)}

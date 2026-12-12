@@ -1,7 +1,7 @@
 import { LogOut } from "@/components/icons";
 import { ChangePassword } from "./change-password";
 import { PhoneSettings } from "./phone-settings";
-import type { ReactNode } from "react";
+import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { logoutAction } from "@/app/[locale]/(auth)/actions";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -10,6 +10,13 @@ import { Link } from "@/i18n/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { CommandPalette, type SearchEntry } from "./command-palette";
 import { MobileTabBar, NavTrail, SidebarNav, type NavItem } from "./sidebar-nav";
+
+/** The solid version of a menu icon (an icon component accepts `weight`), for the current page. */
+function solid(icon: ReactNode): ReactNode {
+  return isValidElement(icon) && typeof icon.type !== "string"
+    ? cloneElement(icon as ReactElement<{ weight?: string }>, { weight: "fill" })
+    : icon;
+}
 
 /** Shared chrome for the restaurant dashboard and the super-admin console. */
 export async function AppShell({
@@ -43,9 +50,10 @@ export async function AppShell({
   children: ReactNode;
 }) {
   const t = await getTranslations();
+  nav = nav.map((n) => ({ ...n, iconActive: n.iconActive ?? solid(n.icon) }));
   const identity = (
     <div className="flex min-w-0 items-center gap-3">
-      <span className="kashi-tile grid size-11 shrink-0 place-items-center overflow-hidden bg-white text-base font-bold text-accent-text ring-2 ring-accent/60">
+      <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl border border-border bg-white text-base font-bold text-fg-muted">
         {avatar ? (
           <img src={avatar} alt="" className="size-full object-contain p-0.5" />
         ) : (
@@ -69,7 +77,7 @@ export async function AppShell({
     .slice(0, 2)
     .join("");
   const account = (
-    <div className="rounded-2xl border border-border bg-surface p-3">
+    <div className="rounded-xl border border-border bg-surface p-3">
       <div className="flex items-center gap-2.5">
         <span
           className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold text-white"
@@ -103,7 +111,7 @@ export async function AppShell({
 
   // Desktop sidebar: one compact row so the navigation keeps the height.
   const accountRow = (
-    <div className="flex items-center gap-2.5 rounded-2xl border border-border bg-surface/70 p-2.5">
+    <div className="flex items-center gap-2.5 rounded-xl p-2">
       <span
         className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold text-white"
         style={{ background: "var(--brand-gradient)" }}
@@ -122,7 +130,7 @@ export async function AppShell({
           type="submit"
           title={t("common.logout")}
           aria-label={t("common.logout")}
-          className="kashi-tile kashi-frame grid size-9 place-items-center text-fg-muted [--kashi-fill-hover:var(--surface-2)] hover:text-fg"
+          className="grid size-9 place-items-center rounded-lg text-fg-muted hover:bg-sidebar-2 hover:text-fg"
         >
           <LogOut className="size-4" aria-hidden="true" />
         </button>
@@ -134,7 +142,7 @@ export async function AppShell({
     <div
       data-brand={brand}
       data-kind={kind}
-      className="warm-tones min-h-dvh bg-bg lg:grid lg:grid-cols-[296px_1fr] print:block print:bg-white"
+      className="min-h-dvh bg-bg lg:grid lg:grid-cols-[280px_1fr] print:block print:bg-white"
     >
       <a
         href="#main"
@@ -145,18 +153,13 @@ export async function AppShell({
 
       {/* Desktop sidebar */}
       <div className="on-dark relative hidden overflow-hidden border-e border-sidebar-border bg-sidebar lg:block print:hidden">
-        {/* The girih lattice behind the logo. */}
-        <div
-          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-48 text-accent opacity-[0.13]"
-          aria-hidden="true"
-        />
         <aside className="relative flex flex-col lg:sticky lg:top-0 lg:h-dvh">
-          <div className="px-5 pt-6 pb-5">
+          <div className="px-5 pt-5 pb-4">
             <Link href="/dashboard" aria-label="Spotifood" className="inline-flex">
               <Logo />
             </Link>
           </div>
-          <div className="mx-3 rounded-2xl border border-border bg-surface/70 p-2.5 backdrop-blur">
+          <div className="mx-3 rounded-xl bg-[var(--sidebar-active)] p-2.5 shadow-[0_0_0_1px_var(--sidebar-border)]">
             {identity}
           </div>
           <div className="relative min-h-0 flex-1">
@@ -170,22 +173,13 @@ export async function AppShell({
               aria-hidden="true"
             />
           </div>
-          <div className="p-3">{accountRow}</div>
+          <div className="border-t border-sidebar-border p-2">{accountRow}</div>
         </aside>
       </div>
 
       <div className="relative min-w-0">
-        {/* Soft brand wash at the top of every page: a warm tint, then the girih lattice. */}
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-80 bg-gradient-to-b from-accent-50 to-transparent print:hidden"
-          aria-hidden="true"
-        />
-        <div
-          className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-56 text-accent opacity-[0.07] print:hidden"
-          aria-hidden="true"
-        />
         {/* Top bar */}
-        <header className="sticky top-0 z-30 border-b border-border/70 bg-surface/75 backdrop-blur-xl print:hidden">
+        <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur-xl print:hidden">
           <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-8">
             {/* Phones: the header buttons leave little room, so the venue name takes the logo's place
                 (it still leads to the venue list). */}
@@ -243,7 +237,7 @@ export function PageHeader({
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:gap-4 lg:mb-8">
       <div className="min-w-0">
-        <h1 className="text-[23px] leading-tight font-extrabold tracking-tight sm:text-[30px]">{title}</h1>
+        <h1 className="text-[22px] leading-tight font-bold tracking-tight sm:text-[28px]">{title}</h1>
         {description ? (
           <p className="mt-1 line-clamp-2 max-w-3xl text-[13px] leading-5 text-fg-muted sm:mt-1.5 sm:line-clamp-none sm:text-sm sm:leading-6">
             {description}

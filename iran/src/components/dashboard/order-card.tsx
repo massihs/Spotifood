@@ -221,7 +221,7 @@ export function OrderCard({
     active ? (
       <span
         className={cn(
-          "kashi-btn inline-flex items-center gap-1.5 px-3 py-1 text-base font-black whitespace-nowrap tabular-nums [--cut:5px]",
+          "kashi-btn inline-flex items-center gap-1.5 px-3 py-1 text-base font-extrabold whitespace-nowrap tabular-nums [--cut:5px]",
           urgency === "late"
             ? "animate-pulse bg-danger text-white"
             : urgency === "warn"
@@ -291,7 +291,7 @@ export function OrderCard({
         <div className="flex min-w-0 items-center gap-3">
           <span
             className={cn(
-              "grid shrink-0 place-items-center overflow-hidden rounded-2xl bg-accent-soft px-1 font-black text-accent-text tabular-nums ring-1 ring-accent/10",
+              "grid shrink-0 place-items-center overflow-hidden rounded-2xl bg-accent-soft px-1 font-extrabold text-accent-text tabular-nums ring-1 ring-accent/10",
               kitchen ? "size-14" : "size-12",
               (o.tableLabel?.length ?? 0) > 3
                 ? "text-[10px] leading-tight break-all"
@@ -304,7 +304,7 @@ export function OrderCard({
             {o.tableLabel ?? "—"}
           </span>
           <div className="min-w-0">
-            <p className="text-lg leading-tight font-black tracking-tight whitespace-nowrap tabular-nums">
+            <p className="text-lg leading-tight font-extrabold tracking-tight whitespace-nowrap tabular-nums">
               <bdi dir="ltr">#{o.number}</bdi>
             </p>
             <p className="truncate text-xs text-fg-muted">
@@ -386,7 +386,7 @@ export function OrderCard({
               >
                 <span
                   className={cn(
-                    "grid shrink-0 place-items-center rounded-lg bg-surface px-1 font-black tabular-nums shadow-[var(--shadow-soft)]",
+                    "grid shrink-0 place-items-center rounded-lg bg-surface px-1 font-extrabold tabular-nums shadow-[var(--shadow-soft)]",
                     kitchen ? "h-8 min-w-8 text-base" : "h-6 min-w-6 text-xs",
                     i.quantity > 1 && "bg-fg text-bg",
                     done && "bg-success text-white",
@@ -413,7 +413,7 @@ export function OrderCard({
                   ) : null}
                 </span>
                 {done && i.quantity > 1 ? (
-                  <span className="self-center text-sm font-black tabular-nums">×{i.quantity}</span>
+                  <span className="self-center text-sm font-extrabold tabular-nums">×{i.quantity}</span>
                 ) : null}
               </Line>
             </li>
@@ -446,7 +446,7 @@ export function OrderCard({
           <div className="flex min-w-0 items-baseline gap-2">
             <Amount
               text={formatMoney(o.totalCents, o.currency, locale)}
-              className="text-lg font-black tracking-tight"
+              className="text-lg font-extrabold tracking-tight"
             />
           </div>
           {!paid && o.status !== "cancelled" && collectMethods?.length && o.totalCents > 0 ? (

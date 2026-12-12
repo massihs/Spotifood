@@ -229,7 +229,7 @@ export async function HotelOverview({
                       href={`${base}/requests`}
                       className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-surface-2"
                     >
-                      <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-ink text-sm font-black text-ink-fg tabular-nums">
+                      <span className="kashi-tile grid size-10 shrink-0 place-items-center bg-ink text-sm font-bold text-ink-fg tabular-nums">
                         {r.placeLabel}
                       </span>
                       <span className="min-w-0 flex-1">

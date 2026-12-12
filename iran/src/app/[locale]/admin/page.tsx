@@ -3,7 +3,7 @@ import {
   CalendarDays,
   CirclePause,
   ReceiptText,
-  Sparkles,
+  CalendarPlus,
   Store,
   TrendingDown,
   Users,
@@ -62,7 +62,7 @@ async function AdminOverview() {
         <StatCard
           label={t("stats.newRestaurants")}
           value={stats.restaurants.new30d}
-          icon={<Sparkles />}
+          icon={<CalendarPlus />}
           tone="amber"
         />
         <StatCard label={t("stats.users")} value={stats.users} icon={<Users />} tone="sky" />

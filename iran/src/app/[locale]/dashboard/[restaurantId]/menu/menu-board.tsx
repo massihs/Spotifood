@@ -323,22 +323,20 @@ export function MenuBoard({
           >
             <span
               className={cn(
-                "grid size-9 shrink-0 place-items-center rounded-xl",
+                "grid size-9 shrink-0 place-items-center rounded-lg",
                 filter === f.key
                   ? "bg-bg/15"
                   : f.key === "soldOut" && counts.soldOut
                     ? "bg-warning-soft text-warning"
                     : f.key === "noPhoto" && counts.noPhoto
                       ? "bg-info-soft text-info"
-                      : f.key === "featured"
-                        ? "bg-accent-soft text-accent-text"
-                        : "bg-surface-2 text-fg-muted",
+                      : "bg-surface-2 text-fg-muted",
               )}
             >
               {FILTER_ICON[f.key]}
             </span>
             <span className="min-w-0">
-              <span className="block text-xl leading-none font-black tabular-nums">{counts[f.key]}</span>
+              <span className="block text-xl leading-none font-bold tabular-nums">{counts[f.key]}</span>
               <span
                 className={cn(
                   "mt-1 block truncate text-xs",

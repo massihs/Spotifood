@@ -47,7 +47,7 @@ export function KioskTopBar({
         className="size-12 rounded-2xl text-xl shadow-[var(--shadow-soft)] ring-1 ring-border"
       />
       <div className="min-w-0 flex-1">
-        <p className="truncate text-xl font-black tracking-tight">{brand.name}</p>
+        <p className="truncate text-xl font-extrabold tracking-tight">{brand.name}</p>
         <p className="text-sm text-fg-muted">{t("kioskTitle")}</p>
       </div>
       <ChannelSwitch channel={channel} onChannel={onChannel} className="lg:hidden" />
@@ -104,7 +104,7 @@ export function KioskWelcome({ brand, onStart }: { brand: KioskBrand; onStart: (
       <span className="grid size-24 place-items-center rounded-full bg-accent text-accent-fg shadow-accent transition-transform group-active:scale-90 sm:size-28">
         <Icon className="size-11 sm:size-12" strokeWidth={1.75} aria-hidden="true" />
       </span>
-      <span className="text-2xl font-black tracking-tight sm:text-3xl">{label}</span>
+      <span className="text-2xl font-extrabold tracking-tight sm:text-3xl">{label}</span>
     </button>
   );
   return (
@@ -112,11 +112,9 @@ export function KioskWelcome({ brand, onStart }: { brand: KioskBrand; onStart: (
       className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-6 py-10 text-white"
       style={{ background: "var(--brand-gradient)" }}
     >
-      <div className="landing-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
-      <div className="hidden" aria-hidden="true" />
       <div className="relative flex flex-col items-center text-center">
         <Logo brand={brand} className="size-24 rounded-[1.75rem] text-4xl shadow-2xl ring-4 ring-white/40" />
-        <h1 className="mt-6 text-4xl font-black tracking-tight text-balance drop-shadow-sm sm:text-6xl">
+        <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-balance drop-shadow-sm sm:text-6xl">
           {brand.name}
         </h1>
         <p className="mt-3 text-lg font-semibold opacity-90 sm:text-2xl">{t("kioskChoose")}</p>
@@ -166,7 +164,7 @@ export function KioskCart({
     >
       <div className="border-b border-border p-5">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-xl font-black tracking-tight">{t("checkout")}</h2>
+          <h2 className="text-xl font-extrabold tracking-tight">{t("checkout")}</h2>
           {count ? (
             <span className="kashi-btn grid h-7 min-w-7 place-items-center bg-accent px-2 text-sm font-bold text-accent-fg tabular-nums [--cut:5px]">
               {count}
@@ -220,13 +218,13 @@ export function KioskCart({
       <div className="space-y-3 border-t border-border p-5">
         <div className="flex items-baseline justify-between">
           <span className="font-bold text-fg-muted">{t("total")}</span>
-          <Amount text={money(total)} className="text-2xl font-black" />
+          <Amount text={money(total)} className="text-2xl font-extrabold" />
         </div>
         <button
           type="button"
           disabled={count === 0}
           onClick={onCheckout}
-          className="flex h-16 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-black text-accent-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.22),var(--shadow-accent)] transition-transform active:scale-[0.98] disabled:opacity-40 disabled:shadow-none"
+          className="flex h-16 w-full items-center justify-center gap-2 rounded-full bg-accent text-lg font-extrabold text-accent-fg shadow-[inset_0_1px_0_rgb(255_255_255/0.22),var(--shadow-accent)] transition-transform active:scale-[0.98] disabled:opacity-40 disabled:shadow-none"
         >
           {t("kioskContinue")}
         </button>
@@ -263,7 +261,6 @@ export function KioskDone({
       style={{ background: "var(--brand-gradient)" }}
       role="status"
     >
-      <div className="landing-grid pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" />
       <div className="relative w-full max-w-lg">
         <span className="animate-pop-in kashi-tile mx-auto grid size-20 place-items-center bg-white text-success shadow-2xl">
           <Check className="size-10" strokeWidth={3} aria-hidden="true" />
@@ -271,7 +268,7 @@ export function KioskDone({
         <p className="mt-6 text-xl font-bold opacity-95 sm:text-2xl">{t("kioskThanks")}</p>
         <div className="mx-auto mt-5 w-fit rounded-[2rem] bg-white px-12 py-6 shadow-2xl">
           <p
-            className="text-7xl font-black tracking-tight text-accent-text tabular-nums sm:text-8xl"
+            className="text-7xl font-extrabold tracking-tight text-accent-text tabular-nums sm:text-8xl"
             dir="ltr"
           >
             {number}
@@ -305,7 +302,7 @@ export function KioskPayCard({
   const t = useTranslations("online");
   return (
     <div className="rounded-3xl bg-white p-5 text-neutral-900 shadow-2xl">
-      <Amount text={amount} className="text-3xl font-black" />
+      <Amount text={amount} className="text-3xl font-extrabold" />
       <button
         type="button"
         disabled={state === "waiting"}

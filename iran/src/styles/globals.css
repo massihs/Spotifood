@@ -49,9 +49,11 @@
   --ink-hover: oklch(0.3 0.014 60);
   --ink-fg: oklch(1 0 0);
 
-  --sidebar: oklch(0.993 0.0018 75);
-  --sidebar-2: oklch(0.958 0.0045 75);
-  --sidebar-3: oklch(0.925 0.006 75);
+  /* The sidebar sits a step below the cards: a soft warm grey, the current page a white row. */
+  --sidebar: oklch(0.971 0.0035 75);
+  --sidebar-2: oklch(0.945 0.005 75);
+  --sidebar-3: oklch(0.915 0.006 75);
+  --sidebar-active: oklch(1 0 0);
   --sidebar-fg: oklch(0.22 0.012 60);
   --sidebar-muted: oklch(0.47 0.01 60);
   --sidebar-border: oklch(0.915 0.0045 75);
@@ -93,10 +95,8 @@
   --accent-soft: oklch(0.955 calc(var(--brand-c) * 0.2) var(--brand-h));
   --accent-soft-2: oklch(0.9 calc(var(--brand-c) * 0.4) var(--brand-h));
   --ring: oklch(var(--brand-l) var(--brand-c) var(--brand-h) / 0.3);
-  /* Not a gradient any more: the brand colour with the girih lattice drawn over it. */
-  --girih-on-color: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='white' stroke-opacity='.17' stroke-width='1'%3E%3Cpath d='M14 14h20v20H14zM24 9.86L38.14 24 24 38.14 9.86 24zM14 14L0 0M34 14L48 0M34 34l14 14M14 34L0 48M24 9.86V0M38.14 24H48M24 38.14V48M9.86 24H0'/%3E%3C/svg%3E");
-  --brand-gradient:
-    var(--girih-on-color) 0 0 / 48px 48px, oklch(var(--brand-l) var(--brand-c) var(--brand-h));
+  /* Brand blocks (avatars, covers without a photo): the flat brand colour. */
+  --brand-gradient: oklch(var(--brand-l) var(--brand-c) var(--brand-h));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -117,6 +117,7 @@
     --sidebar: oklch(0.135 0.0035 65);
     --sidebar-2: oklch(0.205 0.0045 65);
     --sidebar-3: oklch(0.25 0.0055 65);
+    --sidebar-active: oklch(0.23 0.005 65);
     --sidebar-fg: oklch(0.955 0.003 65);
     --sidebar-muted: oklch(0.72 0.006 65);
     --sidebar-border: oklch(0.23 0.005 65);
@@ -159,6 +160,7 @@
   --sidebar: oklch(0.135 0.0035 65);
   --sidebar-2: oklch(0.205 0.0045 65);
   --sidebar-3: oklch(0.25 0.0055 65);
+  --sidebar-active: oklch(0.23 0.005 65);
   --sidebar-fg: oklch(0.955 0.003 65);
   --sidebar-muted: oklch(0.72 0.006 65);
   --sidebar-border: oklch(0.23 0.005 65);
@@ -222,47 +224,6 @@
   --accent-700: oklch(0.8 calc(var(--brand-c) * 0.85) var(--brand-h));
   --accent-800: oklch(0.86 calc(var(--brand-c) * 0.6) var(--brand-h));
   --accent-900: oklch(0.92 calc(var(--brand-c) * 0.4) var(--brand-h));
-}
-
-/*
- * Panels (dashboard, admin): the decorative tones become nuances around the brand hue: saffron,
- * golden, copper, tangerine, persimmon, rust, terracotta, cinnamon. Green stays green (it reads
- * as "paid / ready"). Declared on the panel itself, where data-brand sets the hue.
- */
-.warm-tones {
-  --tone-amber: oklch(0.74 calc(var(--brand-c) * 0.85) calc(var(--brand-h) + 28));
-  --tone-lime: oklch(0.7 calc(var(--brand-c) * 0.7) calc(var(--brand-h) + 42));
-  --tone-sky: oklch(0.6 calc(var(--brand-c) * 0.75) calc(var(--brand-h) + 14));
-  --tone-orange: oklch(0.66 var(--brand-c) var(--brand-h));
-  --tone-rose: oklch(0.58 calc(var(--brand-c) * 0.95) calc(var(--brand-h) - 20));
-  --tone-fuchsia: oklch(0.5 calc(var(--brand-c) * 0.8) calc(var(--brand-h) - 28));
-  --tone-violet: oklch(0.47 calc(var(--brand-c) * 0.62) calc(var(--brand-h) - 6));
-  --tone-indigo: oklch(0.41 calc(var(--brand-c) * 0.45) calc(var(--brand-h) + 4));
-  --tone-teal: oklch(0.55 calc(var(--brand-c) * 0.55) calc(var(--brand-h) + 20));
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .warm-tones {
-    --tone-amber: oklch(0.8 calc(var(--brand-c) * 0.8) calc(var(--brand-h) + 28));
-    --tone-lime: oklch(0.78 calc(var(--brand-c) * 0.65) calc(var(--brand-h) + 42));
-    --tone-sky: oklch(0.72 calc(var(--brand-c) * 0.7) calc(var(--brand-h) + 14));
-    --tone-orange: oklch(0.74 var(--brand-c) var(--brand-h));
-    --tone-rose: oklch(0.7 calc(var(--brand-c) * 0.9) calc(var(--brand-h) - 20));
-    --tone-fuchsia: oklch(0.66 calc(var(--brand-c) * 0.8) calc(var(--brand-h) - 28));
-    --tone-violet: oklch(0.64 calc(var(--brand-c) * 0.6) calc(var(--brand-h) - 6));
-    --tone-indigo: oklch(0.6 calc(var(--brand-c) * 0.45) calc(var(--brand-h) + 4));
-    --tone-teal: oklch(0.68 calc(var(--brand-c) * 0.55) calc(var(--brand-h) + 20));
-  }
-}
-:root[data-theme="dark"] .warm-tones {
-  --tone-amber: oklch(0.8 calc(var(--brand-c) * 0.8) calc(var(--brand-h) + 28));
-  --tone-lime: oklch(0.78 calc(var(--brand-c) * 0.65) calc(var(--brand-h) + 42));
-  --tone-sky: oklch(0.72 calc(var(--brand-c) * 0.7) calc(var(--brand-h) + 14));
-  --tone-orange: oklch(0.74 var(--brand-c) var(--brand-h));
-  --tone-rose: oklch(0.7 calc(var(--brand-c) * 0.9) calc(var(--brand-h) - 20));
-  --tone-fuchsia: oklch(0.66 calc(var(--brand-c) * 0.8) calc(var(--brand-h) - 28));
-  --tone-violet: oklch(0.64 calc(var(--brand-c) * 0.6) calc(var(--brand-h) - 6));
-  --tone-indigo: oklch(0.6 calc(var(--brand-c) * 0.45) calc(var(--brand-h) + 4));
-  --tone-teal: oklch(0.68 calc(var(--brand-c) * 0.55) calc(var(--brand-h) + 20));
 }
 
 /* Dark sidebar: every token-based component inside (links, switchers, cards) adapts. */
@@ -418,8 +379,8 @@
   --shadow-soft: 0 1px 0 hsl(var(--shadow-color) / 0.07);
   --shadow-float: 0 22px 50px -14px hsl(var(--shadow-color) / 0.3);
   --shadow-float-sm: 0 10px 28px -12px hsl(var(--shadow-color) / 0.22);
-  --shadow-accent: 0 2px 0 oklch(calc(var(--brand-l) - 0.14) var(--brand-c) var(--brand-h));
-  --shadow-accent-sm: 0 1px 2px oklch(var(--brand-l) var(--brand-c) var(--brand-h) / 0.3);
+  --shadow-accent: 0 1px 2px hsl(var(--shadow-color) / 0.14);
+  --shadow-accent-sm: 0 1px 2px hsl(var(--shadow-color) / 0.1);
 }
 
 /* Persian: the digits-only face first (every number renders ۰-۹), then the variable Vazirmatn for
@@ -805,41 +766,7 @@ dialog[open]::backdrop {
   animation: dice-roll 0.45s cubic-bezier(0.3, 0.7, 0.4, 1) both;
 }
 
-/* Home page (app/[locale]/page.tsx). Colours go through custom properties: the CSS optimizer
-   drops colour functions with var() written straight into a property. */
-.landing-hero {
-  --landing-glow-text: color-mix(in oklab, var(--accent) 55%, white);
-  background-color: #17110c;
-}
-/* The hero's ground: a girih lattice in the brand colour, fading out towards the text. */
-.landing-grid {
-  background-color: var(--accent);
-  opacity: 0.3;
-  -webkit-mask:
-    var(--girih-mask) 0 0 / 56px 56px,
-    radial-gradient(ellipse 80% 75% at 15% 40%, black 10%, transparent 70%);
-  -webkit-mask-composite: source-in;
-  mask:
-    var(--girih-mask) 0 0 / 56px 56px intersect,
-    radial-gradient(ellipse 80% 75% at 15% 40%, black 10%, transparent 70%);
-}
-.landing-highlight {
-  color: color-mix(in oklab, var(--accent) 80%, white);
-}
-.landing-orb {
-  display: none;
-}
-@keyframes landing-float {
-  50% {
-    transform: translateY(-10px);
-  }
-}
-.landing-float {
-  animation: landing-float 6s ease-in-out infinite;
-}
-.landing-float-slow {
-  animation: landing-float 8s ease-in-out 1.5s infinite;
-}
+/* Home page (app/[locale]/page.tsx). */
 @keyframes landing-marquee {
   to {
     transform: translateX(-50%);
@@ -864,10 +791,6 @@ dialog[open]::backdrop {
   }
   .landing-dup {
     display: none;
-  }
-  .landing-float,
-  .landing-float-slow {
-    animation: none;
   }
 }
 
@@ -898,99 +821,31 @@ dialog[open]::backdrop {
 }
 
 /*
- * Kashi (کاشی): Spotifood's shapes, from Persian tilework. Buttons and chips have their corners
- * cut (an elongated octagon), icon tiles and avatars are octagons, and an outline follows the
- * cut (`kashi-frame`: a frame-coloured shape with the fill inset over it). Library icons get the
- * same square ends and sharp joins as the Kashi icons.
+ * Shapes. Buttons and chips are rounded rectangles (pills where the markup says `rounded-full`),
+ * icon holders and avatars rounded squares, and `kashi-frame` an element with a 1px outline.
+ * The class names come from an earlier, cut-corner style; the rules sit in the components layer
+ * so a utility on the same element (`rounded-full`, `bg-…`, `border-…`) still wins.
  */
-.lucide {
-  stroke-linecap: square;
-  stroke-linejoin: miter;
-  stroke-miterlimit: 6;
-}
-.kashi-btn {
-  --cut: 8px;
-  --kashi-shape: polygon(
-    var(--cut) 0,
-    calc(100% - var(--cut)) 0,
-    100% var(--cut),
-    100% calc(100% - var(--cut)),
-    calc(100% - var(--cut)) 100%,
-    var(--cut) 100%,
-    0 calc(100% - var(--cut)),
-    0 var(--cut)
-  );
-  --kashi-inner: polygon(
-    calc(var(--cut) - 0.6px) 0,
-    calc(100% - var(--cut) + 0.6px) 0,
-    100% calc(var(--cut) - 0.6px),
-    100% calc(100% - var(--cut) + 0.6px),
-    calc(100% - var(--cut) + 0.6px) 100%,
-    calc(var(--cut) - 0.6px) 100%,
-    0 calc(100% - var(--cut) + 0.6px),
-    0 calc(var(--cut) - 0.6px)
-  );
-  clip-path: var(--kashi-shape);
-  border-radius: 0;
-}
-.kashi-tile {
-  --kashi-shape: polygon(29.3% 0, 70.7% 0, 100% 29.3%, 100% 70.7%, 70.7% 100%, 29.3% 100%, 0 70.7%, 0 29.3%);
-  --kashi-inner: var(--kashi-shape);
-  clip-path: var(--kashi-shape);
-  border-radius: 0;
-}
-.kashi-frame {
-  position: relative;
-  isolation: isolate;
-  background-color: var(--kashi-frame-color, var(--border-strong));
-}
-.kashi-frame::before {
-  content: "";
-  position: absolute;
-  inset: 1.5px;
-  z-index: -1;
-  background: var(--kashi-fill, var(--surface));
-  clip-path: var(--kashi-inner);
-  transition: background-color 0.15s;
-}
-.kashi-frame:hover::before {
-  background: var(--kashi-fill-hover, var(--surface-2));
-}
-/* A cut shape clips outlines: keyboard focus shows as an inner ring instead. */
-.kashi-btn:focus-visible,
-.kashi-tile:focus-visible {
-  outline: none;
-  box-shadow: inset 0 0 0 3px color-mix(in oklab, var(--accent) 70%, transparent);
-}
-/* Icons inside a tile carry the saffron accent of the tilework. */
-.kashi-tile {
-  --kashi-dot-tile: oklch(0.8 0.16 78);
-}
-.kashi-tile .kashi-dot {
-  fill: var(--kashi-dot-tile, currentColor);
+@layer components {
+  .kashi-btn {
+    border-radius: calc(var(--cut, 8px) + 2px);
+  }
+  .kashi-tile {
+    border-radius: 28%;
+  }
+  .kashi-frame {
+    border: 1px solid var(--kashi-frame-color, var(--border-strong));
+    background-color: var(--kashi-fill, var(--surface));
+    transition:
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+  .kashi-frame:hover {
+    background-color: var(--kashi-fill-hover, var(--surface-2));
+  }
 }
 
-/* ── Girih: the lattice of eight-pointed stars and crosses from Persian tilework ── */
-:root {
-  --girih-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48' fill='none' stroke='black' stroke-opacity='1' stroke-width='1'%3E%3Cpath d='M14 14h20v20H14zM24 9.86L38.14 24 24 38.14 9.86 24zM14 14L0 0M34 14L48 0M34 34l14 14M14 34L0 48M24 9.86V0M38.14 24H48M24 38.14V48M9.86 24H0'/%3E%3C/svg%3E");
-}
-/* An overlay drawn in the current text colour; set its strength with opacity. */
-.girih {
-  background-color: var(--girih-color, currentColor);
-  -webkit-mask: var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px);
-  mask: var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px);
-}
-/* Fades the lattice out downwards (for page and card headers). */
-.girih-fade {
-  -webkit-mask:
-    var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px),
-    linear-gradient(to bottom, black, transparent);
-  -webkit-mask-composite: source-in;
-  mask:
-    var(--girih-mask) 0 0 / var(--girih-size, 48px) var(--girih-size, 48px) intersect,
-    linear-gradient(to bottom, black, transparent);
-}
-/* A brand-coloured block (covers, placeholders, banners): flat colour with the girih lattice. */
+/* A brand-coloured block (covers, placeholders, banners): flat brand colour. */
 .brand-tile {
   background: var(--brand-gradient);
 }

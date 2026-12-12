@@ -42,7 +42,7 @@ async function Ticket({ params, searchParams }: Pick<Props, "params" | "searchPa
         ) : ticket.station ? (
           <p className="text-xs">{ticket.station.name}</p>
         ) : null}
-        <p className="mt-1 text-3xl font-black tabular-nums">{o.number}</p>
+        <p className="mt-1 text-3xl font-extrabold tabular-nums">{o.number}</p>
         <p className="text-base font-bold">
           {o.channel === "delivery"
             ? t("delivery")
@@ -103,7 +103,7 @@ async function Ticket({ params, searchParams }: Pick<Props, "params" | "searchPa
               <span className="tabular-nums">{formatMoney(o.deliveryFeeCents, o.currency, "fa")}</span>
             </p>
           ) : null}
-          <p className="flex justify-between text-lg font-black">
+          <p className="flex justify-between text-lg font-extrabold">
             <span>{t("total")}</span>
             <span className="tabular-nums">{formatMoney(o.totalCents, o.currency, "fa")}</span>
           </p>

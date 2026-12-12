@@ -292,7 +292,7 @@ export function CouponList({
                 )}
               >
                 <div className="flex items-start gap-3">
-                  <div className="kashi-tile grid size-12 shrink-0 place-items-center bg-accent-soft text-accent">
+                  <div className="kashi-tile grid size-12 shrink-0 place-items-center bg-surface-2 text-fg-muted">
                     <Ticket className="size-6" />
                   </div>
                   <div className="min-w-0 flex-1">

@@ -254,7 +254,7 @@ function Extra({
     <details open={defaultOpen || undefined} className="group">
       <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3.5 select-none [&::-webkit-details-marker]:hidden">
         <span
-          className="kashi-tile grid size-9 shrink-0 place-items-center bg-accent-soft text-accent-text [&_svg]:size-[18px]"
+          className="kashi-tile grid size-9 shrink-0 place-items-center bg-surface-2 text-fg-muted [&_svg]:size-[18px]"
           aria-hidden="true"
         >
           {icon}

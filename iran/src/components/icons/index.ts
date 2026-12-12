@@ -1,307 +1,618 @@
-/** Spotifood's own icon set, "Kashi". Import every icon from here. */
-export {
-  Plus,
-  Minus,
-  X,
-  Check,
-  CheckCheck,
-  CheckCircle2,
-  CircleCheck,
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  ArrowLeft,
-  Search,
-  Trash2,
-  Pencil,
-  PenLine,
-  Copy,
-  Clock,
-  Timer,
-  User,
-  UserRound,
-  CircleUser,
-  Users,
-  UsersRound,
-  Star,
-  Sparkles,
-  Phone,
-  AlertTriangle,
-  TriangleAlert,
-  Info,
-  Ban,
-  Wallet,
-  RotateCcw,
-  RefreshCw,
-  Undo2,
-  Printer,
-  CreditCard,
-  Bell,
-  BellRing,
-  BellOff,
-  ConciergeBell,
-  Utensils,
-  Store,
-  ShoppingBag,
-  MapPin,
-  LogOut,
-  LogIn,
-  LayoutGrid,
-  Flame,
-  ReceiptText,
-  QrCode,
-  ChefHat,
-  Headset,
-  LifeBuoy,
-  Home,
-  Settings,
-  Eye,
-  Download,
-  Upload,
-  Lock,
-  LockOpen,
-  Send,
-  SendHorizontal,
-  CalendarDays,
-  CalendarCheck,
-  CalendarPlus,
-  ExternalLink,
-  MessageSquareText,
-  Zap,
-  Play,
-  Pause,
-  Sun,
-  Moon,
-  Truck,
-  ShieldCheck,
-  Inbox,
-  Globe,
-  BookOpen,
-  Ticket,
-  TrendingUp,
-  TrendingDown,
-  Smartphone,
-  Mail,
-  ImageIcon,
-  Columns3,
-  SlidersHorizontal,
-  Maximize2,
-  Minimize2,
-  Rows3,
-  LayoutList,
-  ListChecks,
-} from "./kashi";
-export {
-  UtensilsCrossed,
-  Coffee,
-  Salad,
-  Pizza,
-  Cake,
-  CakeSlice,
-  IceCreamCone,
-  IceCreamBowl,
-  Leaf,
-  LeafyGreen,
-  Sandwich,
-  Soup,
-  Apple,
-  Cookie,
-  CupSoda,
-  HandPlatter,
-  Wine,
-  Beef,
-  EggFried,
-  Egg,
-  Fish,
-  Shrimp,
-  Beer,
-  Candy,
-  CandyCane,
-  Lollipop,
-  Croissant,
-  Droplets,
-  GlassWater,
-  Martini,
-  Milk,
-  Popcorn,
-  Popsicle,
-  Snowflake,
-  Sprout,
-  Banana,
-  Bean,
-  Blend,
-  BottleWine,
-  CanSoda,
-  Carrot,
-  Cherry,
-  Citrus,
-  CookingPot,
-  Cupcake,
-  Dessert,
-  Donut,
-  Drumstick,
-  Grape,
-  Ham,
-  Hamburger,
-  Hop,
-  Nut,
-  Vegan,
-  Wheat,
-  WheatOff,
-  Cigarette,
-  BedDouble,
-  Bike,
-  Car,
-  Tractor,
-  Briefcase,
-  Luggage,
-  Landmark,
-  Building2,
-  House,
-  DoorOpen,
-  Armchair,
-  Heart,
-  HeartHandshake,
-  Baby,
-  Dog,
-  Hand,
-  HandCoins,
-  Footprints,
-  Accessibility,
-  Shirt,
-  Crown,
-  Gem,
-  Gift,
-  PartyPopper,
-  Award,
-  Medal,
-  Trophy,
-  BadgeCheck,
-  BadgePercent,
-  Tag,
-  Percent,
-  Banknote,
-  Coins,
-  WalletCards,
-  Calculator,
-  Receipt,
-  Scale,
-  Package,
-  Boxes,
-  ShoppingBasket,
-  ShoppingCart,
-  SprayCan,
-  Wrench,
-  KeyRound,
-  Lightbulb,
-  Umbrella,
-  Fan,
-  Tv,
-  Monitor,
-  MonitorSmartphone,
-  Laptop,
-  Gamepad2,
-  Dices,
-  Puzzle,
-  Shapes,
-  Blocks,
-  Bug,
-  Bot,
-  Wand2,
-  Siren,
-  Flag,
-  Trees,
-  Sunrise,
-  SunMoon,
-  Wind,
-  Thermometer,
-  ThermometerSun,
-  Droplet,
-  Music,
-  Music2,
-  ListMusic,
-  Radio,
-  SkipBack,
-  SkipForward,
-  Repeat,
-  Shuffle,
-  Volume1,
-  Volume2,
-  VolumeX,
-  SquarePlay,
-  CirclePause,
-  Power,
-  Wifi,
-  WifiOff,
-  BatteryCharging,
-  Image,
-  ImagePlus,
-  ImageUp,
-  ImageOff,
-  Images,
-  Newspaper,
-  ChartColumn,
-  BarChart3,
-  Activity,
-  Gauge,
-  Target,
-  Database,
-  Network,
-  Layers,
-  FileText,
-  FileSpreadsheet,
-  ClipboardCheck,
-  ClipboardList,
-  NotebookPen,
-  BookOpenText,
-  BookUser,
-  Library,
-  List,
-  SquareMenu,
-  Hash,
-  Save,
-  Languages,
-  LayoutDashboard,
-  Clock3,
-  AlarmClock,
-  Hourglass,
-  CalendarRange,
-  CalendarClock,
-  UserPlus,
-  UserCheck,
-  UserX,
-  UserRoundSearch,
-  MessageCircle,
-  MessageCircleQuestion,
-  MessageSquare,
-  MessagesSquare,
-  Megaphone,
-  Share2,
-  Link2,
-  ThumbsUp,
-  Loader2,
-  XCircle,
-  CircleHelp,
-  CircleOff,
-  Shield,
-  ShieldAlert,
-  EyeOff,
-  SearchX,
-  ZoomIn,
-  ZoomOut,
-  Settings2,
-  MoreHorizontal,
-  MoreVertical,
-  LocateFixed,
-  Navigation,
-  ArrowLeftRight,
-  ArrowDownRight,
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  CornerDownLeft,
-  AArrowDown,
-  AArrowUp,
-} from "./kashi-more";
-export type { LucideIcon, LucideProps } from "./kashi";
+/**
+ * Spotifood's icons: Phosphor (phosphoricons.com), one family drawn by a type studio for every
+ * screen, from the till to the guest menu. The names are the ones the code already uses.
+ *
+ * Regular weight by default. A `fill-…` class (a starred dish, a liked song, the play button)
+ * switches the icon to its solid weight, and `weight` can be passed for anything else (the
+ * current page in a menu, for instance).
+ */
+import {
+  createElement,
+  forwardRef,
+  type ForwardRefExoticComponent,
+  type RefAttributes,
+  type SVGProps,
+} from "react";
+import type { Icon as PhosphorIcon, IconWeight } from "@phosphor-icons/react";
+import { Acorn as PhAcorn } from "@phosphor-icons/react/dist/ssr/Acorn";
+import { AddressBook as PhAddressBook } from "@phosphor-icons/react/dist/ssr/AddressBook";
+import { Alarm as PhAlarm } from "@phosphor-icons/react/dist/ssr/Alarm";
+import { AppleLogo as PhAppleLogo } from "@phosphor-icons/react/dist/ssr/AppleLogo";
+import { Armchair as PhArmchair } from "@phosphor-icons/react/dist/ssr/Armchair";
+import { ArrowCounterClockwise as PhArrowCounterClockwise } from "@phosphor-icons/react/dist/ssr/ArrowCounterClockwise";
+import { ArrowDownRight as PhArrowDownRight } from "@phosphor-icons/react/dist/ssr/ArrowDownRight";
+import { ArrowElbowDownLeft as PhArrowElbowDownLeft } from "@phosphor-icons/react/dist/ssr/ArrowElbowDownLeft";
+import { ArrowLeft as PhArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft";
+import { ArrowLineDown as PhArrowLineDown } from "@phosphor-icons/react/dist/ssr/ArrowLineDown";
+import { ArrowLineUp as PhArrowLineUp } from "@phosphor-icons/react/dist/ssr/ArrowLineUp";
+import { ArrowRight as PhArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight";
+import { ArrowSquareOut as PhArrowSquareOut } from "@phosphor-icons/react/dist/ssr/ArrowSquareOut";
+import { ArrowUUpLeft as PhArrowUUpLeft } from "@phosphor-icons/react/dist/ssr/ArrowUUpLeft";
+import { ArrowsClockwise as PhArrowsClockwise } from "@phosphor-icons/react/dist/ssr/ArrowsClockwise";
+import { ArrowsIn as PhArrowsIn } from "@phosphor-icons/react/dist/ssr/ArrowsIn";
+import { ArrowsLeftRight as PhArrowsLeftRight } from "@phosphor-icons/react/dist/ssr/ArrowsLeftRight";
+import { ArrowsOut as PhArrowsOut } from "@phosphor-icons/react/dist/ssr/ArrowsOut";
+import { Article as PhArticle } from "@phosphor-icons/react/dist/ssr/Article";
+import { Avocado as PhAvocado } from "@phosphor-icons/react/dist/ssr/Avocado";
+import { Baby as PhBaby } from "@phosphor-icons/react/dist/ssr/Baby";
+import { Bank as PhBank } from "@phosphor-icons/react/dist/ssr/Bank";
+import { Basket as PhBasket } from "@phosphor-icons/react/dist/ssr/Basket";
+import { BatteryCharging as PhBatteryCharging } from "@phosphor-icons/react/dist/ssr/BatteryCharging";
+import { Bed as PhBed } from "@phosphor-icons/react/dist/ssr/Bed";
+import { BeerBottle as PhBeerBottle } from "@phosphor-icons/react/dist/ssr/BeerBottle";
+import { BeerStein as PhBeerStein } from "@phosphor-icons/react/dist/ssr/BeerStein";
+import { Bell as PhBell } from "@phosphor-icons/react/dist/ssr/Bell";
+import { BellRinging as PhBellRinging } from "@phosphor-icons/react/dist/ssr/BellRinging";
+import { BellSlash as PhBellSlash } from "@phosphor-icons/react/dist/ssr/BellSlash";
+import { Bone as PhBone } from "@phosphor-icons/react/dist/ssr/Bone";
+import { BookOpen as PhBookOpen } from "@phosphor-icons/react/dist/ssr/BookOpen";
+import { BookOpenText as PhBookOpenText } from "@phosphor-icons/react/dist/ssr/BookOpenText";
+import { Books as PhBooks } from "@phosphor-icons/react/dist/ssr/Books";
+import { BowlFood as PhBowlFood } from "@phosphor-icons/react/dist/ssr/BowlFood";
+import { BowlSteam as PhBowlSteam } from "@phosphor-icons/react/dist/ssr/BowlSteam";
+import { Bread as PhBread } from "@phosphor-icons/react/dist/ssr/Bread";
+import { Briefcase as PhBriefcase } from "@phosphor-icons/react/dist/ssr/Briefcase";
+import { Bug as PhBug } from "@phosphor-icons/react/dist/ssr/Bug";
+import { Buildings as PhBuildings } from "@phosphor-icons/react/dist/ssr/Buildings";
+import { Cake as PhCake } from "@phosphor-icons/react/dist/ssr/Cake";
+import { Calculator as PhCalculator } from "@phosphor-icons/react/dist/ssr/Calculator";
+import { CalendarBlank as PhCalendarBlank } from "@phosphor-icons/react/dist/ssr/CalendarBlank";
+import { CalendarCheck as PhCalendarCheck } from "@phosphor-icons/react/dist/ssr/CalendarCheck";
+import { CalendarDots as PhCalendarDots } from "@phosphor-icons/react/dist/ssr/CalendarDots";
+import { CalendarPlus as PhCalendarPlus } from "@phosphor-icons/react/dist/ssr/CalendarPlus";
+import { CallBell as PhCallBell } from "@phosphor-icons/react/dist/ssr/CallBell";
+import { Car as PhCar } from "@phosphor-icons/react/dist/ssr/Car";
+import { Cardholder as PhCardholder } from "@phosphor-icons/react/dist/ssr/Cardholder";
+import { CaretDown as PhCaretDown } from "@phosphor-icons/react/dist/ssr/CaretDown";
+import { CaretLeft as PhCaretLeft } from "@phosphor-icons/react/dist/ssr/CaretLeft";
+import { CaretRight as PhCaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight";
+import { CaretUp as PhCaretUp } from "@phosphor-icons/react/dist/ssr/CaretUp";
+import { Carrot as PhCarrot } from "@phosphor-icons/react/dist/ssr/Carrot";
+import { Champagne as PhChampagne } from "@phosphor-icons/react/dist/ssr/Champagne";
+import { ChartBar as PhChartBar } from "@phosphor-icons/react/dist/ssr/ChartBar";
+import { ChatCenteredText as PhChatCenteredText } from "@phosphor-icons/react/dist/ssr/ChatCenteredText";
+import { ChatCircle as PhChatCircle } from "@phosphor-icons/react/dist/ssr/ChatCircle";
+import { ChatCircleDots as PhChatCircleDots } from "@phosphor-icons/react/dist/ssr/ChatCircleDots";
+import { ChatText as PhChatText } from "@phosphor-icons/react/dist/ssr/ChatText";
+import { Chats as PhChats } from "@phosphor-icons/react/dist/ssr/Chats";
+import { Check as PhCheck } from "@phosphor-icons/react/dist/ssr/Check";
+import { CheckCircle as PhCheckCircle } from "@phosphor-icons/react/dist/ssr/CheckCircle";
+import { Checks as PhChecks } from "@phosphor-icons/react/dist/ssr/Checks";
+import { ChefHat as PhChefHat } from "@phosphor-icons/react/dist/ssr/ChefHat";
+import { Cherries as PhCherries } from "@phosphor-icons/react/dist/ssr/Cherries";
+import { Cigarette as PhCigarette } from "@phosphor-icons/react/dist/ssr/Cigarette";
+import { CircleNotch as PhCircleNotch } from "@phosphor-icons/react/dist/ssr/CircleNotch";
+import { ClipboardText as PhClipboardText } from "@phosphor-icons/react/dist/ssr/ClipboardText";
+import { Clock as PhClock } from "@phosphor-icons/react/dist/ssr/Clock";
+import { ClockCountdown as PhClockCountdown } from "@phosphor-icons/react/dist/ssr/ClockCountdown";
+import { CloudSun as PhCloudSun } from "@phosphor-icons/react/dist/ssr/CloudSun";
+import { Coffee as PhCoffee } from "@phosphor-icons/react/dist/ssr/Coffee";
+import { CoffeeBean as PhCoffeeBean } from "@phosphor-icons/react/dist/ssr/CoffeeBean";
+import { Coins as PhCoins } from "@phosphor-icons/react/dist/ssr/Coins";
+import { Columns as PhColumns } from "@phosphor-icons/react/dist/ssr/Columns";
+import { Confetti as PhConfetti } from "@phosphor-icons/react/dist/ssr/Confetti";
+import { Cookie as PhCookie } from "@phosphor-icons/react/dist/ssr/Cookie";
+import { CookingPot as PhCookingPot } from "@phosphor-icons/react/dist/ssr/CookingPot";
+import { Copy as PhCopy } from "@phosphor-icons/react/dist/ssr/Copy";
+import { Cow as PhCow } from "@phosphor-icons/react/dist/ssr/Cow";
+import { CreditCard as PhCreditCard } from "@phosphor-icons/react/dist/ssr/CreditCard";
+import { Crosshair as PhCrosshair } from "@phosphor-icons/react/dist/ssr/Crosshair";
+import { Crown as PhCrown } from "@phosphor-icons/react/dist/ssr/Crown";
+import { Database as PhDatabase } from "@phosphor-icons/react/dist/ssr/Database";
+import { DeviceMobile as PhDeviceMobile } from "@phosphor-icons/react/dist/ssr/DeviceMobile";
+import { Devices as PhDevices } from "@phosphor-icons/react/dist/ssr/Devices";
+import { Diamond as PhDiamond } from "@phosphor-icons/react/dist/ssr/Diamond";
+import { DiceFive as PhDiceFive } from "@phosphor-icons/react/dist/ssr/DiceFive";
+import { Dog as PhDog } from "@phosphor-icons/react/dist/ssr/Dog";
+import { DoorOpen as PhDoorOpen } from "@phosphor-icons/react/dist/ssr/DoorOpen";
+import { DotsThree as PhDotsThree } from "@phosphor-icons/react/dist/ssr/DotsThree";
+import { DotsThreeVertical as PhDotsThreeVertical } from "@phosphor-icons/react/dist/ssr/DotsThreeVertical";
+import { DownloadSimple as PhDownloadSimple } from "@phosphor-icons/react/dist/ssr/DownloadSimple";
+import { Drop as PhDrop } from "@phosphor-icons/react/dist/ssr/Drop";
+import { DropHalf as PhDropHalf } from "@phosphor-icons/react/dist/ssr/DropHalf";
+import { Egg as PhEgg } from "@phosphor-icons/react/dist/ssr/Egg";
+import { EggCrack as PhEggCrack } from "@phosphor-icons/react/dist/ssr/EggCrack";
+import { Envelope as PhEnvelope } from "@phosphor-icons/react/dist/ssr/Envelope";
+import { Eye as PhEye } from "@phosphor-icons/react/dist/ssr/Eye";
+import { EyeSlash as PhEyeSlash } from "@phosphor-icons/react/dist/ssr/EyeSlash";
+import { Fan as PhFan } from "@phosphor-icons/react/dist/ssr/Fan";
+import { FileText as PhFileText } from "@phosphor-icons/react/dist/ssr/FileText";
+import { FileXls as PhFileXls } from "@phosphor-icons/react/dist/ssr/FileXls";
+import { Fire as PhFire } from "@phosphor-icons/react/dist/ssr/Fire";
+import { Fish as PhFish } from "@phosphor-icons/react/dist/ssr/Fish";
+import { Flag as PhFlag } from "@phosphor-icons/react/dist/ssr/Flag";
+import { FloppyDisk as PhFloppyDisk } from "@phosphor-icons/react/dist/ssr/FloppyDisk";
+import { Footprints as PhFootprints } from "@phosphor-icons/react/dist/ssr/Footprints";
+import { ForkKnife as PhForkKnife } from "@phosphor-icons/react/dist/ssr/ForkKnife";
+import { GameController as PhGameController } from "@phosphor-icons/react/dist/ssr/GameController";
+import { Gauge as PhGauge } from "@phosphor-icons/react/dist/ssr/Gauge";
+import { GearSix as PhGearSix } from "@phosphor-icons/react/dist/ssr/GearSix";
+import { Gift as PhGift } from "@phosphor-icons/react/dist/ssr/Gift";
+import { Globe as PhGlobe } from "@phosphor-icons/react/dist/ssr/Globe";
+import { Grains as PhGrains } from "@phosphor-icons/react/dist/ssr/Grains";
+import { GrainsSlash as PhGrainsSlash } from "@phosphor-icons/react/dist/ssr/GrainsSlash";
+import { Hamburger as PhHamburger } from "@phosphor-icons/react/dist/ssr/Hamburger";
+import { Hand as PhHand } from "@phosphor-icons/react/dist/ssr/Hand";
+import { HandCoins as PhHandCoins } from "@phosphor-icons/react/dist/ssr/HandCoins";
+import { Handshake as PhHandshake } from "@phosphor-icons/react/dist/ssr/Handshake";
+import { Hash as PhHash } from "@phosphor-icons/react/dist/ssr/Hash";
+import { Headset as PhHeadset } from "@phosphor-icons/react/dist/ssr/Headset";
+import { Heart as PhHeart } from "@phosphor-icons/react/dist/ssr/Heart";
+import { Hourglass as PhHourglass } from "@phosphor-icons/react/dist/ssr/Hourglass";
+import { House as PhHouse } from "@phosphor-icons/react/dist/ssr/House";
+import { IceCream as PhIceCream } from "@phosphor-icons/react/dist/ssr/IceCream";
+import { Image as PhImage } from "@phosphor-icons/react/dist/ssr/Image";
+import { ImageBroken as PhImageBroken } from "@phosphor-icons/react/dist/ssr/ImageBroken";
+import { ImageSquare as PhImageSquare } from "@phosphor-icons/react/dist/ssr/ImageSquare";
+import { Images as PhImages } from "@phosphor-icons/react/dist/ssr/Images";
+import { Info as PhInfo } from "@phosphor-icons/react/dist/ssr/Info";
+import { Jar as PhJar } from "@phosphor-icons/react/dist/ssr/Jar";
+import { JarLabel as PhJarLabel } from "@phosphor-icons/react/dist/ssr/JarLabel";
+import { Key as PhKey } from "@phosphor-icons/react/dist/ssr/Key";
+import { Laptop as PhLaptop } from "@phosphor-icons/react/dist/ssr/Laptop";
+import { Leaf as PhLeaf } from "@phosphor-icons/react/dist/ssr/Leaf";
+import { Lifebuoy as PhLifebuoy } from "@phosphor-icons/react/dist/ssr/Lifebuoy";
+import { Lightbulb as PhLightbulb } from "@phosphor-icons/react/dist/ssr/Lightbulb";
+import { Lightning as PhLightning } from "@phosphor-icons/react/dist/ssr/Lightning";
+import { Link as PhLink } from "@phosphor-icons/react/dist/ssr/Link";
+import { List as PhList } from "@phosphor-icons/react/dist/ssr/List";
+import { ListChecks as PhListChecks } from "@phosphor-icons/react/dist/ssr/ListChecks";
+import { ListDashes as PhListDashes } from "@phosphor-icons/react/dist/ssr/ListDashes";
+import { Lock as PhLock } from "@phosphor-icons/react/dist/ssr/Lock";
+import { LockOpen as PhLockOpen } from "@phosphor-icons/react/dist/ssr/LockOpen";
+import { MagicWand as PhMagicWand } from "@phosphor-icons/react/dist/ssr/MagicWand";
+import { MagnifyingGlass as PhMagnifyingGlass } from "@phosphor-icons/react/dist/ssr/MagnifyingGlass";
+import { MagnifyingGlassMinus as PhMagnifyingGlassMinus } from "@phosphor-icons/react/dist/ssr/MagnifyingGlassMinus";
+import { MagnifyingGlassPlus as PhMagnifyingGlassPlus } from "@phosphor-icons/react/dist/ssr/MagnifyingGlassPlus";
+import { MapPin as PhMapPin } from "@phosphor-icons/react/dist/ssr/MapPin";
+import { Martini as PhMartini } from "@phosphor-icons/react/dist/ssr/Martini";
+import { Medal as PhMedal } from "@phosphor-icons/react/dist/ssr/Medal";
+import { Megaphone as PhMegaphone } from "@phosphor-icons/react/dist/ssr/Megaphone";
+import { Minus as PhMinus } from "@phosphor-icons/react/dist/ssr/Minus";
+import { Money as PhMoney } from "@phosphor-icons/react/dist/ssr/Money";
+import { Monitor as PhMonitor } from "@phosphor-icons/react/dist/ssr/Monitor";
+import { Moon as PhMoon } from "@phosphor-icons/react/dist/ssr/Moon";
+import { Moped as PhMoped } from "@phosphor-icons/react/dist/ssr/Moped";
+import { MusicNote as PhMusicNote } from "@phosphor-icons/react/dist/ssr/MusicNote";
+import { MusicNotes as PhMusicNotes } from "@phosphor-icons/react/dist/ssr/MusicNotes";
+import { NavigationArrow as PhNavigationArrow } from "@phosphor-icons/react/dist/ssr/NavigationArrow";
+import { Newspaper as PhNewspaper } from "@phosphor-icons/react/dist/ssr/Newspaper";
+import { Notepad as PhNotepad } from "@phosphor-icons/react/dist/ssr/Notepad";
+import { OrangeSlice as PhOrangeSlice } from "@phosphor-icons/react/dist/ssr/OrangeSlice";
+import { Package as PhPackage } from "@phosphor-icons/react/dist/ssr/Package";
+import { PaperPlaneRight as PhPaperPlaneRight } from "@phosphor-icons/react/dist/ssr/PaperPlaneRight";
+import { PaperPlaneTilt as PhPaperPlaneTilt } from "@phosphor-icons/react/dist/ssr/PaperPlaneTilt";
+import { Pause as PhPause } from "@phosphor-icons/react/dist/ssr/Pause";
+import { PauseCircle as PhPauseCircle } from "@phosphor-icons/react/dist/ssr/PauseCircle";
+import { PencilSimple as PhPencilSimple } from "@phosphor-icons/react/dist/ssr/PencilSimple";
+import { PencilSimpleLine as PhPencilSimpleLine } from "@phosphor-icons/react/dist/ssr/PencilSimpleLine";
+import { Percent as PhPercent } from "@phosphor-icons/react/dist/ssr/Percent";
+import { Phone as PhPhone } from "@phosphor-icons/react/dist/ssr/Phone";
+import { PintGlass as PhPintGlass } from "@phosphor-icons/react/dist/ssr/PintGlass";
+import { Pizza as PhPizza } from "@phosphor-icons/react/dist/ssr/Pizza";
+import { Plant as PhPlant } from "@phosphor-icons/react/dist/ssr/Plant";
+import { Play as PhPlay } from "@phosphor-icons/react/dist/ssr/Play";
+import { PlayCircle as PhPlayCircle } from "@phosphor-icons/react/dist/ssr/PlayCircle";
+import { Playlist as PhPlaylist } from "@phosphor-icons/react/dist/ssr/Playlist";
+import { Plus as PhPlus } from "@phosphor-icons/react/dist/ssr/Plus";
+import { Popcorn as PhPopcorn } from "@phosphor-icons/react/dist/ssr/Popcorn";
+import { PottedPlant as PhPottedPlant } from "@phosphor-icons/react/dist/ssr/PottedPlant";
+import { Power as PhPower } from "@phosphor-icons/react/dist/ssr/Power";
+import { Printer as PhPrinter } from "@phosphor-icons/react/dist/ssr/Printer";
+import { Prohibit as PhProhibit } from "@phosphor-icons/react/dist/ssr/Prohibit";
+import { Pulse as PhPulse } from "@phosphor-icons/react/dist/ssr/Pulse";
+import { PuzzlePiece as PhPuzzlePiece } from "@phosphor-icons/react/dist/ssr/PuzzlePiece";
+import { QrCode as PhQrCode } from "@phosphor-icons/react/dist/ssr/QrCode";
+import { Question as PhQuestion } from "@phosphor-icons/react/dist/ssr/Question";
+import { Radio as PhRadio } from "@phosphor-icons/react/dist/ssr/Radio";
+import { Receipt as PhReceipt } from "@phosphor-icons/react/dist/ssr/Receipt";
+import { Repeat as PhRepeat } from "@phosphor-icons/react/dist/ssr/Repeat";
+import { Robot as PhRobot } from "@phosphor-icons/react/dist/ssr/Robot";
+import { Rows as PhRows } from "@phosphor-icons/react/dist/ssr/Rows";
+import { Scales as PhScales } from "@phosphor-icons/react/dist/ssr/Scales";
+import { SealCheck as PhSealCheck } from "@phosphor-icons/react/dist/ssr/SealCheck";
+import { SealPercent as PhSealPercent } from "@phosphor-icons/react/dist/ssr/SealPercent";
+import { Shapes as PhShapes } from "@phosphor-icons/react/dist/ssr/Shapes";
+import { ShareNetwork as PhShareNetwork } from "@phosphor-icons/react/dist/ssr/ShareNetwork";
+import { Shield as PhShield } from "@phosphor-icons/react/dist/ssr/Shield";
+import { ShieldCheck as PhShieldCheck } from "@phosphor-icons/react/dist/ssr/ShieldCheck";
+import { ShieldWarning as PhShieldWarning } from "@phosphor-icons/react/dist/ssr/ShieldWarning";
+import { ShoppingBag as PhShoppingBag } from "@phosphor-icons/react/dist/ssr/ShoppingBag";
+import { ShoppingCart as PhShoppingCart } from "@phosphor-icons/react/dist/ssr/ShoppingCart";
+import { Shrimp as PhShrimp } from "@phosphor-icons/react/dist/ssr/Shrimp";
+import { Shuffle as PhShuffle } from "@phosphor-icons/react/dist/ssr/Shuffle";
+import { SignIn as PhSignIn } from "@phosphor-icons/react/dist/ssr/SignIn";
+import { SignOut as PhSignOut } from "@phosphor-icons/react/dist/ssr/SignOut";
+import { Siren as PhSiren } from "@phosphor-icons/react/dist/ssr/Siren";
+import { SkipBack as PhSkipBack } from "@phosphor-icons/react/dist/ssr/SkipBack";
+import { SkipForward as PhSkipForward } from "@phosphor-icons/react/dist/ssr/SkipForward";
+import { Sliders as PhSliders } from "@phosphor-icons/react/dist/ssr/Sliders";
+import { SlidersHorizontal as PhSlidersHorizontal } from "@phosphor-icons/react/dist/ssr/SlidersHorizontal";
+import { Snowflake as PhSnowflake } from "@phosphor-icons/react/dist/ssr/Snowflake";
+import { Sparkle as PhSparkle } from "@phosphor-icons/react/dist/ssr/Sparkle";
+import { SpeakerHigh as PhSpeakerHigh } from "@phosphor-icons/react/dist/ssr/SpeakerHigh";
+import { SpeakerLow as PhSpeakerLow } from "@phosphor-icons/react/dist/ssr/SpeakerLow";
+import { SpeakerX as PhSpeakerX } from "@phosphor-icons/react/dist/ssr/SpeakerX";
+import { SprayBottle as PhSprayBottle } from "@phosphor-icons/react/dist/ssr/SprayBottle";
+import { SquaresFour as PhSquaresFour } from "@phosphor-icons/react/dist/ssr/SquaresFour";
+import { Stack as PhStack } from "@phosphor-icons/react/dist/ssr/Stack";
+import { Star as PhStar } from "@phosphor-icons/react/dist/ssr/Star";
+import { Storefront as PhStorefront } from "@phosphor-icons/react/dist/ssr/Storefront";
+import { Suitcase as PhSuitcase } from "@phosphor-icons/react/dist/ssr/Suitcase";
+import { Sun as PhSun } from "@phosphor-icons/react/dist/ssr/Sun";
+import { SunHorizon as PhSunHorizon } from "@phosphor-icons/react/dist/ssr/SunHorizon";
+import { TShirt as PhTShirt } from "@phosphor-icons/react/dist/ssr/TShirt";
+import { Tag as PhTag } from "@phosphor-icons/react/dist/ssr/Tag";
+import { Target as PhTarget } from "@phosphor-icons/react/dist/ssr/Target";
+import { Television as PhTelevision } from "@phosphor-icons/react/dist/ssr/Television";
+import { TextAa as PhTextAa } from "@phosphor-icons/react/dist/ssr/TextAa";
+import { Thermometer as PhThermometer } from "@phosphor-icons/react/dist/ssr/Thermometer";
+import { ThermometerHot as PhThermometerHot } from "@phosphor-icons/react/dist/ssr/ThermometerHot";
+import { ThumbsUp as PhThumbsUp } from "@phosphor-icons/react/dist/ssr/ThumbsUp";
+import { Ticket as PhTicket } from "@phosphor-icons/react/dist/ssr/Ticket";
+import { Timer as PhTimer } from "@phosphor-icons/react/dist/ssr/Timer";
+import { Tractor as PhTractor } from "@phosphor-icons/react/dist/ssr/Tractor";
+import { Translate as PhTranslate } from "@phosphor-icons/react/dist/ssr/Translate";
+import { Trash as PhTrash } from "@phosphor-icons/react/dist/ssr/Trash";
+import { Tray as PhTray } from "@phosphor-icons/react/dist/ssr/Tray";
+import { Tree as PhTree } from "@phosphor-icons/react/dist/ssr/Tree";
+import { TreeStructure as PhTreeStructure } from "@phosphor-icons/react/dist/ssr/TreeStructure";
+import { TrendDown as PhTrendDown } from "@phosphor-icons/react/dist/ssr/TrendDown";
+import { TrendUp as PhTrendUp } from "@phosphor-icons/react/dist/ssr/TrendUp";
+import { Trophy as PhTrophy } from "@phosphor-icons/react/dist/ssr/Trophy";
+import { Truck as PhTruck } from "@phosphor-icons/react/dist/ssr/Truck";
+import { Umbrella as PhUmbrella } from "@phosphor-icons/react/dist/ssr/Umbrella";
+import { UploadSimple as PhUploadSimple } from "@phosphor-icons/react/dist/ssr/UploadSimple";
+import { User as PhUser } from "@phosphor-icons/react/dist/ssr/User";
+import { UserCheck as PhUserCheck } from "@phosphor-icons/react/dist/ssr/UserCheck";
+import { UserCircle as PhUserCircle } from "@phosphor-icons/react/dist/ssr/UserCircle";
+import { UserFocus as PhUserFocus } from "@phosphor-icons/react/dist/ssr/UserFocus";
+import { UserMinus as PhUserMinus } from "@phosphor-icons/react/dist/ssr/UserMinus";
+import { UserPlus as PhUserPlus } from "@phosphor-icons/react/dist/ssr/UserPlus";
+import { Users as PhUsers } from "@phosphor-icons/react/dist/ssr/Users";
+import { UsersThree as PhUsersThree } from "@phosphor-icons/react/dist/ssr/UsersThree";
+import { Wallet as PhWallet } from "@phosphor-icons/react/dist/ssr/Wallet";
+import { Warehouse as PhWarehouse } from "@phosphor-icons/react/dist/ssr/Warehouse";
+import { Warning as PhWarning } from "@phosphor-icons/react/dist/ssr/Warning";
+import { Wheelchair as PhWheelchair } from "@phosphor-icons/react/dist/ssr/Wheelchair";
+import { WifiHigh as PhWifiHigh } from "@phosphor-icons/react/dist/ssr/WifiHigh";
+import { WifiSlash as PhWifiSlash } from "@phosphor-icons/react/dist/ssr/WifiSlash";
+import { Wind as PhWind } from "@phosphor-icons/react/dist/ssr/Wind";
+import { Wine as PhWine } from "@phosphor-icons/react/dist/ssr/Wine";
+import { Wrench as PhWrench } from "@phosphor-icons/react/dist/ssr/Wrench";
+import { X as PhX } from "@phosphor-icons/react/dist/ssr/X";
+import { XCircle as PhXCircle } from "@phosphor-icons/react/dist/ssr/XCircle";
+
+export type LucideProps = Omit<SVGProps<SVGSVGElement>, "ref"> & {
+  size?: number | string;
+  /** Kept for the call sites written for stroke icons: Phosphor icons are drawn shapes. */
+  absoluteStrokeWidth?: boolean;
+  weight?: IconWeight;
+  mirrored?: boolean;
+};
+export type LucideIcon = ForwardRefExoticComponent<LucideProps & RefAttributes<SVGSVGElement>>;
+
+const SOLID = /(?:^|\s)fill-/;
+
+function make(Ph: PhosphorIcon, name: string): LucideIcon {
+  const Icon = forwardRef<SVGSVGElement, LucideProps>(function Icon(
+    { strokeWidth, absoluteStrokeWidth, weight, className, size = 24, ...rest },
+    ref,
+  ) {
+    void absoluteStrokeWidth;
+    // A heavy lucide stroke (2.5+) was a bold mark, e.g. a checkmark: Phosphor's bold weight.
+    const fallback: IconWeight =
+      className && SOLID.test(className) ? "fill" : Number(strokeWidth) >= 2.5 ? "bold" : "regular";
+    return createElement(Ph, {
+      ref,
+      size,
+      className,
+      weight: weight ?? fallback,
+      ...rest,
+    });
+  });
+  Icon.displayName = name;
+  return Icon;
+}
+
+export const Plus = /* @__PURE__ */ make(PhPlus, "Plus");
+export const Minus = /* @__PURE__ */ make(PhMinus, "Minus");
+export const X = /* @__PURE__ */ make(PhX, "X");
+export const Check = /* @__PURE__ */ make(PhCheck, "Check");
+export const CheckCheck = /* @__PURE__ */ make(PhChecks, "CheckCheck");
+export const CheckCircle2 = /* @__PURE__ */ make(PhCheckCircle, "CheckCircle2");
+export const CircleCheck = /* @__PURE__ */ make(PhCheckCircle, "CircleCheck");
+export const ChevronDown = /* @__PURE__ */ make(PhCaretDown, "ChevronDown");
+export const ChevronUp = /* @__PURE__ */ make(PhCaretUp, "ChevronUp");
+export const ChevronLeft = /* @__PURE__ */ make(PhCaretLeft, "ChevronLeft");
+export const ChevronRight = /* @__PURE__ */ make(PhCaretRight, "ChevronRight");
+export const ArrowRight = /* @__PURE__ */ make(PhArrowRight, "ArrowRight");
+export const ArrowLeft = /* @__PURE__ */ make(PhArrowLeft, "ArrowLeft");
+export const Search = /* @__PURE__ */ make(PhMagnifyingGlass, "Search");
+export const Trash2 = /* @__PURE__ */ make(PhTrash, "Trash2");
+export const Pencil = /* @__PURE__ */ make(PhPencilSimple, "Pencil");
+export const PenLine = /* @__PURE__ */ make(PhPencilSimpleLine, "PenLine");
+export const Copy = /* @__PURE__ */ make(PhCopy, "Copy");
+export const Clock = /* @__PURE__ */ make(PhClock, "Clock");
+export const Timer = /* @__PURE__ */ make(PhTimer, "Timer");
+export const User = /* @__PURE__ */ make(PhUser, "User");
+export const UserRound = /* @__PURE__ */ make(PhUser, "UserRound");
+export const CircleUser = /* @__PURE__ */ make(PhUserCircle, "CircleUser");
+export const Users = /* @__PURE__ */ make(PhUsers, "Users");
+export const UsersRound = /* @__PURE__ */ make(PhUsersThree, "UsersRound");
+export const Star = /* @__PURE__ */ make(PhStar, "Star");
+export const Sparkles = /* @__PURE__ */ make(PhSparkle, "Sparkles");
+export const Phone = /* @__PURE__ */ make(PhPhone, "Phone");
+export const AlertTriangle = /* @__PURE__ */ make(PhWarning, "AlertTriangle");
+export const TriangleAlert = /* @__PURE__ */ make(PhWarning, "TriangleAlert");
+export const Info = /* @__PURE__ */ make(PhInfo, "Info");
+export const Ban = /* @__PURE__ */ make(PhProhibit, "Ban");
+export const Wallet = /* @__PURE__ */ make(PhWallet, "Wallet");
+export const RotateCcw = /* @__PURE__ */ make(PhArrowCounterClockwise, "RotateCcw");
+export const RefreshCw = /* @__PURE__ */ make(PhArrowsClockwise, "RefreshCw");
+export const Undo2 = /* @__PURE__ */ make(PhArrowUUpLeft, "Undo2");
+export const Printer = /* @__PURE__ */ make(PhPrinter, "Printer");
+export const CreditCard = /* @__PURE__ */ make(PhCreditCard, "CreditCard");
+export const Bell = /* @__PURE__ */ make(PhBell, "Bell");
+export const BellRing = /* @__PURE__ */ make(PhBellRinging, "BellRing");
+export const BellOff = /* @__PURE__ */ make(PhBellSlash, "BellOff");
+export const ConciergeBell = /* @__PURE__ */ make(PhCallBell, "ConciergeBell");
+export const Utensils = /* @__PURE__ */ make(PhForkKnife, "Utensils");
+export const Store = /* @__PURE__ */ make(PhStorefront, "Store");
+export const ShoppingBag = /* @__PURE__ */ make(PhShoppingBag, "ShoppingBag");
+export const MapPin = /* @__PURE__ */ make(PhMapPin, "MapPin");
+export const LogOut = /* @__PURE__ */ make(PhSignOut, "LogOut");
+export const LogIn = /* @__PURE__ */ make(PhSignIn, "LogIn");
+export const LayoutGrid = /* @__PURE__ */ make(PhSquaresFour, "LayoutGrid");
+export const Flame = /* @__PURE__ */ make(PhFire, "Flame");
+export const ReceiptText = /* @__PURE__ */ make(PhReceipt, "ReceiptText");
+export const QrCode = /* @__PURE__ */ make(PhQrCode, "QrCode");
+export const ChefHat = /* @__PURE__ */ make(PhChefHat, "ChefHat");
+export const Headset = /* @__PURE__ */ make(PhHeadset, "Headset");
+export const LifeBuoy = /* @__PURE__ */ make(PhLifebuoy, "LifeBuoy");
+export const Home = /* @__PURE__ */ make(PhHouse, "Home");
+export const Settings = /* @__PURE__ */ make(PhGearSix, "Settings");
+export const Eye = /* @__PURE__ */ make(PhEye, "Eye");
+export const Download = /* @__PURE__ */ make(PhDownloadSimple, "Download");
+export const Upload = /* @__PURE__ */ make(PhUploadSimple, "Upload");
+export const Lock = /* @__PURE__ */ make(PhLock, "Lock");
+export const LockOpen = /* @__PURE__ */ make(PhLockOpen, "LockOpen");
+export const Send = /* @__PURE__ */ make(PhPaperPlaneTilt, "Send");
+export const SendHorizontal = /* @__PURE__ */ make(PhPaperPlaneRight, "SendHorizontal");
+export const CalendarDays = /* @__PURE__ */ make(PhCalendarDots, "CalendarDays");
+export const CalendarCheck = /* @__PURE__ */ make(PhCalendarCheck, "CalendarCheck");
+export const CalendarPlus = /* @__PURE__ */ make(PhCalendarPlus, "CalendarPlus");
+export const ExternalLink = /* @__PURE__ */ make(PhArrowSquareOut, "ExternalLink");
+export const MessageSquareText = /* @__PURE__ */ make(PhChatText, "MessageSquareText");
+export const Zap = /* @__PURE__ */ make(PhLightning, "Zap");
+export const Play = /* @__PURE__ */ make(PhPlay, "Play");
+export const Pause = /* @__PURE__ */ make(PhPause, "Pause");
+export const Sun = /* @__PURE__ */ make(PhSun, "Sun");
+export const Moon = /* @__PURE__ */ make(PhMoon, "Moon");
+export const Truck = /* @__PURE__ */ make(PhTruck, "Truck");
+export const ShieldCheck = /* @__PURE__ */ make(PhShieldCheck, "ShieldCheck");
+export const Inbox = /* @__PURE__ */ make(PhTray, "Inbox");
+export const Globe = /* @__PURE__ */ make(PhGlobe, "Globe");
+export const BookOpen = /* @__PURE__ */ make(PhBookOpen, "BookOpen");
+export const Ticket = /* @__PURE__ */ make(PhTicket, "Ticket");
+export const TrendingUp = /* @__PURE__ */ make(PhTrendUp, "TrendingUp");
+export const TrendingDown = /* @__PURE__ */ make(PhTrendDown, "TrendingDown");
+export const Smartphone = /* @__PURE__ */ make(PhDeviceMobile, "Smartphone");
+export const Mail = /* @__PURE__ */ make(PhEnvelope, "Mail");
+export const ImageIcon = /* @__PURE__ */ make(PhImage, "ImageIcon");
+export const Columns3 = /* @__PURE__ */ make(PhColumns, "Columns3");
+export const SlidersHorizontal = /* @__PURE__ */ make(PhSlidersHorizontal, "SlidersHorizontal");
+export const Maximize2 = /* @__PURE__ */ make(PhArrowsOut, "Maximize2");
+export const Minimize2 = /* @__PURE__ */ make(PhArrowsIn, "Minimize2");
+export const Rows3 = /* @__PURE__ */ make(PhRows, "Rows3");
+export const LayoutList = /* @__PURE__ */ make(PhListDashes, "LayoutList");
+export const ListChecks = /* @__PURE__ */ make(PhListChecks, "ListChecks");
+export const UtensilsCrossed = /* @__PURE__ */ make(PhForkKnife, "UtensilsCrossed");
+export const Coffee = /* @__PURE__ */ make(PhCoffee, "Coffee");
+export const Salad = /* @__PURE__ */ make(PhBowlFood, "Salad");
+export const Pizza = /* @__PURE__ */ make(PhPizza, "Pizza");
+export const Cake = /* @__PURE__ */ make(PhCake, "Cake");
+export const CakeSlice = /* @__PURE__ */ make(PhCake, "CakeSlice");
+export const IceCreamCone = /* @__PURE__ */ make(PhIceCream, "IceCreamCone");
+export const IceCreamBowl = /* @__PURE__ */ make(PhIceCream, "IceCreamBowl");
+export const Leaf = /* @__PURE__ */ make(PhLeaf, "Leaf");
+export const LeafyGreen = /* @__PURE__ */ make(PhAvocado, "LeafyGreen");
+export const Sandwich = /* @__PURE__ */ make(PhHamburger, "Sandwich");
+export const Soup = /* @__PURE__ */ make(PhBowlSteam, "Soup");
+export const Apple = /* @__PURE__ */ make(PhAppleLogo, "Apple");
+export const Cookie = /* @__PURE__ */ make(PhCookie, "Cookie");
+export const CupSoda = /* @__PURE__ */ make(PhPintGlass, "CupSoda");
+export const HandPlatter = /* @__PURE__ */ make(PhCookingPot, "HandPlatter");
+export const Wine = /* @__PURE__ */ make(PhWine, "Wine");
+export const Beef = /* @__PURE__ */ make(PhCow, "Beef");
+export const EggFried = /* @__PURE__ */ make(PhEggCrack, "EggFried");
+export const Egg = /* @__PURE__ */ make(PhEgg, "Egg");
+export const Fish = /* @__PURE__ */ make(PhFish, "Fish");
+export const Shrimp = /* @__PURE__ */ make(PhShrimp, "Shrimp");
+export const Beer = /* @__PURE__ */ make(PhBeerStein, "Beer");
+export const Candy = /* @__PURE__ */ make(PhCookie, "Candy");
+export const CandyCane = /* @__PURE__ */ make(PhGift, "CandyCane");
+export const Lollipop = /* @__PURE__ */ make(PhCookie, "Lollipop");
+export const Croissant = /* @__PURE__ */ make(PhBread, "Croissant");
+export const Droplets = /* @__PURE__ */ make(PhDropHalf, "Droplets");
+export const GlassWater = /* @__PURE__ */ make(PhDrop, "GlassWater");
+export const Martini = /* @__PURE__ */ make(PhMartini, "Martini");
+export const Milk = /* @__PURE__ */ make(PhJar, "Milk");
+export const Popcorn = /* @__PURE__ */ make(PhPopcorn, "Popcorn");
+export const Popsicle = /* @__PURE__ */ make(PhIceCream, "Popsicle");
+export const Snowflake = /* @__PURE__ */ make(PhSnowflake, "Snowflake");
+export const Sprout = /* @__PURE__ */ make(PhPottedPlant, "Sprout");
+export const Banana = /* @__PURE__ */ make(PhOrangeSlice, "Banana");
+export const Bean = /* @__PURE__ */ make(PhCoffeeBean, "Bean");
+export const Blend = /* @__PURE__ */ make(PhJarLabel, "Blend");
+export const BottleWine = /* @__PURE__ */ make(PhChampagne, "BottleWine");
+export const CanSoda = /* @__PURE__ */ make(PhBeerBottle, "CanSoda");
+export const Carrot = /* @__PURE__ */ make(PhCarrot, "Carrot");
+export const Cherry = /* @__PURE__ */ make(PhCherries, "Cherry");
+export const Citrus = /* @__PURE__ */ make(PhOrangeSlice, "Citrus");
+export const CookingPot = /* @__PURE__ */ make(PhCookingPot, "CookingPot");
+export const Cupcake = /* @__PURE__ */ make(PhCake, "Cupcake");
+export const Dessert = /* @__PURE__ */ make(PhCake, "Dessert");
+export const Donut = /* @__PURE__ */ make(PhCookie, "Donut");
+export const Drumstick = /* @__PURE__ */ make(PhBone, "Drumstick");
+export const Grape = /* @__PURE__ */ make(PhCherries, "Grape");
+export const Ham = /* @__PURE__ */ make(PhBone, "Ham");
+export const Hamburger = /* @__PURE__ */ make(PhHamburger, "Hamburger");
+export const Hop = /* @__PURE__ */ make(PhPlant, "Hop");
+export const Nut = /* @__PURE__ */ make(PhAcorn, "Nut");
+export const Vegan = /* @__PURE__ */ make(PhPlant, "Vegan");
+export const Wheat = /* @__PURE__ */ make(PhGrains, "Wheat");
+export const WheatOff = /* @__PURE__ */ make(PhGrainsSlash, "WheatOff");
+export const Cigarette = /* @__PURE__ */ make(PhCigarette, "Cigarette");
+export const BedDouble = /* @__PURE__ */ make(PhBed, "BedDouble");
+export const Bike = /* @__PURE__ */ make(PhMoped, "Bike");
+export const Car = /* @__PURE__ */ make(PhCar, "Car");
+export const Tractor = /* @__PURE__ */ make(PhTractor, "Tractor");
+export const Briefcase = /* @__PURE__ */ make(PhBriefcase, "Briefcase");
+export const Luggage = /* @__PURE__ */ make(PhSuitcase, "Luggage");
+export const Landmark = /* @__PURE__ */ make(PhBank, "Landmark");
+export const Building2 = /* @__PURE__ */ make(PhBuildings, "Building2");
+export const House = /* @__PURE__ */ make(PhHouse, "House");
+export const DoorOpen = /* @__PURE__ */ make(PhDoorOpen, "DoorOpen");
+export const Armchair = /* @__PURE__ */ make(PhArmchair, "Armchair");
+export const Heart = /* @__PURE__ */ make(PhHeart, "Heart");
+export const HeartHandshake = /* @__PURE__ */ make(PhHandshake, "HeartHandshake");
+export const Baby = /* @__PURE__ */ make(PhBaby, "Baby");
+export const Dog = /* @__PURE__ */ make(PhDog, "Dog");
+export const Hand = /* @__PURE__ */ make(PhHand, "Hand");
+export const HandCoins = /* @__PURE__ */ make(PhHandCoins, "HandCoins");
+export const Footprints = /* @__PURE__ */ make(PhFootprints, "Footprints");
+export const Accessibility = /* @__PURE__ */ make(PhWheelchair, "Accessibility");
+export const Shirt = /* @__PURE__ */ make(PhTShirt, "Shirt");
+export const Crown = /* @__PURE__ */ make(PhCrown, "Crown");
+export const Gem = /* @__PURE__ */ make(PhDiamond, "Gem");
+export const Gift = /* @__PURE__ */ make(PhGift, "Gift");
+export const PartyPopper = /* @__PURE__ */ make(PhConfetti, "PartyPopper");
+export const Award = /* @__PURE__ */ make(PhMedal, "Award");
+export const Medal = /* @__PURE__ */ make(PhMedal, "Medal");
+export const Trophy = /* @__PURE__ */ make(PhTrophy, "Trophy");
+export const BadgeCheck = /* @__PURE__ */ make(PhSealCheck, "BadgeCheck");
+export const BadgePercent = /* @__PURE__ */ make(PhSealPercent, "BadgePercent");
+export const Tag = /* @__PURE__ */ make(PhTag, "Tag");
+export const Percent = /* @__PURE__ */ make(PhPercent, "Percent");
+export const Banknote = /* @__PURE__ */ make(PhMoney, "Banknote");
+export const Coins = /* @__PURE__ */ make(PhCoins, "Coins");
+export const WalletCards = /* @__PURE__ */ make(PhCardholder, "WalletCards");
+export const Calculator = /* @__PURE__ */ make(PhCalculator, "Calculator");
+export const Receipt = /* @__PURE__ */ make(PhReceipt, "Receipt");
+export const Scale = /* @__PURE__ */ make(PhScales, "Scale");
+export const Package = /* @__PURE__ */ make(PhPackage, "Package");
+export const Boxes = /* @__PURE__ */ make(PhWarehouse, "Boxes");
+export const ShoppingBasket = /* @__PURE__ */ make(PhBasket, "ShoppingBasket");
+export const ShoppingCart = /* @__PURE__ */ make(PhShoppingCart, "ShoppingCart");
+export const SprayCan = /* @__PURE__ */ make(PhSprayBottle, "SprayCan");
+export const Wrench = /* @__PURE__ */ make(PhWrench, "Wrench");
+export const KeyRound = /* @__PURE__ */ make(PhKey, "KeyRound");
+export const Lightbulb = /* @__PURE__ */ make(PhLightbulb, "Lightbulb");
+export const Umbrella = /* @__PURE__ */ make(PhUmbrella, "Umbrella");
+export const Fan = /* @__PURE__ */ make(PhFan, "Fan");
+export const Tv = /* @__PURE__ */ make(PhTelevision, "Tv");
+export const Monitor = /* @__PURE__ */ make(PhMonitor, "Monitor");
+export const MonitorSmartphone = /* @__PURE__ */ make(PhDevices, "MonitorSmartphone");
+export const Laptop = /* @__PURE__ */ make(PhLaptop, "Laptop");
+export const Gamepad2 = /* @__PURE__ */ make(PhGameController, "Gamepad2");
+export const Dices = /* @__PURE__ */ make(PhDiceFive, "Dices");
+export const Puzzle = /* @__PURE__ */ make(PhPuzzlePiece, "Puzzle");
+export const Shapes = /* @__PURE__ */ make(PhShapes, "Shapes");
+export const Blocks = /* @__PURE__ */ make(PhPuzzlePiece, "Blocks");
+export const Bug = /* @__PURE__ */ make(PhBug, "Bug");
+export const Bot = /* @__PURE__ */ make(PhRobot, "Bot");
+export const Wand2 = /* @__PURE__ */ make(PhMagicWand, "Wand2");
+export const Siren = /* @__PURE__ */ make(PhSiren, "Siren");
+export const Flag = /* @__PURE__ */ make(PhFlag, "Flag");
+export const Trees = /* @__PURE__ */ make(PhTree, "Trees");
+export const Sunrise = /* @__PURE__ */ make(PhSunHorizon, "Sunrise");
+export const SunMoon = /* @__PURE__ */ make(PhCloudSun, "SunMoon");
+export const Wind = /* @__PURE__ */ make(PhWind, "Wind");
+export const Thermometer = /* @__PURE__ */ make(PhThermometer, "Thermometer");
+export const ThermometerSun = /* @__PURE__ */ make(PhThermometerHot, "ThermometerSun");
+export const Droplet = /* @__PURE__ */ make(PhDrop, "Droplet");
+export const Music = /* @__PURE__ */ make(PhMusicNote, "Music");
+export const Music2 = /* @__PURE__ */ make(PhMusicNotes, "Music2");
+export const ListMusic = /* @__PURE__ */ make(PhPlaylist, "ListMusic");
+export const Radio = /* @__PURE__ */ make(PhRadio, "Radio");
+export const SkipBack = /* @__PURE__ */ make(PhSkipBack, "SkipBack");
+export const SkipForward = /* @__PURE__ */ make(PhSkipForward, "SkipForward");
+export const Repeat = /* @__PURE__ */ make(PhRepeat, "Repeat");
+export const Shuffle = /* @__PURE__ */ make(PhShuffle, "Shuffle");
+export const Volume1 = /* @__PURE__ */ make(PhSpeakerLow, "Volume1");
+export const Volume2 = /* @__PURE__ */ make(PhSpeakerHigh, "Volume2");
+export const VolumeX = /* @__PURE__ */ make(PhSpeakerX, "VolumeX");
+export const SquarePlay = /* @__PURE__ */ make(PhPlayCircle, "SquarePlay");
+export const CirclePause = /* @__PURE__ */ make(PhPauseCircle, "CirclePause");
+export const Power = /* @__PURE__ */ make(PhPower, "Power");
+export const Wifi = /* @__PURE__ */ make(PhWifiHigh, "Wifi");
+export const WifiOff = /* @__PURE__ */ make(PhWifiSlash, "WifiOff");
+export const BatteryCharging = /* @__PURE__ */ make(PhBatteryCharging, "BatteryCharging");
+export const Image = /* @__PURE__ */ make(PhImage, "Image");
+export const ImagePlus = /* @__PURE__ */ make(PhImageSquare, "ImagePlus");
+export const ImageUp = /* @__PURE__ */ make(PhUploadSimple, "ImageUp");
+export const ImageOff = /* @__PURE__ */ make(PhImageBroken, "ImageOff");
+export const Images = /* @__PURE__ */ make(PhImages, "Images");
+export const Newspaper = /* @__PURE__ */ make(PhNewspaper, "Newspaper");
+export const ChartColumn = /* @__PURE__ */ make(PhChartBar, "ChartColumn");
+export const BarChart3 = /* @__PURE__ */ make(PhChartBar, "BarChart3");
+export const Activity = /* @__PURE__ */ make(PhPulse, "Activity");
+export const Gauge = /* @__PURE__ */ make(PhGauge, "Gauge");
+export const Target = /* @__PURE__ */ make(PhTarget, "Target");
+export const Database = /* @__PURE__ */ make(PhDatabase, "Database");
+export const Network = /* @__PURE__ */ make(PhTreeStructure, "Network");
+export const Layers = /* @__PURE__ */ make(PhStack, "Layers");
+export const FileText = /* @__PURE__ */ make(PhFileText, "FileText");
+export const FileSpreadsheet = /* @__PURE__ */ make(PhFileXls, "FileSpreadsheet");
+export const ClipboardCheck = /* @__PURE__ */ make(PhClipboardText, "ClipboardCheck");
+export const ClipboardList = /* @__PURE__ */ make(PhClipboardText, "ClipboardList");
+export const NotebookPen = /* @__PURE__ */ make(PhNotepad, "NotebookPen");
+export const BookOpenText = /* @__PURE__ */ make(PhBookOpenText, "BookOpenText");
+export const BookUser = /* @__PURE__ */ make(PhAddressBook, "BookUser");
+export const Library = /* @__PURE__ */ make(PhBooks, "Library");
+export const List = /* @__PURE__ */ make(PhList, "List");
+export const SquareMenu = /* @__PURE__ */ make(PhArticle, "SquareMenu");
+export const Hash = /* @__PURE__ */ make(PhHash, "Hash");
+export const Save = /* @__PURE__ */ make(PhFloppyDisk, "Save");
+export const Languages = /* @__PURE__ */ make(PhTranslate, "Languages");
+export const LayoutDashboard = /* @__PURE__ */ make(PhSquaresFour, "LayoutDashboard");
+export const Clock3 = /* @__PURE__ */ make(PhClockCountdown, "Clock3");
+export const AlarmClock = /* @__PURE__ */ make(PhAlarm, "AlarmClock");
+export const Hourglass = /* @__PURE__ */ make(PhHourglass, "Hourglass");
+export const CalendarRange = /* @__PURE__ */ make(PhCalendarBlank, "CalendarRange");
+export const CalendarClock = /* @__PURE__ */ make(PhCalendarCheck, "CalendarClock");
+export const UserPlus = /* @__PURE__ */ make(PhUserPlus, "UserPlus");
+export const UserCheck = /* @__PURE__ */ make(PhUserCheck, "UserCheck");
+export const UserX = /* @__PURE__ */ make(PhUserMinus, "UserX");
+export const UserRoundSearch = /* @__PURE__ */ make(PhUserFocus, "UserRoundSearch");
+export const MessageCircle = /* @__PURE__ */ make(PhChatCircle, "MessageCircle");
+export const MessageCircleQuestion = /* @__PURE__ */ make(PhChatCircleDots, "MessageCircleQuestion");
+export const MessageSquare = /* @__PURE__ */ make(PhChatCenteredText, "MessageSquare");
+export const MessagesSquare = /* @__PURE__ */ make(PhChats, "MessagesSquare");
+export const Megaphone = /* @__PURE__ */ make(PhMegaphone, "Megaphone");
+export const Share2 = /* @__PURE__ */ make(PhShareNetwork, "Share2");
+export const Link2 = /* @__PURE__ */ make(PhLink, "Link2");
+export const ThumbsUp = /* @__PURE__ */ make(PhThumbsUp, "ThumbsUp");
+export const Loader2 = /* @__PURE__ */ make(PhCircleNotch, "Loader2");
+export const XCircle = /* @__PURE__ */ make(PhXCircle, "XCircle");
+export const CircleHelp = /* @__PURE__ */ make(PhQuestion, "CircleHelp");
+export const CircleOff = /* @__PURE__ */ make(PhProhibit, "CircleOff");
+export const Shield = /* @__PURE__ */ make(PhShield, "Shield");
+export const ShieldAlert = /* @__PURE__ */ make(PhShieldWarning, "ShieldAlert");
+export const EyeOff = /* @__PURE__ */ make(PhEyeSlash, "EyeOff");
+export const SearchX = /* @__PURE__ */ make(PhMagnifyingGlassMinus, "SearchX");
+export const ZoomIn = /* @__PURE__ */ make(PhMagnifyingGlassPlus, "ZoomIn");
+export const ZoomOut = /* @__PURE__ */ make(PhMagnifyingGlassMinus, "ZoomOut");
+export const Settings2 = /* @__PURE__ */ make(PhSliders, "Settings2");
+export const MoreHorizontal = /* @__PURE__ */ make(PhDotsThree, "MoreHorizontal");
+export const MoreVertical = /* @__PURE__ */ make(PhDotsThreeVertical, "MoreVertical");
+export const LocateFixed = /* @__PURE__ */ make(PhCrosshair, "LocateFixed");
+export const Navigation = /* @__PURE__ */ make(PhNavigationArrow, "Navigation");
+export const ArrowLeftRight = /* @__PURE__ */ make(PhArrowsLeftRight, "ArrowLeftRight");
+export const ArrowDownRight = /* @__PURE__ */ make(PhArrowDownRight, "ArrowDownRight");
+export const ArrowDownToLine = /* @__PURE__ */ make(PhArrowLineDown, "ArrowDownToLine");
+export const ArrowUpFromLine = /* @__PURE__ */ make(PhArrowLineUp, "ArrowUpFromLine");
+export const CornerDownLeft = /* @__PURE__ */ make(PhArrowElbowDownLeft, "CornerDownLeft");
+export const AArrowDown = /* @__PURE__ */ make(PhTextAa, "AArrowDown");
+export const AArrowUp = /* @__PURE__ */ make(PhTextAa, "AArrowUp");

@@ -34,45 +34,9 @@ export function CardHeader({
   );
 }
 
-/** Colored icon tile classes (static for Tailwind). */
-export const TONE_TILE = {
-  violet: "bg-tone-violet/12 text-tone-violet",
-  sky: "bg-tone-sky/12 text-tone-sky",
-  amber: "bg-tone-amber/18 text-tone-amber",
-  rose: "bg-tone-rose/12 text-tone-rose",
-  teal: "bg-tone-teal/12 text-tone-teal",
-  orange: "bg-tone-orange/12 text-tone-orange",
-  emerald: "bg-tone-emerald/12 text-tone-emerald",
-  fuchsia: "bg-tone-fuchsia/12 text-tone-fuchsia",
-  indigo: "bg-tone-indigo/14 text-tone-indigo",
-  lime: "bg-tone-lime/15 text-tone-lime",
-} as const;
-export type Tone = keyof typeof TONE_TILE;
-/** The same tones as plain icon colour, without a tile behind. */
-export const TONE_TEXT: Record<Tone, string> = {
-  violet: "text-tone-violet",
-  sky: "text-tone-sky",
-  amber: "text-tone-amber",
-  rose: "text-tone-rose",
-  teal: "text-tone-teal",
-  orange: "text-tone-orange",
-  emerald: "text-tone-emerald",
-  fuchsia: "text-tone-fuchsia",
-  indigo: "text-tone-indigo",
-  lime: "text-tone-lime",
-};
-const TONE_GLOW: Record<Tone, string> = {
-  violet: "bg-tone-violet",
-  sky: "bg-tone-sky",
-  amber: "bg-tone-amber",
-  rose: "bg-tone-rose",
-  teal: "bg-tone-teal",
-  orange: "bg-tone-orange",
-  emerald: "bg-tone-emerald",
-  fuchsia: "bg-tone-fuchsia",
-  indigo: "bg-tone-indigo",
-  lime: "bg-tone-lime",
-};
+/** The tile palette's names, still accepted by StatCard's `tone` (they render as the default card). */
+export type Tone =
+  "violet" | "sky" | "amber" | "rose" | "teal" | "orange" | "emerald" | "fuchsia" | "indigo" | "lime";
 
 export function StatCard({
   label,
@@ -85,55 +49,35 @@ export function StatCard({
   value: ReactNode;
   hint?: ReactNode;
   icon?: ReactNode;
+  /** "ink" / "accent" / "gradient": a solid card for the one figure that leads a row. Other
+      tones are accepted for older call sites and look like the default card. */
   tone?: "default" | "ink" | "accent" | "gradient" | Tone;
 }) {
   const solid = tone === "ink" || tone === "accent" || tone === "gradient";
-  const colored = !solid && tone !== "default" ? (tone as Tone) : null;
   return (
     <Card
       className={cn(
-        "overflow-hidden p-5",
-        !solid && "border-accent-100 bg-gradient-to-b from-accent-50 to-surface",
+        "p-5",
         tone === "ink" && "border-transparent bg-ink text-ink-fg shadow-none",
-        tone === "accent" && "border-transparent bg-accent text-accent-fg shadow-none",
-        tone === "gradient" && "border-transparent text-white shadow-accent",
+        (tone === "accent" || tone === "gradient") &&
+          "border-transparent bg-accent text-accent-fg shadow-none",
       )}
-      style={tone === "gradient" ? { background: "var(--brand-gradient)" } : undefined}
     >
-      {colored ? (
-        // A thin tone line on top: the card keeps its color cue without a blob in the corner.
-        <span
-          className={cn(
-            "pointer-events-none absolute inset-x-5 top-0 h-0.5 rounded-b-full opacity-70",
-            TONE_GLOW[colored],
-          )}
-          aria-hidden="true"
-        />
-      ) : null}
-      <div className="relative flex items-start justify-between gap-3">
-        <p className={cn("text-sm font-medium", solid ? "opacity-80" : "text-fg-muted")}>{label}</p>
+      <div className="flex items-center gap-2">
         {icon ? (
           <span
-            className={cn(
-              "grid size-10 shrink-0 place-items-center rounded-xl [&_svg]:size-5",
-              solid
-                ? "bg-white/18"
-                : colored
-                  ? TONE_TILE[colored]
-                  : "bg-gradient-to-br from-accent-100 to-accent-200 text-accent-700",
-            )}
+            className={cn("shrink-0 [&_svg]:size-[18px]", solid ? "opacity-75" : "text-fg-subtle")}
             aria-hidden="true"
           >
             {icon}
           </span>
         ) : null}
+        <p className={cn("min-w-0 text-sm", solid ? "opacity-85" : "text-fg-muted")}>{label}</p>
       </div>
-      <p className="relative mt-2 text-2xl leading-tight font-extrabold tracking-tight tabular-nums sm:text-[28px]">
+      <p className="mt-3 text-2xl leading-tight font-bold tabular-nums sm:text-[27px]">
         {typeof value === "string" ? <Amount text={value} /> : value}
       </p>
-      {hint ? (
-        <p className={cn("relative mt-1 text-xs", solid ? "opacity-75" : "text-fg-subtle")}>{hint}</p>
-      ) : null}
+      {hint ? <p className={cn("mt-1 text-xs", solid ? "opacity-75" : "text-fg-subtle")}>{hint}</p> : null}
     </Card>
   );
 }

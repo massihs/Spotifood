@@ -294,7 +294,9 @@ export function WaiterApp({
                         )}
                       >
                         <span className="flex items-start justify-between gap-1">
-                          <span className="text-3xl leading-none font-black tabular-nums">{tb.label}</span>
+                          <span className="text-3xl leading-none font-extrabold tabular-nums">
+                            {tb.label}
+                          </span>
                           {tb.capacity ? (
                             <span className="inline-flex items-center gap-0.5 text-xs text-fg-muted">
                               <Users className="size-3" aria-hidden="true" />
@@ -354,7 +356,7 @@ export function WaiterApp({
             <ArrowRight className="size-4 ltr:rotate-180" aria-hidden="true" />
             {t("back")}
           </button>
-          <h2 className="text-2xl font-black">
+          <h2 className="text-2xl font-extrabold">
             {t(table.kind === "room" ? "tableRoom" : "table", { label: table.label })}
           </h2>
           {tableRounds.length ? (
@@ -443,7 +445,7 @@ export function WaiterApp({
                   </span>
                   <span
                     className={cn(
-                      "grid size-10 shrink-0 place-items-center rounded-full text-base font-black",
+                      "grid size-10 shrink-0 place-items-center rounded-full text-base font-extrabold",
                       q ? "bg-accent text-accent-fg" : "bg-surface-2 text-fg",
                     )}
                   >
@@ -469,7 +471,7 @@ export function WaiterApp({
           disabled={!count}
           className="flex h-14 w-full items-center gap-3 rounded-2xl bg-fg px-4 text-bg shadow-[var(--shadow-float)] disabled:opacity-40"
         >
-          <span className="kashi-tile grid size-8 place-items-center bg-bg/15 text-sm font-black tabular-nums">
+          <span className="kashi-tile grid size-8 place-items-center bg-bg/15 text-sm font-extrabold tabular-nums">
             {count}
           </span>
           <span className="flex-1 text-start font-bold">{count ? t("viewTicket") : t("emptyTicket")}</span>
@@ -493,7 +495,7 @@ export function WaiterApp({
           <div className="animate-sheet-up relative flex max-h-[90dvh] w-full flex-col rounded-t-3xl bg-surface sm:max-w-lg sm:rounded-3xl">
             <div className="flex items-center justify-between border-b border-border p-4">
               <div>
-                <p className="text-lg font-black">
+                <p className="text-lg font-extrabold">
                   {t("ticket")} • {t(table.kind === "room" ? "tableRoom" : "table", { label: table.label })}
                 </p>
                 <p className="text-xs text-fg-muted">
@@ -540,7 +542,7 @@ export function WaiterApp({
                             <Minus className="size-4" aria-hidden="true" />
                           )}
                         </button>
-                        <span className="w-6 text-center font-black tabular-nums">{l.quantity}</span>
+                        <span className="w-6 text-center font-extrabold tabular-nums">{l.quantity}</span>
                         <button
                           type="button"
                           onClick={() => setQty(l.key, l.quantity + 1)}
@@ -573,7 +575,7 @@ export function WaiterApp({
                 aria-label={t("orderNote")}
                 className="w-full resize-none rounded-xl bg-surface-2 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-[var(--ring)]"
               />
-              <p className="flex justify-between text-base font-black tabular-nums">
+              <p className="flex justify-between text-base font-extrabold tabular-nums">
                 <span>{t("ticketItems", { count })}</span>
                 <span>{money(total)}</span>
               </p>
@@ -597,7 +599,7 @@ export function WaiterApp({
                   type="button"
                   onClick={send}
                   disabled={pending || !draft.lines.length}
-                  className="flex h-14 flex-1 items-center justify-center gap-2 rounded-2xl bg-accent text-base font-black text-accent-fg disabled:opacity-50"
+                  className="flex h-14 flex-1 items-center justify-center gap-2 rounded-2xl bg-accent text-base font-extrabold text-accent-fg disabled:opacity-50"
                 >
                   {pending ? (
                     <Loader2 className="size-5 animate-spin" aria-hidden="true" />
@@ -661,7 +663,7 @@ function Rounds({
         <li key={r.id} className="rounded-2xl bg-surface p-4 ring-1 ring-border">
           <div className="flex flex-wrap items-center gap-2">
             <ReceiptText className="size-4 text-fg-muted" aria-hidden="true" />
-            <span className="font-black">#{r.number}</span>
+            <span className="font-extrabold">#{r.number}</span>
             <span
               className={cn(
                 "kashi-btn px-2.5 py-0.5 text-xs font-bold [--cut:5px]",

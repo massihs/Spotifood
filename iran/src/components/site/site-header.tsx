@@ -22,8 +22,9 @@ export async function SiteHeader({
     <header className="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl">
       <Beacon />
       <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
-        {/* Very small phones (under 360px): the mark alone, so the bar fits. */}
-        <Logo className="max-[359px]:[&>span]:hidden" />
+        {/* Very small phones (under 360px, under 400px in Arabic, whose labels run longer): the mark
+            alone, so the bar fits. */}
+        <Logo className="max-[359px]:[&>span]:hidden max-[399px]:[:lang(ar)_&>span]:hidden" />
         <nav className="ms-6 hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-fg-muted lg:flex">
           <Link
             href="/restaurants"
@@ -58,14 +59,14 @@ export async function SiteHeader({
         </nav>
         {/* Phones: only what fits in 360px (video, sign-in, sign-up); the guide and the guest
             account stay in the footer. min-w-0 so the bar can never widen the page. */}
-        <div className="ms-auto flex min-w-0 items-center gap-1.5 sm:gap-2">
+        <div className="ms-auto flex min-w-0 items-center gap-1 min-[400px]:gap-1.5 sm:gap-2">
           {/* Phones and tablets: the product video stays one tap away. */}
           <Link
             href="/how-it-works"
             aria-label={t("nav.how")}
             className={cn(
-              "kashi-btn kashi-frame inline-flex h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg lg:hidden",
-              active === "how" && "bg-accent-soft text-accent-text ring-0",
+              "inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg max-[520px]:px-2.5 lg:hidden",
+              active === "how" && "bg-surface-2 text-fg",
             )}
           >
             <Play className="size-4 fill-current" aria-hidden="true" />
@@ -75,8 +76,8 @@ export async function SiteHeader({
             href="/restaurants"
             aria-label={t("nav.restaurants")}
             className={cn(
-              "kashi-btn kashi-frame hidden h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:inline-flex lg:hidden",
-              active === "restaurants" && "bg-accent-soft text-accent-text ring-0",
+              "hidden h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex lg:hidden",
+              active === "restaurants" && "bg-surface-2 text-fg",
             )}
           >
             <Store className="size-4" aria-hidden="true" />
@@ -88,14 +89,14 @@ export async function SiteHeader({
           <Link
             href="/account"
             aria-label={t("nav.account")}
-            className="kashi-btn kashi-frame hidden h-9 items-center gap-1.5 px-3 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:inline-flex"
+            className="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex"
           >
             <CircleUser className="size-4" aria-hidden="true" />
             <span className="hidden 2xl:inline">{t("nav.account")}</span>
           </Link>
           <Link
             href="/login"
-            className="kashi-btn inline-flex h-9 items-center px-2 text-sm font-medium whitespace-nowrap text-fg-muted hover:text-fg sm:px-4"
+            className="inline-flex h-9 items-center rounded-lg px-1.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg min-[400px]:px-2 sm:px-3"
           >
             {t("ctaSecondary")}
           </Link>

@@ -282,7 +282,7 @@ export function KitchenBoard({
                   key={name}
                   className="kashi-btn flex shrink-0 items-center gap-1.5 bg-surface-2 py-1 ps-1 pe-3 text-sm font-semibold whitespace-nowrap [--cut:5px]"
                 >
-                  <span className="kashi-btn grid h-7 min-w-7 place-items-center bg-fg px-1.5 text-sm font-black text-bg tabular-nums [--cut:5px]">
+                  <span className="kashi-btn grid h-7 min-w-7 place-items-center bg-fg px-1.5 text-sm font-extrabold text-bg tabular-nums [--cut:5px]">
                     {n}
                   </span>
                   {name}

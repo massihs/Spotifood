@@ -317,7 +317,7 @@ export function PrintersPanel({
                 )}
               >
                 <span
-                  className="kashi-tile grid size-10 shrink-0 place-items-center bg-accent-soft text-accent-text"
+                  className="kashi-tile grid size-10 shrink-0 place-items-center bg-surface-2 text-fg-muted"
                   aria-hidden="true"
                 >
                   <Printer className="size-5" />

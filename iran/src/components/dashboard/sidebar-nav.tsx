@@ -10,6 +10,8 @@ export type NavItem = {
   href: string;
   label: string;
   icon: ReactNode;
+  /** The same icon, solid: drawn for the page you are on. */
+  iconActive?: ReactNode;
   exact?: boolean;
   /** Shown in the mobile bottom tab bar (keep it to 4 items). */
   primary?: boolean;
@@ -63,16 +65,8 @@ function toggleCollapsed(key: string) {
   window.dispatchEvent(new Event(COLLAPSE_EVENT));
 }
 
-/**
- * Icons sit in ink, not in a rainbow of tinted tiles: only the screen you are on takes the
- * brand colour.
- */
-export function toneOf(_item?: NavItem, _index?: number) {
-  void _item;
-  void _index;
-  // Shades of the brand colour: icons sit on a soft tint, a deeper one on hover.
-  return "bg-accent-50 text-accent-600 group-hover:bg-accent-100 group-hover:text-accent-700";
-}
+/** Icons stay quiet (grey line icons); the page you are on gets its solid icon in the brand colour. */
+const iconOf = (item: NavItem, active: boolean) => (active && item.iconActive ? item.iconActive : item.icon);
 
 function Badge({ n, className }: { n?: number; className?: string }) {
   if (!n) return null;
@@ -94,7 +88,7 @@ function useActive() {
     item.exact ? pathname === item.href : pathname === item.href || pathname.startsWith(`${item.href}/`);
 }
 
-/** Desktop sidebar navigation (dark sidebar): colored icon tiles, collapsible sections. */
+/** Desktop sidebar navigation: grey icons and labels, collapsible sections, the current page a white row. */
 export function SidebarNav({ items, label }: { items: NavItem[]; label: string }) {
   const isActive = useActive();
   const collapsed = new Set(
@@ -102,9 +96,8 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
       .split(",")
       .filter(Boolean),
   );
-  let index = 0;
   return (
-    <nav aria-label={label} className="space-y-0.5">
+    <nav aria-label={label} className="space-y-px">
       {sections(items).map((section) => {
         const hasActive = section.items.some(isActive);
         const open = !section.label || hasActive || !collapsed.has(section.key);
@@ -118,7 +111,7 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                 onClick={() => !hasActive && toggleCollapsed(section.key)}
                 aria-expanded={open}
                 aria-controls={id}
-                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-2 text-start text-sm font-bold text-accent-800/75 hover:text-accent-900"
+                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-1.5 text-start text-[13px] font-semibold text-fg-subtle hover:text-fg-muted"
               >
                 <span className="flex-1">{section.label}</span>
                 {!open && badge ? <Badge n={badge} /> : null}
@@ -132,38 +125,29 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                 />
               </button>
             ) : null}
-            <div id={id} hidden={!open} className="space-y-0.5">
+            <div id={id} hidden={!open} className="space-y-px">
               {section.items.map((item) => {
                 const active = isActive(item);
-                const i = index++;
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex h-11 items-center gap-3 rounded-xl px-2 text-base font-medium transition-colors",
+                      "group relative flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors",
                       active
-                        ? "bg-accent-100 text-accent-900"
-                        : "text-sidebar-muted hover:bg-accent-50 hover:text-sidebar-fg",
+                        ? "bg-[var(--sidebar-active)] font-semibold text-fg shadow-[0_0_0_1px_var(--sidebar-border),0_1px_2px_hsl(var(--shadow-color)/0.06)]"
+                        : "font-medium text-fg-muted hover:bg-sidebar-2 hover:text-fg",
                     )}
                   >
-                    {active ? (
-                      <span
-                        className="absolute inset-y-2 start-0 w-1 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                    ) : null}
                     <span
                       className={cn(
-                        "grid size-8 shrink-0 place-items-center rounded-lg transition-transform group-hover:scale-105 [&_svg]:size-[18px]",
-                        active
-                          ? "bg-gradient-to-br from-accent-400 to-accent-700 text-accent-fg"
-                          : toneOf(item, i),
+                        "shrink-0 transition-colors [&_svg]:size-5",
+                        active ? "text-accent" : "text-fg-subtle group-hover:text-fg-muted",
                       )}
                       aria-hidden="true"
                     >
-                      {item.icon}
+                      {iconOf(item, active)}
                     </span>
                     <span className="min-w-0 flex-1 truncate">{item.label}</span>
                     <Badge n={item.badge} className="animate-pop-in" />
@@ -243,18 +227,18 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
-                  active ? "text-accent-text" : "text-fg-subtle",
+                  "flex h-16 flex-col items-center justify-center gap-1 text-[11px]",
+                  active ? "font-semibold text-fg" : "font-medium text-fg-subtle",
                 )}
               >
                 <span
                   className={cn(
-                    "relative grid h-7 w-12 place-items-center rounded-full transition-colors [&_svg]:size-5",
-                    active && "bg-accent-soft",
+                    "relative grid h-7 w-12 place-items-center transition-colors [&_svg]:size-6",
+                    active && "text-accent",
                   )}
                   aria-hidden="true"
                 >
-                  {item.icon}
+                  {iconOf(item, active)}
                   <Badge n={item.badge} className="absolute -end-0.5 -top-1.5 ring-2 ring-surface" />
                 </span>
                 <span className="max-w-full truncate px-1">{item.label}</span>
@@ -266,18 +250,18 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
             onClick={() => setOpen(true)}
             aria-expanded={open}
             className={cn(
-              "flex h-16 flex-col items-center justify-center gap-1 text-[11px] font-medium",
-              open || moreActive ? "text-accent-text" : "text-fg-subtle",
+              "flex h-16 flex-col items-center justify-center gap-1 text-[11px]",
+              open || moreActive ? "font-semibold text-fg" : "font-medium text-fg-subtle",
             )}
           >
             <span
               className={cn(
-                "grid h-7 w-12 place-items-center rounded-full [&_svg]:size-5",
-                (open || moreActive) && "bg-accent-soft",
+                "grid h-7 w-12 place-items-center [&_svg]:size-6",
+                (open || moreActive) && "text-accent",
               )}
               aria-hidden="true"
             >
-              <LayoutGrid />
+              <LayoutGrid weight={open || moreActive ? "fill" : "regular"} />
             </span>
             {t("more")}
           </button>
@@ -299,7 +283,7 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t("close")}
-                className="kashi-tile grid size-9 place-items-center bg-surface-2 text-fg-muted"
+                className="grid size-9 place-items-center rounded-full bg-surface-2 text-fg-muted"
               >
                 <X className="size-5" aria-hidden="true" />
               </button>
@@ -308,7 +292,7 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
               {sections(items).map((section) => (
                 <div key={section.key || "top"}>
                   {section.label ? (
-                    <p className="mb-2 px-1 text-sm font-bold text-fg-muted">{section.label}</p>
+                    <p className="mb-2 px-1 text-[13px] font-semibold text-fg-subtle">{section.label}</p>
                   ) : null}
                   <div className="grid grid-cols-3 gap-2">
                     {section.items.map((item) => {
@@ -319,18 +303,20 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
                           href={item.href}
                           aria-current={active ? "page" : undefined}
                           className={cn(
-                            "flex flex-col items-center gap-2 rounded-xl px-2 py-3.5 text-center text-xs font-medium",
-                            active ? "bg-accent-soft text-accent-text" : "bg-surface-2 text-fg-muted",
+                            "flex flex-col items-center gap-2 rounded-xl border px-2 py-3.5 text-center text-xs font-medium",
+                            active
+                              ? "border-accent/40 bg-accent-50 text-fg"
+                              : "border-border bg-surface text-fg-muted",
                           )}
                         >
                           <span
                             className={cn(
-                              "relative grid size-11 place-items-center rounded-2xl [&_svg]:size-5",
-                              active ? "bg-accent text-accent-fg" : toneOf(item, items.indexOf(item)),
+                              "relative grid size-8 place-items-center [&_svg]:size-6",
+                              active ? "text-accent" : "text-fg-subtle",
                             )}
                             aria-hidden="true"
                           >
-                            {item.icon}
+                            {iconOf(item, active)}
                             <Badge n={item.badge} className="absolute -end-3 -top-2" />
                           </span>
                           {item.label}

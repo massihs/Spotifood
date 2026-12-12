@@ -81,7 +81,7 @@ async function Branches({ params }: Pick<Props, "params">) {
                     className="size-11 shrink-0 rounded-xl border border-border object-cover"
                   />
                 ) : (
-                  <span className="kashi-tile grid size-11 shrink-0 place-items-center bg-accent-soft text-accent">
+                  <span className="kashi-tile grid size-11 shrink-0 place-items-center bg-surface-2 text-fg-muted">
                     <Store className="size-5" />
                   </span>
                 )}

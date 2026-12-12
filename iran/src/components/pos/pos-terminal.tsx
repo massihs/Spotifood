@@ -724,7 +724,7 @@ export function PosTerminal({
               type="button"
               onClick={() => setMult("")}
               aria-label={t("multiplierClear")}
-              className="animate-pop-in flex h-11 shrink-0 items-center gap-1 rounded-xl bg-ink px-3 text-lg font-black text-ink-fg tabular-nums"
+              className="animate-pop-in flex h-11 shrink-0 items-center gap-1 rounded-xl bg-ink px-3 text-lg font-extrabold text-ink-fg tabular-nums"
             >
               ×{mult}
               <X className="size-4 opacity-70" aria-hidden="true" />
@@ -1215,7 +1215,7 @@ function CardWaiting({
             <CreditCard className="size-8 animate-pulse" aria-hidden="true" />
           )}
         </span>
-        <p className="mt-4 text-3xl font-black tabular-nums">{money(total)}</p>
+        <p className="mt-4 text-3xl font-extrabold tabular-nums">{money(total)}</p>
         <p className="mt-2 text-sm text-fg-muted" role="status">
           {failed ? t(`terminal.${state.result.status}`) : t("terminal.waiting")}
         </p>

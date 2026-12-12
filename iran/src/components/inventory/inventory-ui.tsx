@@ -555,7 +555,7 @@ export function SupplierList({
         <ul className="divide-y divide-border rounded-2xl border border-border bg-surface">
           {suppliers.map((s) => (
             <li key={s.id} className="flex items-center gap-3 px-4 py-3">
-              <span className="kashi-tile grid size-9 place-items-center bg-accent-soft text-accent-text">
+              <span className="kashi-tile grid size-9 place-items-center bg-surface-2 text-fg-muted">
                 <Truck className="size-4" />
               </span>
               <div className="min-w-0 flex-1">

@@ -35,10 +35,6 @@ import { planLabel } from "@/lib/plan-name";
 export default function DashboardIndex() {
   return (
     <div className="min-h-dvh bg-bg">
-      <div
-        aria-hidden="true"
-        className="girih girih-fade pointer-events-none absolute inset-x-0 top-0 h-72 text-accent opacity-[0.1]"
-      />
       <Suspense
         fallback={
           <div className="mx-auto max-w-6xl px-5 py-24">
@@ -101,7 +97,7 @@ async function Workspace() {
       <section className="mt-6 flex flex-wrap items-end justify-between gap-4 sm:mt-10">
         <div>
           <p className="text-sm font-semibold text-fg-muted">{today}</p>
-          <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">
+          <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">
             {tw("hello", { name: firstName })}
           </h1>
           <p className="mt-2 text-fg-muted">
@@ -212,7 +208,7 @@ function VenueCard({ v, t, tw, locale }: { v: WorkspaceVenue; t: T; tw: TW; loca
             className="size-16 rounded-2xl bg-surface object-contain p-1.5 shadow-[var(--shadow-soft)] ring-4 ring-surface"
           />
         ) : (
-          <span className="kashi-tile grid size-16 place-items-center bg-surface text-2xl font-black text-accent-text shadow-[var(--shadow-soft)] ring-4 ring-surface">
+          <span className="kashi-tile grid size-16 place-items-center bg-surface text-2xl font-bold text-accent-text shadow-[var(--shadow-soft)] ring-4 ring-surface">
             {[...v.name][0]}
           </span>
         )}

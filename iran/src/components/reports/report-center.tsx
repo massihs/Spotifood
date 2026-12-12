@@ -153,7 +153,7 @@ export async function ReportCenter({
     const d = await dailySales(db, ctx, range, hour);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi
             label={tr("revenue")}
             value={money(d.total.totalCents)}
@@ -330,7 +330,7 @@ export async function ReportCenter({
     const s = await salesPerPerson(db, ctx, range);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-3">
           <Kpi label={tr("revenue")} value={money(s.total)} />
           <Kpi label={t("covers")} value={n(s.covers)} />
           <Kpi label={t("perCover")} value={money(s.perCoverCents)} />
@@ -375,7 +375,7 @@ export async function ReportCenter({
     const inv = await invoicesInPeriod(db, ctx, range);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi label={t("invoiceCount")} value={n(inv.totals.count)} />
           <Kpi label={t("col.total")} value={money(inv.totals.totalCents)} />
           <Kpi label={tr("vat")} value={money(inv.totals.taxCents)} />
@@ -423,7 +423,7 @@ export async function ReportCenter({
     const a = await creditAccounts(db, ctx, range);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi label={t("col.limit")} value={money(a.totals.limit)} />
           <Kpi
             label={t("col.balance")}
@@ -516,7 +516,7 @@ export async function ReportCenter({
             {t("show")}
           </button>
         </form>
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi label={t("opening")} value={money(s.openingCents)} />
           <Kpi label={t("col.charges")} value={money(s.chargesCents)} />
           <Kpi label={t("col.payments")} value={money(s.paymentsCents)} tone="good" />
@@ -590,7 +590,7 @@ export async function ReportCenter({
     const now = nowMs();
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-3">
           <Kpi
             label={t("openTables")}
             value={n(o.tables.length)}
@@ -648,7 +648,7 @@ export async function ReportCenter({
     const now = nowMs();
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
           <Kpi
             label={t("accountDebts")}
             value={money(d.totals.accounts)}
@@ -710,7 +710,7 @@ export async function ReportCenter({
     const c = await chargesOnAccount(db, ctx, range);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
           <Kpi
             label={t("accountCharges")}
             value={money(c.totals.charges)}
@@ -797,7 +797,7 @@ export async function ReportCenter({
     }
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
           <Kpi label={t("bookings")} value={n(u.totals.bookings)} hint={t("next14")} />
           <Kpi label={t("covers")} value={n(u.totals.covers)} />
         </div>
@@ -848,7 +848,7 @@ export async function ReportCenter({
     const w = await walkIns(db, ctx, range);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi label={t("visits")} value={n(w.visits)} />
           <Kpi label={t("walkIns")} value={n(w.walkIns)} hint={pct(w.share)} />
           <Kpi label={t("booked")} value={n(w.booked)} />
@@ -889,7 +889,7 @@ export async function ReportCenter({
     if (!o.tables) return <Empty text={t("noTables")} />;
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi
             label={t("tables")}
             value={n(o.tables)}
@@ -951,7 +951,7 @@ export async function ReportCenter({
     const b = await bankReport(db, ctx, range, hour);
     return (
       <div className="space-y-4">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
           <Kpi label={t("toBank")} value={money(b.bankCents)} tone="good" />
           <Kpi label={t("method.card")} value={money(b.methods.card)} />
           <Kpi label={t("method.online")} value={money(b.methods.online)} />
@@ -1033,7 +1033,7 @@ export async function ReportCenter({
       <div className="flex justify-end">
         <PrintButton label={t("print")} />
       </div>
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:grid-cols-4">
         <Kpi
           label={tr("revenue")}
           value={money(pnl.revenueCents)}

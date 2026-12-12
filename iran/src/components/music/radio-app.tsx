@@ -1097,7 +1097,7 @@ function StationView({
         <div className="w-full min-w-0">
           <p className="hidden text-sm font-semibold sm:block">{t("liveStation")}</p>
           <h1
-            className="mt-1 text-3xl leading-none font-black tracking-tight break-words sm:mt-2 sm:text-6xl xl:text-8xl"
+            className="mt-1 text-3xl leading-none font-bold tracking-tight break-words sm:mt-2 sm:text-6xl xl:text-8xl"
             dir="auto"
           >
             {s.name}
@@ -1227,7 +1227,7 @@ function TrackRow({
           </span>
           <span className="block truncate text-sm text-[#b3b3b3]" dir="auto">
             {live ? (
-              <span className="me-1.5 inline-flex items-center gap-1 rounded-sm bg-[#1ed760] px-1 text-[10px] font-black text-black uppercase">
+              <span className="me-1.5 inline-flex items-center gap-1 rounded-sm bg-[#1ed760] px-1 text-[10px] font-bold text-black uppercase">
                 {t("live")}
               </span>
             ) : null}
@@ -1275,7 +1275,7 @@ function LikedView({ ctx }: { ctx: Ctx }) {
         <LikedArt className="size-56 rounded shadow-[0_4px_60px_rgba(0,0,0,0.5)] lg:size-[232px]" />
         <div className="w-full min-w-0">
           <p className="hidden text-sm font-semibold sm:block">{t("filterLiked")}</p>
-          <h1 className="mt-2 text-3xl font-black tracking-tight sm:text-6xl xl:text-8xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-6xl xl:text-8xl">
             {t("likedSongs")}
           </h1>
           <p className="mt-4 text-sm text-white/80">{t("likedCount", { count: songs.length })}</p>

@@ -339,7 +339,7 @@ export function TrackRow({
           else a.pause();
         }}
         aria-label={playing ? t("pause") : t("preview")}
-        className="kashi-tile grid size-9 shrink-0 place-items-center bg-accent-soft text-accent-text"
+        className="kashi-tile grid size-9 shrink-0 place-items-center bg-surface-2 text-fg-muted"
       >
         {playing ? (
           <Pause className="size-4" aria-hidden="true" />

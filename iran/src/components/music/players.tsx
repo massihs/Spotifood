@@ -237,7 +237,7 @@ export function PlaylistPlayer({
         <Mosaic covers={tracks.map((x) => x.cover ?? null)} color={color} className="size-40 sm:size-48" />
         <div className="min-w-0">
           <p className="text-xs font-semibold">{subtitle}</p>
-          <p className="mt-1 text-3xl font-black tracking-tight sm:text-5xl" dir="auto">
+          <p className="mt-1 text-3xl font-bold tracking-tight sm:text-5xl" dir="auto">
             {title}
           </p>
           <p className="mt-3 text-sm text-white/80">
@@ -509,7 +509,7 @@ export function RadioPlayer({ slug, name, color }: { slug: string; name: string;
             <span className={cn("size-1.5 rounded-full bg-red-500", on && "animate-pulse")} />
             {t("live")}
           </span>
-          <p className="mt-2 truncate text-2xl font-black tracking-tight">{name}</p>
+          <p className="mt-2 truncate text-2xl font-bold tracking-tight">{name}</p>
           <p className="truncate text-sm text-white/75" dir="auto">
             {r.live ? `${r.live.track.title} • ${r.live.track.artist ?? "—"}` : t("tapToListen")}
           </p>
