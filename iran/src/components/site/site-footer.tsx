@@ -6,8 +6,8 @@ import { edition } from "@/config/edition";
 
 /** Enamad trust seal (Iran's e-commerce licence): its own link and image, sent with our origin. */
 const ENAMAD = {
-  href: "https://trustseal.enamad.ir/?id=8455900&Code=qzv1asNZtiruHE5CKdRpaR3qUe6rAQ10",
-  src: "https://trustseal.enamad.ir/logo.aspx?id=8455900&Code=qzv1asNZtiruHE5CKdRpaR3qUe6rAQ10",
+  href: "https://trustseal.enamad.ir/?id=9262516&Code=ibyri9cYnXggwdT5toqDJZXr3oQPYNWe",
+  src: "https://trustseal.enamad.ir/logo.aspx?id=9262516&Code=ibyri9cYnXggwdT5toqDJZXr3oQPYNWe",
 };
 
 /** The public site's footer: the brand, three columns of links, then rights and language. */
@@ -78,7 +78,7 @@ export async function SiteFooter() {
                 loading="lazy"
                 className="size-16 cursor-pointer object-contain"
                 // Enamad reads this attribute to check the seal belongs to the page.
-                {...{ code: "qzv1asNZtiruHE5CKdRpaR3qUe6rAQ10" }}
+                {...{ code: "ibyri9cYnXggwdT5toqDJZXr3oQPYNWe" }}
               />
             </a>
           ) : null}
