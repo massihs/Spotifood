@@ -1,5 +1,6 @@
 import { getTranslations } from "next-intl/server";
 import { Apple, Calculator, ChefHat, Download, RefreshCw, WifiOff } from "@/components/icons";
+import { Tilt3D } from "@/components/site/tilt-3d";
 import { cn } from "@/lib/cn";
 import { desktopDownloads } from "@/lib/desktop";
 
@@ -25,14 +26,16 @@ export async function DesktopShots({ className }: { className?: string }) {
         <li key={key} className="grid items-center gap-6 lg:grid-cols-12 lg:gap-10">
           <figure className={cn("lg:col-span-8", i % 2 ? "lg:order-2" : "")}>
             {/* The image carries its own window shadow, on a transparent margin. */}
-            <img
-              src={src}
-              alt={t(`items.${key}.alt`)}
-              width={1540}
-              height={1044}
-              loading="lazy"
-              className="block h-auto w-full"
-            />
+            <Tilt3D scroll={16} pointer={4}>
+              <img
+                src={src}
+                alt={t(`items.${key}.alt`)}
+                width={1540}
+                height={1044}
+                loading="lazy"
+                className="block h-auto w-full"
+              />
+            </Tilt3D>
           </figure>
           <div className={cn("lg:col-span-4", i % 2 ? "lg:order-1" : "")}>
             <p className="flex items-center gap-2 text-sm font-medium text-fg-muted">

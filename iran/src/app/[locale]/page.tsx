@@ -5,6 +5,7 @@ import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
+import { Tilt3D } from "@/components/site/tilt-3d";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -133,7 +134,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                     {h(`night.${key}.body`)}
                   </p>
                 </div>
-                <div className="lg:col-span-7">
+                <Tilt3D scroll={18} pointer={4} className="lg:col-span-7">
                   {phone ? (
                     <PhoneFrame
                       src={img}
@@ -145,7 +146,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                   ) : (
                     <BrowserFrame src={img} alt={h(`night.${key}.alt`)} />
                   )}
-                </div>
+                </Tilt3D>
               </li>
             ))}
           </ol>
@@ -358,20 +359,25 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 /** Hero picture: the guest menu on a phone between real pizzas from the same menu. */
 function HeroScene({ alt }: { alt: string }) {
   return (
-    <div className="relative mx-auto h-[26rem] w-full max-w-lg sm:h-[34rem] lg:col-span-6 lg:max-w-none">
+    <Tilt3D
+      pointer={9}
+      enter={[12, -16]}
+      className="mx-auto h-[26rem] w-full max-w-lg sm:h-[34rem] lg:col-span-6 lg:max-w-none"
+      innerClassName="relative h-full w-full"
+    >
       <img
         src="/landing/home/plate-pepperoni.webp"
         alt=""
         width={900}
         height={900}
-        className="absolute end-[-4%] top-[2%] w-[58%] rotate-[14deg] drop-shadow-[0_30px_40px_rgba(80,30,0,0.28)]"
+        className="absolute end-[-4%] top-[2%] w-[58%] rotate-[14deg] [transform:translateZ(20px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.28)]"
       />
       <img
         src="/landing/home/plate-chickenpizza.webp"
         alt=""
         width={900}
         height={900}
-        className="absolute start-[-6%] bottom-[2%] w-[46%] -rotate-12 drop-shadow-[0_30px_40px_rgba(80,30,0,0.25)]"
+        className="absolute start-[-6%] bottom-[2%] w-[46%] -rotate-12 [transform:translateZ(50px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.25)]"
       />
       <PhoneFrame
         src="/landing/home/hero-phone.webp"
@@ -379,9 +385,9 @@ function HeroScene({ alt }: { alt: string }) {
         width={600}
         height={955}
         priority
-        className="absolute top-1/2 left-1/2 w-52 -translate-x-1/2 -translate-y-1/2 -rotate-3 sm:w-64"
+        className="absolute top-1/2 left-1/2 w-52 -translate-x-1/2 -translate-y-1/2 -rotate-3 [transform:translateZ(110px)] sm:w-64"
       />
-    </div>
+    </Tilt3D>
   );
 }
 
