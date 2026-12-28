@@ -4,12 +4,13 @@ import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * A 3D stage: its content leans with the mouse (desktop) and stands up as it
+ * A 3D stage: its content leans with the mouse (desktop) or with the phone's
+ * tilt (Android phones, where no permission is needed), and stands up as it
  * scrolls into view (all screens). Children can sit at different depths with
  * `[transform:translateZ(..)]`. Pure CSS transforms, nothing when the visitor
  * asks for reduced motion.
  *
- * - `pointer`: the most it leans towards the mouse, in degrees (0 = off).
+ * - `pointer`: the most it leans towards the mouse or with the phone, in degrees (0 = off).
  * - `scroll`: how far back it lies while below the middle of the screen (0 = off).
  * - `enter`: an initial lean `[x, y]` it settles out of once on screen.
  */
@@ -73,6 +74,22 @@ export function Tilt3D({
       py = Math.min(1, Math.max(-1, ny * 2));
       queue();
     };
+    // Phones: follow how the phone is held, relative to the first reading.
+    let base: number | null = null;
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (!visible || e.beta == null || e.gamma == null) return;
+      base ??= e.beta;
+      px = Math.min(1, Math.max(-1, e.gamma / 25));
+      py = Math.min(1, Math.max(-1, (e.beta - base) / 25));
+      queue();
+    };
+    // iOS asks for permission first: there the stage only follows the scroll.
+    const gyro =
+      pointer > 0 &&
+      !fine &&
+      typeof DeviceOrientationEvent !== "undefined" &&
+      typeof (DeviceOrientationEvent as unknown as { requestPermission?: unknown }).requestPermission !==
+        "function";
     const onLeave = () => {
       px = 0;
       py = 0;
@@ -93,6 +110,7 @@ export function Tilt3D({
       window.addEventListener("pointermove", onPointer, { passive: true });
       document.documentElement.addEventListener("pointerleave", onLeave);
     }
+    if (gyro) window.addEventListener("deviceorientation", onTilt, { passive: true });
     return () => {
       io.disconnect();
       cancelAnimationFrame(frame);
@@ -100,6 +118,7 @@ export function Tilt3D({
       window.removeEventListener("resize", measureScroll);
       window.removeEventListener("pointermove", onPointer);
       document.documentElement.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("deviceorientation", onTilt);
     };
   }, [pointer, scroll]);
 

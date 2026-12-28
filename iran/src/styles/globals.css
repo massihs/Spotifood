@@ -866,3 +866,116 @@ dialog[open]::backdrop {
     transition: none;
   }
 }
+
+/* ── Home page motion ──────────────────────────────────────────────
+   Everything below is decoration: without support (or with reduced
+   motion) the page shows the same content, still. */
+
+/* Opening lines rise in once, one after the other. */
+@keyframes home-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.home-rise {
+  animation: home-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+
+/* Plates turn slowly, like on a turntable. */
+@keyframes home-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+.home-turn {
+  animation: home-turn 90s linear infinite;
+}
+.home-turn-rev {
+  animation: home-turn 120s linear infinite reverse;
+}
+
+/* Floating order notes beside the hero phone bob gently. */
+@keyframes home-bob {
+  50% {
+    translate: 0 -8px;
+  }
+}
+.home-bob {
+  animation: home-bob 5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * -2.5s);
+}
+
+/* Blocks come up in 3D as they scroll into view (scroll-driven, no script). */
+@supports (animation-timeline: view()) {
+  @keyframes home-reveal {
+    from {
+      opacity: 0;
+      transform: perspective(1000px) translateY(48px) rotateX(10deg);
+    }
+  }
+  .home-reveal {
+    animation: home-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 70%;
+  }
+
+  /* Dishes on phones: a cover-flow row; each one turns as it slides by. */
+  @keyframes home-flow {
+    0% {
+      transform: perspective(900px) rotateY(var(--flow-in)) scale(0.86);
+      opacity: 0.55;
+    }
+    50% {
+      transform: perspective(900px) rotateY(0deg) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: perspective(900px) rotateY(var(--flow-out)) scale(0.86);
+      opacity: 0.55;
+    }
+  }
+  .home-flow > * {
+    --flow-in: -38deg;
+    --flow-out: 38deg;
+    animation: home-flow linear both;
+    animation-timeline: view(inline);
+  }
+  [dir="rtl"] .home-flow > * {
+    --flow-in: 38deg;
+    --flow-out: -38deg;
+  }
+  @media (min-width: 1024px) {
+    .home-flow > * {
+      animation: none;
+    }
+  }
+}
+
+/* Cards lift towards the visitor on hover (mouse only). */
+@media (hover: hover) and (pointer: fine) {
+  .home-lift {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.5s;
+  }
+  .home-lift:hover {
+    transform: perspective(900px) translateY(-6px) rotateX(4deg);
+    box-shadow: 0 30px 50px -30px rgb(60 25 0 / 0.35);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-rise,
+  .home-turn,
+  .home-turn-rev,
+  .home-bob,
+  .home-reveal,
+  .home-flow > * {
+    animation: none !important;
+  }
+  .home-lift:hover {
+    transform: none;
+  }
+}

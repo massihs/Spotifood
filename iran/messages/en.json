@@ -358,7 +358,13 @@
         "video": "4-minute video",
         "caption": "The kitchen screen on a working night. Each order shows how long ago it came in.",
         "note": "Nothing for guests to install; runs on the phones, tablets and laptops you already have.",
-        "phoneAlt": "The table menu on a guest's phone"
+        "phoneAlt": "The table menu on a guest's phone",
+        "notes": {
+          "orderTitle": "New order, table 4",
+          "orderBody": "In the kitchen right away",
+          "paidTitle": "Table 7 bill",
+          "paidBody": "Paid"
+        }
       },
       "night": {
         "title": "A working night, from the first table to closing time",

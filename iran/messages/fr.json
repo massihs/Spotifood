@@ -358,7 +358,13 @@
         "video": "Vidéo de 4 minutes",
         "caption": "L'écran cuisine un soir de service. Chaque commande affiche depuis combien de temps elle attend.",
         "note": "Rien à installer pour les clients ; fonctionne sur les téléphones, tablettes et ordinateurs que vous avez déjà.",
-        "phoneAlt": "Le menu de la table sur le téléphone d'un client"
+        "phoneAlt": "Le menu de la table sur le téléphone d'un client",
+        "notes": {
+          "orderTitle": "Nouvelle commande, table 4",
+          "orderBody": "En cuisine aussitôt",
+          "paidTitle": "Addition de la table 7",
+          "paidBody": "Payée"
+        }
       },
       "night": {
         "title": "Un soir de service, de la première table à la fermeture",

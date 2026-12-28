@@ -1,6 +1,7 @@
 import { COMPANY } from "@/lib/company";
-import { ArrowLeft, Check, ChevronDown, Play } from "@/components/icons";
+import { ArrowLeft, BellRing, Check, ChevronDown, Play } from "@/components/icons";
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { Suspense, type ReactNode } from "react";
 import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -71,13 +72,19 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <section className="relative isolate overflow-hidden bg-bg">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:pt-20 lg:pb-24">
             <div className="lg:col-span-6">
-              <h1 className="text-[2.5rem] leading-[1.15] font-bold tracking-tight text-balance text-fg sm:text-[3.5rem]">
+              <h1 className="home-rise text-[2.5rem] leading-[1.15] font-bold tracking-tight text-balance text-fg sm:text-[3.5rem]">
                 {h("hero.title")}
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-9 text-pretty text-fg-muted sm:text-xl sm:leading-10">
+              <p
+                className="home-rise mt-6 max-w-xl text-lg leading-9 text-pretty text-fg-muted sm:text-xl sm:leading-10"
+                style={{ "--i": 1 } as CSSProperties}
+              >
                 {h("hero.lead")}
               </p>
-              <div className="mt-9 flex flex-wrap items-center gap-3">
+              <div
+                className="home-rise mt-9 flex flex-wrap items-center gap-3"
+                style={{ "--i": 2 } as CSSProperties}
+              >
                 <Link href="/signup" className={buttonClasses("accent", "lg", "px-7")}>
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
@@ -95,9 +102,17 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                   {h("hero.video")}
                 </Link>
               </div>
-              <p className="mt-6 text-sm text-fg-muted">{h("hero.note")}</p>
+              <p className="home-rise mt-6 text-sm text-fg-muted" style={{ "--i": 3 } as CSSProperties}>
+                {h("hero.note")}
+              </p>
             </div>
-            <HeroScene alt={h("hero.phoneAlt")} />
+            <HeroScene
+              alt={h("hero.phoneAlt")}
+              notes={[
+                { title: h("hero.notes.orderTitle"), body: h("hero.notes.orderBody"), icon: "order" },
+                { title: h("hero.notes.paidTitle"), body: h("hero.notes.paidBody"), icon: "paid" },
+              ]}
+            />
           </div>
         </section>
 
@@ -108,7 +123,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── A working night, from the first table to closing time ── */}
         <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
-          <div className="max-w-2xl">
+          <div className="home-reveal max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-[2.75rem] sm:leading-tight">
               {h("night.title")}
             </h2>
@@ -118,8 +133,11 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             {NIGHT.map(({ key, img, phone }, i) => (
               <li
                 key={key}
+                // Large screens: the cards stack on top of each other while scrolling.
+                style={{ "--i": i } as CSSProperties}
                 className={cn(
-                  "grid items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:gap-12",
+                  "home-reveal grid items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:gap-12",
+                  "[@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-[calc(5.5rem+var(--i)*1.5rem)] [@media(min-width:1024px)_and_(min-height:760px)]:min-h-[31rem] [@media(min-width:1024px)_and_(min-height:760px)]:shadow-[0_-24px_50px_-36px_rgb(40_20_0/0.35)]",
                   i % 2 === 0 ? "bg-surface-2" : "border border-border bg-surface",
                 )}
               >
@@ -141,7 +159,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                       alt={h(`night.${key}.alt`)}
                       width={585}
                       height={996}
-                      className="mx-auto w-60 sm:w-72"
+                      className="mx-auto w-60 sm:w-72 lg:w-56"
                     />
                   ) : (
                     <BrowserFrame src={img} alt={h(`night.${key}.alt`)} />
@@ -155,7 +173,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── A real menu: Brielle's dishes, as its guests see them ── */}
         <section className="border-y border-border bg-surface">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="home-reveal flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
                 <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
                   {h("food.title")}
@@ -170,16 +188,17 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
               </Link>
             </div>
-            <ul className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {/* Phones and tablets: a cover-flow row; large screens: one line of six. */}
+            <ul className="home-flow -mx-4 mt-10 flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-[19%] pb-2 sm:-mx-6 sm:px-[31%] lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
               {DISHES.map((d) => (
-                <li key={d.img}>
+                <li key={d.img} className="w-[62%] shrink-0 snap-center sm:w-[38%] lg:w-auto">
                   <img
                     src={`/landing/home/dish-${d.img}.webp`}
                     alt={persian ? d.fa : d.en}
                     width={640}
                     height={640}
                     loading="lazy"
-                    className="aspect-square w-full rounded-2xl bg-[#f2f2f2] object-cover transition duration-500 hover:scale-[1.03]"
+                    className="home-lift aspect-square w-full rounded-2xl bg-[#f2f2f2] object-cover"
                   />
                   <p className="mt-3 text-sm font-semibold" dir="auto">
                     {persian ? d.fa : d.en}
@@ -195,13 +214,16 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Everything else in the same subscription, grouped by where it is used ── */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
-          <div className="max-w-2xl">
+          <div className="home-reveal max-w-2xl">
             <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{h("more.title")}</h2>
             <p className="mt-4 text-lg leading-8 text-fg-muted">{h("more.lead")}</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {GROUPS.map((g) => (
-              <div key={g.key} className="rounded-3xl border border-border bg-surface p-6 sm:p-7">
+              <div
+                key={g.key}
+                className="home-reveal home-lift rounded-3xl border border-border bg-surface p-6 sm:p-7"
+              >
                 <h3 className="text-lg font-semibold">{h(`more.groups.${g.key}`)}</h3>
                 <ul className="mt-5 space-y-4">
                   {g.items.map((k) => (
@@ -229,7 +251,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <section className="px-4 sm:px-6">
           <Link
             href="/how-it-works"
-            className="group relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-3xl bg-[#171412] p-6 text-white sm:p-10 lg:grid-cols-12"
+            className="home-reveal group relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-3xl bg-[#171412] p-6 text-white sm:p-10 lg:grid-cols-12"
           >
             <span className="relative lg:col-span-5">
               <span className="block text-3xl font-bold tracking-tight sm:text-4xl">{h("video.title")}</span>
@@ -239,32 +261,34 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
               </span>
             </span>
-            <span className="relative block overflow-hidden rounded-2xl ring-1 ring-white/10 lg:col-span-7">
-              <img
-                src="/videos/spotifood-how-it-works.jpg"
-                alt=""
-                width={1280}
-                height={720}
-                loading="lazy"
-                className="aspect-video w-full object-cover transition duration-700 group-hover:scale-[1.02]"
-              />
-              <span className="absolute inset-0 grid place-items-center">
-                <span className="grid size-16 place-items-center rounded-full bg-white text-[#171412] shadow-lg transition-transform group-hover:scale-105 sm:size-[4.5rem]">
-                  <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
+            <Tilt3D scroll={14} pointer={6} className="lg:col-span-7">
+              <span className="relative block overflow-hidden rounded-2xl ring-1 ring-white/10">
+                <img
+                  src="/videos/spotifood-how-it-works.jpg"
+                  alt=""
+                  width={1280}
+                  height={720}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover transition duration-700 group-hover:scale-[1.02]"
+                />
+                <span className="absolute inset-0 grid place-items-center">
+                  <span className="grid size-16 place-items-center rounded-full bg-white text-[#171412] shadow-lg transition-transform group-hover:scale-105 sm:size-[4.5rem]">
+                    <Play className="size-6 translate-x-0.5 fill-current" aria-hidden="true" />
+                  </span>
                 </span>
               </span>
-            </span>
+            </Tilt3D>
           </Link>
         </section>
 
         {/* ── Made for Iran ── */}
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <h2 className="max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+          <h2 className="home-reveal max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
             {h("iran.title")}
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
             {(["p1", "p2", "p3"] as const).map((k) => (
-              <div key={k} className="border-t border-border-strong pt-5">
+              <div key={k} className="home-reveal border-t border-border-strong pt-5">
                 <h3 className="text-lg font-semibold">{h(`iran.${k}Title`)}</h3>
                 <p className="mt-3 leading-8 text-fg-muted">{h(`iran.${k}`)}</p>
               </div>
@@ -298,15 +322,17 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Last word + contact (phone and address appear once real ones are set) ── */}
         <section id="contact" className="scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 py-12 text-accent-fg sm:px-12 sm:py-16">
-            <img
-              src="/landing/home/plate-margherita.webp"
-              alt=""
-              width={900}
-              height={900}
-              loading="lazy"
-              className="pointer-events-none absolute -end-24 -bottom-28 hidden w-[26rem] rotate-12 drop-shadow-xl md:block"
-            />
+          <div className="home-reveal relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 pt-12 pb-48 text-accent-fg sm:px-12 md:py-16">
+            <div className="pointer-events-none absolute -end-16 -bottom-32 w-72 drop-shadow-xl md:-end-24 md:-bottom-28 md:w-[26rem]">
+              <img
+                src="/landing/home/plate-margherita.webp"
+                alt=""
+                width={900}
+                height={900}
+                loading="lazy"
+                className="home-turn w-full"
+              />
+            </div>
             <div className="relative max-w-xl">
               <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-[2.75rem] sm:leading-tight">
                 {h("final.title")}
@@ -356,29 +382,38 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
   );
 }
 
-/** Hero picture: the guest menu on a phone between real pizzas from the same menu. */
-function HeroScene({ alt }: { alt: string }) {
+type HeroNote = { title: string; body: string; icon: "order" | "paid" };
+
+/**
+ * Hero picture, in 3D: the guest menu on a phone between real pizzas from the same menu, which
+ * turn slowly, with two order notes floating in front. The stage leans with the mouse or the phone.
+ */
+function HeroScene({ alt, notes }: { alt: string; notes: HeroNote[] }) {
   return (
     <Tilt3D
-      pointer={9}
-      enter={[12, -16]}
+      pointer={10}
+      enter={[14, -18]}
       className="mx-auto h-[26rem] w-full max-w-lg sm:h-[34rem] lg:col-span-6 lg:max-w-none"
       innerClassName="relative h-full w-full"
     >
-      <img
-        src="/landing/home/plate-pepperoni.webp"
-        alt=""
-        width={900}
-        height={900}
-        className="absolute end-[-4%] top-[2%] w-[58%] rotate-[14deg] [transform:translateZ(20px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.28)]"
-      />
-      <img
-        src="/landing/home/plate-chickenpizza.webp"
-        alt=""
-        width={900}
-        height={900}
-        className="absolute start-[-6%] bottom-[2%] w-[46%] -rotate-12 [transform:translateZ(50px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.25)]"
-      />
+      <div className="absolute end-[-4%] top-[2%] w-[58%] [transform:translateZ(10px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.28)]">
+        <img
+          src="/landing/home/plate-pepperoni.webp"
+          alt=""
+          width={900}
+          height={900}
+          className="home-turn w-full"
+        />
+      </div>
+      <div className="absolute start-[-6%] bottom-[2%] w-[46%] [transform:translateZ(50px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.25)]">
+        <img
+          src="/landing/home/plate-chickenpizza.webp"
+          alt=""
+          width={900}
+          height={900}
+          className="home-turn-rev w-full"
+        />
+      </div>
       <PhoneFrame
         src="/landing/home/hero-phone.webp"
         alt={alt}
@@ -387,6 +422,38 @@ function HeroScene({ alt }: { alt: string }) {
         priority
         className="absolute top-1/2 left-1/2 w-52 -translate-x-1/2 -translate-y-1/2 -rotate-3 [transform:translateZ(110px)] sm:w-64"
       />
+      {notes.map((n, i) => (
+        <div
+          key={n.title}
+          aria-hidden="true"
+          style={{ "--i": i } as CSSProperties}
+          className={cn(
+            "absolute [transform:translateZ(170px)]",
+            i === 0
+              ? "end-[3%] top-[6%] sm:start-[2%] sm:end-auto sm:top-[14%]"
+              : "start-[3%] bottom-[10%] sm:start-auto sm:end-[4%] sm:bottom-[16%]",
+          )}
+        >
+          <div className="home-bob flex items-center gap-2.5 rounded-2xl bg-surface/95 py-2.5 ps-2.5 pe-4 shadow-[0_24px_40px_-18px_rgba(40,20,0,0.45)] ring-1 ring-black/5 backdrop-blur">
+            <span
+              className={cn(
+                "grid size-9 shrink-0 place-items-center rounded-xl",
+                n.icon === "order" ? "bg-accent text-accent-fg" : "bg-success-soft text-success",
+              )}
+            >
+              {n.icon === "order" ? (
+                <BellRing className="size-[18px]" weight="fill" />
+              ) : (
+                <Check className="size-[18px]" weight="bold" />
+              )}
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[13px] font-bold whitespace-nowrap text-fg">{n.title}</span>
+              <span className="mt-0.5 block text-xs whitespace-nowrap text-fg-muted">{n.body}</span>
+            </span>
+          </div>
+        </div>
+      ))}
     </Tilt3D>
   );
 }
