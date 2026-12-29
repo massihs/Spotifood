@@ -50,6 +50,14 @@ const GROUPS = [
   { key: "outside", items: ["online", "delivery", "apps", "bots"] },
 ] as const;
 
+/** Section colours: one warm wash per card. */
+const TINTS = [
+  "var(--color-accent)",
+  "var(--color-tone-teal)",
+  "var(--color-tone-violet)",
+  "var(--color-tone-rose)",
+] as const;
+
 const FAQ = ["app", "pay", "cash", "hardware", "offline", "branches", "menu"] as const;
 
 export default async function LandingPage({ params }: PageProps<"/[locale]">) {
@@ -70,9 +78,10 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
       <main>
         {/* ── Opening: warm, appetising, real (the guest menu and real dishes) ── */}
         <section className="relative isolate overflow-hidden bg-bg">
+          <div aria-hidden="true" className="home-mesh pointer-events-none absolute inset-0 -z-10" />
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:pt-20 lg:pb-24">
             <div className="lg:col-span-6">
-              <h1 className="home-rise text-[2.5rem] leading-[1.15] font-bold tracking-tight text-balance text-fg sm:text-[3.5rem]">
+              <h1 className="home-rise home-gradient-text pb-1 text-[2.5rem] leading-[1.15] font-bold tracking-tight text-balance text-fg sm:text-[3.5rem]">
                 {h("hero.title")}
               </h1>
               <p
@@ -85,7 +94,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 className="home-rise mt-9 flex flex-wrap items-center gap-3"
                 style={{ "--i": 2 } as CSSProperties}
               >
-                <Link href="/signup" className={buttonClasses("accent", "lg", "px-7")}>
+                <Link href="/signup" className={buttonClasses("accent", "lg", "home-ring px-7")}>
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
@@ -134,15 +143,15 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               <li
                 key={key}
                 // Large screens: the cards stack on top of each other while scrolling.
-                style={{ "--i": i } as CSSProperties}
+                style={{ "--i": i, "--tint": TINTS[i % TINTS.length] } as CSSProperties}
                 className={cn(
                   "home-reveal grid items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:gap-12",
                   "[@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-[calc(5.5rem+var(--i)*1.5rem)] [@media(min-width:1024px)_and_(min-height:760px)]:min-h-[31rem] [@media(min-width:1024px)_and_(min-height:760px)]:shadow-[0_-24px_50px_-36px_rgb(40_20_0/0.35)]",
-                  i % 2 === 0 ? "bg-surface-2" : "border border-border bg-surface",
+                  "home-tint border border-border",
                 )}
               >
                 <div className={cn("lg:col-span-5", i % 2 === 1 && "lg:order-last")}>
-                  <p className="inline-flex rounded-full bg-surface px-3 py-1 text-sm font-semibold text-fg-muted tabular-nums ring-1 ring-border">
+                  <p className="home-chip inline-flex rounded-full px-3 py-1 text-sm font-semibold tabular-nums">
                     <span dir="ltr">{h(`night.${key}.time`)}</span>
                   </p>
                   <h3 className="mt-4 text-2xl font-bold tracking-tight sm:text-3xl">
@@ -171,7 +180,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── A real menu: Brielle's dishes, as its guests see them ── */}
-        <section className="border-y border-border bg-surface">
+        <section className="home-warm border-y border-border">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <div className="home-reveal flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
@@ -219,17 +228,19 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             <p className="mt-4 text-lg leading-8 text-fg-muted">{h("more.lead")}</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
-            {GROUPS.map((g) => (
+            {GROUPS.map((g, gi) => (
               <div
                 key={g.key}
-                className="home-reveal home-lift rounded-3xl border border-border bg-surface p-6 sm:p-7"
+                style={{ "--tint": TINTS[gi] } as CSSProperties}
+                className="home-reveal home-lift home-tint rounded-3xl border border-border p-6 sm:p-7"
               >
-                <h3 className="text-lg font-semibold">{h(`more.groups.${g.key}`)}</h3>
+                <span aria-hidden="true" className="home-bar block h-1.5 w-14 rounded-full" />
+                <h3 className="mt-5 text-lg font-semibold">{h(`more.groups.${g.key}`)}</h3>
                 <ul className="mt-5 space-y-4">
                   {g.items.map((k) => (
                     <li key={k} className="flex gap-3">
                       <Check
-                        className="mt-1 size-4 shrink-0 text-fg-subtle"
+                        className="mt-1 size-4 shrink-0 text-(--tint)"
                         weight="bold"
                         aria-hidden="true"
                       />
@@ -253,6 +264,14 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             href="/how-it-works"
             className="home-reveal group relative mx-auto grid max-w-6xl items-center gap-8 overflow-hidden rounded-3xl bg-[#171412] p-6 text-white sm:p-10 lg:grid-cols-12"
           >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -end-1/4 -top-1/3 size-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(255_120_40/0.35),transparent)]"
+            />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -start-1/4 -bottom-1/3 size-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(168_85_247/0.25),transparent)]"
+            />
             <span className="relative lg:col-span-5">
               <span className="block text-3xl font-bold tracking-tight sm:text-4xl">{h("video.title")}</span>
               <span className="mt-4 block text-lg leading-8 text-white/70">{h("video.body")}</span>
@@ -287,8 +306,12 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
             {h("iran.title")}
           </h2>
           <div className="mt-10 grid gap-8 md:grid-cols-3">
-            {(["p1", "p2", "p3"] as const).map((k) => (
-              <div key={k} className="home-reveal border-t border-border-strong pt-5">
+            {(["p1", "p2", "p3"] as const).map((k, ki) => (
+              <div
+                key={k}
+                style={{ "--tint": TINTS[ki] } as CSSProperties}
+                className="home-reveal border-t-2 border-(--tint) pt-5"
+              >
                 <h3 className="text-lg font-semibold">{h(`iran.${k}Title`)}</h3>
                 <p className="mt-3 leading-8 text-fg-muted">{h(`iran.${k}`)}</p>
               </div>
@@ -322,8 +345,8 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Last word + contact (phone and address appear once real ones are set) ── */}
         <section id="contact" className="scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="home-reveal relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-accent px-6 pt-12 pb-48 text-accent-fg sm:px-12 md:py-16">
-            <div className="pointer-events-none absolute -end-16 -bottom-32 w-72 drop-shadow-xl md:-end-24 md:-bottom-28 md:w-[26rem]">
+          <div className="home-reveal home-cta-grad relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 pt-12 pb-48 text-accent-fg sm:px-12 md:py-16">
+            <div className="home-sway pointer-events-none absolute -end-16 -bottom-32 w-72 drop-shadow-xl md:-end-24 md:-bottom-28 md:w-[26rem]">
               <img
                 src="/landing/home/plate-margherita.webp"
                 alt=""
@@ -396,6 +419,10 @@ function HeroScene({ alt, notes }: { alt: string; notes: HeroNote[] }) {
       className="mx-auto h-[26rem] w-full max-w-lg sm:h-[34rem] lg:col-span-6 lg:max-w-none"
       innerClassName="relative h-full w-full"
     >
+      <div
+        aria-hidden="true"
+        className="home-halo absolute top-[12%] left-[15%] size-[70%] [transform:translateZ(-80px)]"
+      />
       <div className="absolute end-[-4%] top-[2%] w-[58%] [transform:translateZ(10px)] drop-shadow-[0_30px_40px_rgba(80,30,0,0.28)]">
         <img
           src="/landing/home/plate-pepperoni.webp"

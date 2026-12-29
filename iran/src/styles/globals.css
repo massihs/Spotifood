@@ -993,3 +993,148 @@ dialog[open]::backdrop {
     animation-range: 0 120px;
   }
 }
+
+/* ── Home page colour: warm gradients (food palette) ───────────────── */
+.home-mesh {
+  background:
+    radial-gradient(
+      40% 55% at 85% 20%,
+      color-mix(in oklab, var(--color-accent) 30%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      35% 45% at 15% 75%,
+      color-mix(in oklab, var(--color-tone-rose) 22%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 40% at 55% 95%,
+      color-mix(in oklab, var(--color-tone-amber) 24%, transparent),
+      transparent 70%
+    );
+  background-size: 140% 140%;
+  animation: home-mesh 22s ease-in-out infinite alternate;
+}
+@keyframes home-mesh {
+  to {
+    background-position: 100% 60%;
+  }
+}
+.home-gradient-text {
+  background: linear-gradient(
+    100deg,
+    var(--color-fg) 10%,
+    var(--color-accent) 55%,
+    var(--color-tone-rose) 95%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+/* A soft coloured halo turning behind the hero phone. */
+.home-halo {
+  background: conic-gradient(
+    from 0deg,
+    var(--color-accent),
+    var(--color-tone-amber),
+    var(--color-tone-rose),
+    var(--color-tone-fuchsia),
+    var(--color-accent)
+  );
+  filter: blur(48px);
+  opacity: 0.38;
+  border-radius: 9999px;
+  animation: home-turn 16s linear infinite;
+}
+/* Tinted cards: a colour washing in from one corner. */
+.home-tint {
+  background: linear-gradient(
+    140deg,
+    color-mix(in oklab, var(--tint) 16%, var(--color-surface)) 0%,
+    var(--color-surface) 65%
+  );
+}
+.home-chip {
+  background: color-mix(in oklab, var(--tint) 14%, var(--color-surface));
+  color: color-mix(in oklab, var(--tint) 75%, var(--color-fg));
+}
+.home-bar {
+  background: linear-gradient(
+    90deg,
+    var(--tint),
+    color-mix(in oklab, var(--tint) 30%, var(--color-tone-amber))
+  );
+}
+.home-warm {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-accent) 9%, var(--color-surface)) 0%,
+    var(--color-surface) 100%
+  );
+}
+/* Moving gradient for the closing call to action. */
+.home-cta-grad {
+  background: linear-gradient(
+    120deg,
+    var(--color-accent),
+    var(--color-tone-rose),
+    var(--color-tone-amber),
+    var(--color-accent)
+  );
+  background-size: 300% 300%;
+  animation: home-mesh 14s ease-in-out infinite alternate;
+}
+/* Primary button with a turning gradient ring. */
+.home-ring {
+  position: relative;
+  isolation: isolate;
+}
+.home-ring::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: 14px;
+  background: conic-gradient(
+    from var(--ring-a, 0deg),
+    var(--color-tone-amber),
+    var(--color-tone-rose),
+    var(--color-accent),
+    var(--color-tone-amber)
+  );
+  animation: home-ring 4s linear infinite;
+  filter: blur(6px);
+  opacity: 0.7;
+}
+@property --ring-a {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes home-ring {
+  to {
+    --ring-a: 360deg;
+  }
+}
+/* Gentle 3D sway (plates, pictures). */
+@keyframes home-sway {
+  0%,
+  100% {
+    transform: perspective(900px) rotateX(8deg) rotateY(-10deg) translateY(0);
+  }
+  50% {
+    transform: perspective(900px) rotateX(-6deg) rotateY(12deg) translateY(-10px);
+  }
+}
+.home-sway {
+  animation: home-sway 9s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-mesh,
+  .home-halo,
+  .home-cta-grad,
+  .home-ring::before,
+  .home-sway {
+    animation: none !important;
+  }
+}
