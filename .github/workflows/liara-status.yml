@@ -1,0 +1,40 @@
+name: Liara — app status (Iran)
+
+# Manual: shows the Liara app's state (running, stopped, frozen…), its recent
+# releases, and can start or restart it.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "status, start or restart"
+        default: "status"
+        type: choice
+        options: [status, start, restart]
+
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: iran-production
+    env:
+      LIARA_API_TOKEN: ${{ secrets.LIARA_API_TOKEN }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apps
+        run: timeout 120 npx --yes @liara/cli@9 app list --api-token "$LIARA_API_TOKEN" || true
+      - name: App details and recent releases
+        run: |
+          for path in projects/spotifood "projects/spotifood/releases?page=1&count=5"; do
+            echo "== $path"
+            # Settings such as environment variables are dropped before printing.
+            code=$(curl -sS -m 60 -o body.json -w '%{http_code}' -H "Authorization: Bearer $LIARA_API_TOKEN" \
+              "https://api.iran.liara.ir/v1/$path") || true
+            echo "HTTP $code"
+            jq 'walk(if type == "object" then with_entries(select(.key | test("env|secret|token|pass|key|cred"; "i") | not)) else . end)' body.json 2>/dev/null | head -c 6000 || head -c 300 body.json
+            echo
+          done
+      - name: ${{ inputs.action }}
+        if: inputs.action != 'status'
+        run: timeout 300 npx --yes @liara/cli@9 app ${{ inputs.action }} --app spotifood --api-token "$LIARA_API_TOKEN" --debug || true
