@@ -8,6 +8,9 @@ import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { Beacon } from "./beacon";
 
+const NAV = "rounded-lg px-2.5 py-2 transition-colors hover:bg-surface-2 hover:text-fg";
+const NAV_ON = "bg-surface-2 font-semibold text-fg";
+
 /** The public site's top bar (landing, restaurant guide). `home`: anchors scroll in place. */
 export async function SiteHeader({
   home = false,
@@ -19,41 +22,33 @@ export async function SiteHeader({
   const t = await getTranslations("landing");
   const anchor = (id: string) => (home ? `#${id}` : `/#${id}`);
   return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-bg/80 backdrop-blur-xl">
+    <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-bg/85 backdrop-blur-xl">
       <Beacon />
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6">
+      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center gap-2 px-4 sm:h-[4.5rem] sm:gap-3 sm:px-6">
         {/* Very small phones (under 360px, under 400px in Arabic, whose labels run longer): the mark
             alone, so the bar fits. */}
-        <Logo className="max-[359px]:[&>span]:hidden max-[399px]:[:lang(ar)_&>span]:hidden" />
-        <nav className="ms-6 hidden items-center gap-5 text-sm font-medium whitespace-nowrap text-fg-muted lg:flex">
-          <Link
-            href="/restaurants"
-            className={cn("hover:text-fg", active === "restaurants" && "font-semibold text-fg")}
-          >
+        <Logo className="max-[359px]:[&>span]:hidden sm:[&>span]:text-[22px] sm:[&>svg]:size-9 max-[399px]:[:lang(ar)_&>span]:hidden" />
+        {/* Larger screens: the bigger labels leave room for the last three links from 1280px on. */}
+        <nav className="ms-4 hidden items-center gap-0.5 text-[15px] font-medium whitespace-nowrap text-fg-muted lg:flex xl:ms-6">
+          <Link href="/restaurants" className={cn(NAV, active === "restaurants" && NAV_ON)}>
             {t("nav.restaurants")}
           </Link>
-          <Link
-            href="/pricing"
-            className={cn("hover:text-fg", active === "pricing" && "font-semibold text-fg")}
-          >
+          <Link href="/pricing" className={cn(NAV, active === "pricing" && NAV_ON)}>
             {t("nav.pricing")}
           </Link>
-          <Link
-            href="/how-it-works"
-            className={cn("hover:text-fg", active === "how" && "font-semibold text-fg")}
-          >
+          <Link href="/how-it-works" className={cn(NAV, active === "how" && NAV_ON)}>
             {t("nav.how")}
           </Link>
-          <a href={anchor("features")} className="hover:text-fg">
+          <a href={anchor("features")} className={NAV}>
             {t("nav.features")}
           </a>
-          <a href={anchor("faq")} className="hover:text-fg">
+          <a href={anchor("faq")} className={cn(NAV, "max-xl:hidden")}>
             {t("nav.faq")}
           </a>
-          <Link href="/radio" className="hover:text-fg">
+          <Link href="/radio" className={cn(NAV, "max-xl:hidden")}>
             {t("nav.radio")}
           </Link>
-          <a href={anchor("contact")} className="hover:text-fg">
+          <a href={anchor("contact")} className={cn(NAV, "max-xl:hidden [:lang(en)_&]:hidden")}>
             {t("nav.contact")}
           </a>
         </nav>
@@ -65,45 +60,48 @@ export async function SiteHeader({
             href="/how-it-works"
             aria-label={t("nav.how")}
             className={cn(
-              "inline-flex h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg max-[520px]:px-2.5 lg:hidden",
+              "inline-flex h-10 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg max-[520px]:px-2.5 sm:text-[15px] lg:hidden",
               active === "how" && "bg-surface-2 text-fg",
             )}
           >
             <Play className="size-4 fill-current" aria-hidden="true" />
-            <span className="max-[520px]:sr-only">{t("nav.how")}</span>
+            <span className="max-[520px]:sr-only sm:max-md:sr-only">{t("nav.how")}</span>
           </Link>
           <Link
             href="/restaurants"
             aria-label={t("nav.restaurants")}
             className={cn(
-              "hidden h-9 items-center gap-1.5 rounded-lg px-3 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex lg:hidden",
+              "hidden h-10 items-center gap-1.5 rounded-lg px-3 text-[15px] font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex lg:hidden",
               active === "restaurants" && "bg-surface-2 text-fg",
             )}
           >
             <Store className="size-4" aria-hidden="true" />
-            <span className="max-[420px]:sr-only">{t("nav.restaurants")}</span>
+            <span className="max-md:sr-only">{t("nav.restaurants")}</span>
           </Link>
-          <LanguageSwitcher className="hidden sm:inline-flex" />
+          <LanguageSwitcher className="hidden h-10 text-[15px] sm:inline-flex" />
           {/* Phones: room for the restaurateurs' sign-in instead of the theme switch. */}
-          <ThemeToggle className="max-sm:hidden" />
+          <ThemeToggle className="size-10 max-md:hidden [&>svg]:size-[18px]" />
           <Link
             href="/account"
             aria-label={t("nav.account")}
-            className="hidden h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex"
+            className="hidden h-10 items-center gap-1.5 rounded-lg px-2.5 text-[15px] font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg sm:inline-flex"
           >
-            <CircleUser className="size-4" aria-hidden="true" />
+            <CircleUser className="size-[18px]" aria-hidden="true" />
             <span className="hidden 2xl:inline">{t("nav.account")}</span>
           </Link>
           <Link
             href="/login"
-            className="inline-flex h-9 items-center rounded-lg px-1.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg min-[400px]:px-2 sm:px-3"
+            className="inline-flex h-10 items-center rounded-lg px-1.5 text-sm font-medium whitespace-nowrap text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg min-[400px]:px-2 sm:px-3 sm:text-[15px]"
           >
             {t("ctaSecondary")}
           </Link>
-          <Link href="/signup" className={buttonClasses("accent", "sm", "h-9 px-3 sm:px-4")}>
-            {/* Phones: the short label, so the bar never overflows in English or French. */}
-            <span className="sm:hidden">{t("footer.signup")}</span>
-            <span className="hidden sm:inline">{t("ctaPrimary")}</span>
+          <Link
+            href="/signup"
+            className={buttonClasses("accent", "sm", "h-10 px-3 font-semibold sm:px-5 sm:text-[15px]")}
+          >
+            {/* Phones and tablets, and English everywhere (its long label would not fit): the short one. */}
+            <span className="md:hidden [:lang(en)_&]:inline">{t("footer.signup")}</span>
+            <span className="hidden md:inline [:lang(en)_&]:hidden">{t("ctaPrimary")}</span>
           </Link>
         </div>
       </div>

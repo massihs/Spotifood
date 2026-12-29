@@ -979,3 +979,17 @@ dialog[open]::backdrop {
     transform: none;
   }
 }
+
+/* Public site header: a soft shadow appears once the page has scrolled (no script). */
+@supports (animation-timeline: scroll()) {
+  @keyframes site-header-raise {
+    to {
+      box-shadow: 0 10px 30px -22px rgb(30 15 0 / 0.35);
+    }
+  }
+  .site-header {
+    animation: site-header-raise linear both;
+    animation-timeline: scroll();
+    animation-range: 0 120px;
+  }
+}
