@@ -1,8 +1,22 @@
 import { COMPANY } from "@/lib/company";
-import { ArrowLeft, BellRing, Check, ChevronDown, Play } from "@/components/icons";
+import {
+  ArrowLeft,
+  BellRing,
+  ChefHat,
+  Check,
+  ChevronDown,
+  CircleHelp,
+  Flag,
+  Layers,
+  MoonStars,
+  Play,
+  QrCode,
+  Rocket,
+  UtensilsCrossed,
+} from "@/components/icons";
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type ComponentType, type ReactNode } from "react";
 import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
@@ -50,6 +64,15 @@ const GROUPS = [
   { key: "outside", items: ["online", "delivery", "apps", "bots"] },
 ] as const;
 
+const STEPS = [
+  { key: "s1", Icon: UtensilsCrossed },
+  { key: "s2", Icon: QrCode },
+  { key: "s3", Icon: ChefHat },
+] as const;
+
+const H2 = "mt-4 text-3xl leading-tight font-bold tracking-tight text-balance sm:text-[2.75rem]";
+const LEAD = "mt-4 text-lg leading-8 text-pretty text-fg-muted sm:text-xl sm:leading-9";
+
 /** Section colours: one warm wash per card. */
 const TINTS = [
   "var(--color-accent)",
@@ -94,18 +117,21 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 className="home-rise mt-9 flex flex-wrap items-center gap-3"
                 style={{ "--i": 2 } as CSSProperties}
               >
-                <Link href="/signup" className={buttonClasses("accent", "lg", "home-ring px-7")}>
+                <Link href="/signup" className={buttonClasses("accent", "lg", "home-ring lift-glow px-7")}>
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
-                <a href={getPathname({ href: "/demo", locale })} className={buttonClasses("secondary", "lg")}>
+                <a
+                  href={getPathname({ href: "/demo", locale })}
+                  className={buttonClasses("secondary", "lg", "lift-glow")}
+                >
                   {h("hero.demo")}
                 </a>
                 <Link
                   href="/how-it-works"
-                  className="inline-flex h-12 items-center gap-2.5 px-2 font-semibold text-fg-muted transition-colors hover:text-fg"
+                  className="group/play inline-flex h-12 items-center gap-2.5 px-2 font-semibold text-fg-muted transition-colors hover:text-fg"
                 >
-                  <span className="grid size-9 place-items-center rounded-full border border-border-strong text-fg">
+                  <span className="grid size-9 place-items-center rounded-full border border-border-strong text-fg transition-all duration-300 group-hover/play:scale-110 group-hover/play:border-accent group-hover/play:bg-accent group-hover/play:text-accent-fg">
                     <Play className="size-3.5 translate-x-px fill-current" aria-hidden="true" />
                   </span>
                   {h("hero.video")}
@@ -130,13 +156,50 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           <RestaurantsStrip locale={locale} />
         </Suspense>
 
+        {/* ── How to start, in three steps ── */}
+        <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+          <div className="home-reveal max-w-2xl">
+            <Kicker icon={Rocket} tint={TINTS[0]}>
+              {h("kicker.steps")}
+            </Kicker>
+            <h2 className={H2}>{h("steps.title")}</h2>
+            <p className={LEAD}>{h("steps.lead")}</p>
+          </div>
+          <ol className="mt-10 grid gap-5 sm:mt-12 md:grid-cols-3">
+            {STEPS.map(({ key, Icon }, i) => (
+              <li
+                key={key}
+                data-tilt=""
+                style={{ "--tint": TINTS[i] } as CSSProperties}
+                className="home-reveal home-tint relative overflow-hidden rounded-3xl border border-border p-6 sm:p-7"
+              >
+                <span
+                  aria-hidden="true"
+                  className="home-num pointer-events-none absolute -end-1 top-1 text-[6.5rem] leading-none font-extrabold opacity-25 select-none"
+                >
+                  {nf.format(i + 1)}
+                </span>
+                <span className="home-bar grid size-12 place-items-center rounded-2xl text-white shadow-[0_12px_24px_-12px_var(--tint)]">
+                  <Icon className="size-6" weight="fill" aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-xl font-bold tracking-tight">
+                  <span className="home-num me-1.5">{nf.format(i + 1)}.</span>
+                  {h(`steps.${key}.title`)}
+                </h3>
+                <p className="mt-3 leading-8 text-fg-muted sm:text-[17px]">{h(`steps.${key}.body`)}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
         {/* ── A working night, from the first table to closing time ── */}
         <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
           <div className="home-reveal max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-[2.75rem] sm:leading-tight">
-              {h("night.title")}
-            </h2>
-            <p className="mt-4 text-lg leading-8 text-fg-muted">{h("night.lead")}</p>
+            <Kicker icon={MoonStars} tint={TINTS[2]}>
+              {h("kicker.night")}
+            </Kicker>
+            <h2 className={H2}>{h("night.title")}</h2>
+            <p className={LEAD}>{h("night.lead")}</p>
           </div>
           <ol className="mt-12 space-y-6 sm:mt-14">
             {NIGHT.map(({ key, img, phone }, i) => (
@@ -147,7 +210,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 className={cn(
                   "home-reveal grid items-center gap-8 overflow-hidden rounded-3xl p-6 sm:p-10 lg:grid-cols-12 lg:gap-12",
                   "[@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-[calc(5.5rem+var(--i)*1.5rem)] [@media(min-width:1024px)_and_(min-height:760px)]:min-h-[31rem] [@media(min-width:1024px)_and_(min-height:760px)]:shadow-[0_-24px_50px_-36px_rgb(40_20_0/0.35)]",
-                  "home-tint border border-border",
+                  "home-tint border border-border transition-[border-color,box-shadow] duration-300 hover:border-(--tint)",
                 )}
               >
                 <div className={cn("lg:col-span-5", i % 2 === 1 && "lg:order-last")}>
@@ -184,35 +247,41 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <div className="home-reveal flex flex-wrap items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-                  {h("food.title")}
-                </h2>
-                <p className="mt-4 text-lg leading-8 text-fg-muted">{h("food.body")}</p>
+                <Kicker icon={UtensilsCrossed} tint={TINTS[3]}>
+                  {h("kicker.food")}
+                </Kicker>
+                <h2 className={H2}>{h("food.title")}</h2>
+                <p className={LEAD}>{h("food.body")}</p>
               </div>
               <Link
                 href="/r/brielle"
-                className="inline-flex items-center gap-1.5 font-semibold text-accent-text hover:underline"
+                className="group/cta inline-flex items-center gap-1.5 font-semibold text-accent-text"
               >
-                {h("food.cta")}
-                <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
+                <span className="link-grow pb-0.5">{h("food.cta")}</span>
+                <ArrowLeft
+                  className="size-4 transition-transform group-hover/cta:-translate-x-1 ltr:rotate-180 ltr:group-hover/cta:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
             </div>
             {/* Phones and tablets: a cover-flow row; large screens: one line of six. */}
             <ul className="home-flow -mx-4 mt-10 flex snap-x snap-mandatory [scrollbar-width:none] gap-4 overflow-x-auto px-[19%] pb-2 sm:-mx-6 sm:px-[31%] lg:mx-0 lg:grid lg:grid-cols-6 lg:overflow-visible lg:px-0 lg:pb-0 [&::-webkit-scrollbar]:hidden">
               {DISHES.map((d) => (
                 <li key={d.img} className="w-[62%] shrink-0 snap-center sm:w-[38%] lg:w-auto">
-                  <img
-                    src={`/landing/home/dish-${d.img}.webp`}
-                    alt={persian ? d.fa : d.en}
-                    width={640}
-                    height={640}
-                    loading="lazy"
-                    className="home-lift aspect-square w-full rounded-2xl bg-[#f2f2f2] object-cover"
-                  />
-                  <p className="mt-3 text-sm font-semibold" dir="auto">
+                  <div data-tilt="" className="group/dish relative overflow-hidden rounded-2xl bg-[#f2f2f2]">
+                    <img
+                      src={`/landing/home/dish-${d.img}.webp`}
+                      alt={persian ? d.fa : d.en}
+                      width={640}
+                      height={640}
+                      loading="lazy"
+                      className="aspect-square w-full object-cover transition-transform duration-700 group-hover/dish:scale-110"
+                    />
+                  </div>
+                  <p className="mt-3 font-semibold" dir="auto">
                     {persian ? d.fa : d.en}
                   </p>
-                  <p className="text-sm text-fg-muted tabular-nums">
+                  <p className="text-sm font-medium text-accent-text tabular-nums">
                     {nf.format(d.price * 1000)} {h("food.toman")}
                   </p>
                 </li>
@@ -224,18 +293,22 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── Everything else in the same subscription, grouped by where it is used ── */}
         <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
           <div className="home-reveal max-w-2xl">
-            <h2 className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">{h("more.title")}</h2>
-            <p className="mt-4 text-lg leading-8 text-fg-muted">{h("more.lead")}</p>
+            <Kicker icon={Layers} tint={TINTS[1]}>
+              {h("kicker.more")}
+            </Kicker>
+            <h2 className={H2}>{h("more.title")}</h2>
+            <p className={LEAD}>{h("more.lead")}</p>
           </div>
           <div className="mt-10 grid gap-4 lg:grid-cols-3">
             {GROUPS.map((g, gi) => (
               <div
                 key={g.key}
                 style={{ "--tint": TINTS[gi] } as CSSProperties}
-                className="home-reveal home-lift home-tint rounded-3xl border border-border p-6 sm:p-7"
+                data-tilt=""
+                className="home-reveal home-tint relative rounded-3xl border border-border p-6 sm:p-7"
               >
                 <span aria-hidden="true" className="home-bar block h-1.5 w-14 rounded-full" />
-                <h3 className="mt-5 text-lg font-semibold">{h(`more.groups.${g.key}`)}</h3>
+                <h3 className="mt-5 text-xl font-bold tracking-tight">{h(`more.groups.${g.key}`)}</h3>
                 <ul className="mt-5 space-y-4">
                   {g.items.map((k) => (
                     <li key={k} className="flex gap-3">
@@ -246,7 +319,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                       />
                       <span>
                         <span className="block font-semibold">{h(`more.items.${k}.title`)}</span>
-                        <span className="mt-0.5 block text-sm leading-6 text-fg-muted">
+                        <span className="mt-0.5 block text-[15px] leading-7 text-fg-muted">
                           {h(`more.items.${k}.body`)}
                         </span>
                       </span>
@@ -266,14 +339,16 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
           >
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -end-1/4 -top-1/3 size-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(255_120_40/0.35),transparent)]"
+              className="pointer-events-none absolute -end-1/4 -top-1/3 size-[70%] rounded-full bg-[radial-gradient(closest-side,rgb(255_120_40/0.35),transparent)] opacity-70 transition-opacity duration-700 group-hover:opacity-100"
             />
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -start-1/4 -bottom-1/3 size-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(168_85_247/0.25),transparent)]"
+              className="pointer-events-none absolute -start-1/4 -bottom-1/3 size-[60%] rounded-full bg-[radial-gradient(closest-side,rgb(168_85_247/0.25),transparent)] opacity-70 transition-opacity duration-700 group-hover:opacity-100"
             />
             <span className="relative lg:col-span-5">
-              <span className="block text-3xl font-bold tracking-tight sm:text-4xl">{h("video.title")}</span>
+              <span className="block text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">
+                {h("video.title")}
+              </span>
               <span className="mt-4 block text-lg leading-8 text-white/70">{h("video.body")}</span>
               <span className="mt-6 inline-flex items-center gap-2 font-semibold text-white underline-offset-4 group-hover:underline">
                 {h("video.cta")}
@@ -302,18 +377,23 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Made for Iran ── */}
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-          <h2 className="home-reveal max-w-2xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">
-            {h("iran.title")}
-          </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-3">
+          <div className="home-reveal max-w-2xl">
+            <Kicker icon={Flag} tint={TINTS[0]}>
+              {h("kicker.iran")}
+            </Kicker>
+            <h2 className={H2}>{h("iran.title")}</h2>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
             {(["p1", "p2", "p3"] as const).map((k, ki) => (
               <div
                 key={k}
-                style={{ "--tint": TINTS[ki] } as CSSProperties}
-                className="home-reveal border-t-2 border-(--tint) pt-5"
+                data-tilt=""
+                style={{ "--tint": TINTS[ki + 1] } as CSSProperties}
+                className="home-reveal home-tint relative rounded-3xl border border-border p-6 sm:p-7"
               >
-                <h3 className="text-lg font-semibold">{h(`iran.${k}Title`)}</h3>
-                <p className="mt-3 leading-8 text-fg-muted">{h(`iran.${k}`)}</p>
+                <span aria-hidden="true" className="home-bar block h-1.5 w-14 rounded-full" />
+                <h3 className="mt-5 text-xl font-bold tracking-tight">{h(`iran.${k}Title`)}</h3>
+                <p className="mt-3 leading-8 text-fg-muted sm:text-[17px]">{h(`iran.${k}`)}</p>
               </div>
             ))}
           </div>
@@ -322,21 +402,25 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── FAQ ─────────────────────────────────────────── */}
         <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
           <div className="grid gap-8 lg:grid-cols-12">
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl lg:col-span-4">{t("faqTitle")}</h2>
-            <div className="lg:col-span-8">
+            <div className="lg:col-span-4">
+              <Kicker icon={CircleHelp} tint={TINTS[2]}>
+                {h("kicker.faq")}
+              </Kicker>
+              <h2 className={H2}>{t("faqTitle")}</h2>
+            </div>
+            <div className="space-y-2 lg:col-span-8">
               {FAQ.map((k) => (
                 <details
                   key={k}
-                  className="group border-t border-border py-5 last:border-b [&_summary::-webkit-details-marker]:hidden"
+                  className="group rounded-2xl border border-border bg-surface px-5 py-4 transition-all duration-300 open:border-accent/40 open:bg-accent-soft/40 hover:border-border-strong hover:shadow-[0_16px_30px_-24px_rgb(40_18_0/0.4)] sm:px-6 [&_summary::-webkit-details-marker]:hidden"
                 >
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-semibold">
                     {t(`faq.${k}.q`)}
-                    <ChevronDown
-                      className="size-5 shrink-0 text-fg-subtle transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
+                    <span className="grid size-8 shrink-0 place-items-center rounded-full bg-surface-2 text-fg-muted transition-all duration-300 group-open:rotate-180 group-open:bg-accent group-open:text-accent-fg group-hover:bg-accent-soft group-hover:text-accent-text">
+                      <ChevronDown className="size-4" aria-hidden="true" />
+                    </span>
                   </summary>
-                  <p className="mt-3 leading-8 text-fg-muted">{t(`faq.${k}.a`)}</p>
+                  <p className="mt-3 leading-8 text-fg-muted sm:text-[17px]">{t(`faq.${k}.a`)}</p>
                 </details>
               ))}
             </div>
@@ -364,14 +448,14 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/signup"
-                  className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-white px-7 font-semibold text-[#1b1714] transition-colors hover:bg-white/90"
+                  className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-white px-7 font-semibold text-[#1b1714] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-14px_rgb(0_0_0/0.45)]"
                 >
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
                 <a
                   href={getPathname({ href: "/demo", locale })}
-                  className="inline-flex h-12 items-center rounded-[11px] px-6 font-semibold text-white ring-1 ring-white/40 transition-colors hover:bg-white/10"
+                  className="inline-flex h-12 items-center rounded-[11px] px-6 font-semibold text-white ring-1 ring-white/40 transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/15 hover:ring-white/70"
                 >
                   {h("hero.demo")}
                 </a>
@@ -402,6 +486,27 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
       <SiteFooter />
     </div>
+  );
+}
+
+/** A small coloured label with an icon, above a section title. */
+function Kicker({
+  icon: Icon,
+  tint,
+  children,
+}: {
+  icon: ComponentType<{ className?: string; weight?: "fill" | "bold" | "regular" }>;
+  tint: string;
+  children: ReactNode;
+}) {
+  return (
+    <p
+      style={{ "--tint": tint } as CSSProperties}
+      className="home-kicker inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold"
+    >
+      <Icon className="size-4" weight="fill" />
+      {children}
+    </p>
   );
 }
 
@@ -563,7 +668,7 @@ async function RestaurantsStrip({ locale }: { locale: string }) {
               <Link
                 href={`/r/${r.slug}`}
                 tabIndex={i >= places.length ? -1 : undefined}
-                className="flex items-center gap-3 rounded-2xl bg-bg py-2 ps-2 pe-4 ring-1 ring-border transition hover:ring-border-strong"
+                className="flex items-center gap-3 rounded-2xl bg-bg py-2 ps-2 pe-4 ring-1 ring-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_14px_26px_-18px_rgb(40_18_0/0.45)] hover:ring-accent/50"
               >
                 <span className="grid size-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white ring-1 ring-black/5">
                   {r.logo ? (

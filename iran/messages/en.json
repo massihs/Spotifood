@@ -481,6 +481,30 @@
         "body": "These are real dishes from Brielle, with the names and prices shown on its table menu on Spotifood.",
         "cta": "Brielle's full menu",
         "toman": "toman"
+      },
+      "kicker": {
+        "steps": "Getting started",
+        "night": "A real night",
+        "food": "A real menu",
+        "more": "One subscription",
+        "iran": "Made for Iran",
+        "faq": "Questions"
+      },
+      "steps": {
+        "title": "Up and running in three steps",
+        "lead": "No installation and no new hardware: it all runs on the phones, tablets and laptops you already have.",
+        "s1": {
+          "title": "Build your menu",
+          "body": "Add dishes, prices and photos in the dashboard, and match the menu to your restaurant's colours and logo."
+        },
+        "s2": {
+          "title": "Put QR codes on the tables",
+          "body": "Print one QR code per table. Guests open the menu with their phone camera and order right there."
+        },
+        "s3": {
+          "title": "Take orders",
+          "body": "Orders reach the kitchen and the till instantly, online or cash payments are recorded, and the night's report is ready."
+        }
       }
     }
   },

@@ -30,6 +30,7 @@ export async function RestaurantCard({
   return (
     <article
       data-brand={r.brandColor}
+      data-tilt=""
       className="group relative flex flex-col overflow-hidden rounded-3xl bg-surface ring-1 ring-border transition-shadow hover:shadow-[var(--shadow-float)]"
     >
       <div className="brand-tile relative aspect-[16/10] overflow-hidden">

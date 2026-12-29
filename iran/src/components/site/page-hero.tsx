@@ -2,8 +2,8 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 /**
- * The public pages' header: a plain band with a bottom rule, the title, a plain sentence under it
- * and, on wide screens, a real dish from Brielle's menu at the edge.
+ * The public pages' header: a band in a slow warm gradient, the title in a gradient, a plain
+ * sentence under it and, on wide screens, a real dish from Brielle's menu swaying at the edge.
  */
 export function PageHero({
   title,
@@ -29,13 +29,14 @@ export function PageHero({
     <section
       className={cn("relative isolate overflow-hidden border-b border-border bg-surface-2", className)}
     >
+      <div aria-hidden="true" className="home-mesh pointer-events-none absolute inset-0 -z-10" />
       {plate ? (
         <img
           src={`/landing/home/plate-${plate}.webp`}
           alt=""
           width={900}
           height={900}
-          className="pointer-events-none absolute -end-20 -top-16 -z-10 hidden w-80 rotate-12 drop-shadow-[0_30px_40px_rgba(80,30,0,0.25)] lg:block xl:-end-10 xl:w-96"
+          className="home-sway pointer-events-none absolute -end-20 -top-16 -z-10 hidden w-80 drop-shadow-[0_30px_40px_rgba(80,30,0,0.25)] lg:block xl:-end-10 xl:w-96"
         />
       ) : null}
       <div
@@ -43,7 +44,7 @@ export function PageHero({
       >
         <h1
           className={cn(
-            "max-w-3xl font-bold",
+            "home-gradient-text max-w-3xl pb-1 font-bold",
             compact ? "text-2xl" : "text-3xl",
             "leading-tight tracking-tight text-balance text-fg sm:text-[2.75rem]",
           )}

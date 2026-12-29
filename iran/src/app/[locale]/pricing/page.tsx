@@ -1,7 +1,7 @@
 import { Check, ChevronDown, CreditCard, FileText, Minus, Smartphone } from "@/components/icons";
 import type { Metadata } from "next";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageHero } from "@/components/site/page-hero";
@@ -101,15 +101,17 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
           return (
             <li
               key={p.id}
+              data-tilt=""
+              style={hot ? ({ "--tint": "var(--color-accent)" } as CSSProperties) : undefined}
               className={cn(
                 "relative flex w-[82%] shrink-0 snap-center flex-col rounded-2xl bg-surface p-6 ring-1 ring-border sm:w-auto",
-                hot && "ring-2 ring-accent max-sm:order-first lg:-my-3 lg:py-9",
+                hot && "home-tint ring-2 ring-accent max-sm:order-first lg:-my-3 lg:py-9",
               )}
             >
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xl font-bold">{name(p)}</h2>
                 {hot ? (
-                  <span className="rounded-full bg-accent px-2.5 py-0.5 text-xs font-semibold text-accent-fg">
+                  <span className="home-cta-grad rounded-full px-2.5 py-0.5 text-xs font-semibold text-accent-fg shadow-[0_6px_14px_-6px_var(--color-accent)]">
                     {t("popular")}
                   </span>
                 ) : null}
@@ -232,7 +234,7 @@ async function Compare({
           </thead>
           <tbody className="divide-y divide-border">
             {rows.map((r) => (
-              <tr key={r.label} className="hover:bg-surface-2/50">
+              <tr key={r.label} className="transition-colors hover:bg-accent-soft/40">
                 <td className="px-5 py-3 font-medium">{r.label}</td>
                 {plans.map((p) => {
                   const v = r.cell(p);

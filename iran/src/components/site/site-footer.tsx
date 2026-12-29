@@ -43,7 +43,11 @@ export async function SiteFooter() {
     },
   ];
   return (
-    <footer className="border-t border-border bg-surface">
+    <footer className="relative overflow-hidden border-t border-border bg-surface">
+      <div
+        aria-hidden="true"
+        className="home-bar absolute inset-x-0 top-0 h-[3px] [--tint:var(--color-accent)]"
+      />
       <div className="mx-auto grid max-w-6xl grid-cols-3 gap-x-6 gap-y-8 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] md:gap-10">
         <div className="col-span-3 max-w-xs md:col-span-1">
           <Logo />
@@ -51,11 +55,11 @@ export async function SiteFooter() {
         </div>
         {columns.map((c) => (
           <nav key={c.title} aria-label={c.title}>
-            <p className="text-sm font-semibold">{c.title}</p>
-            <ul className="mt-3 space-y-2.5 text-sm text-fg-muted">
+            <p className="text-[15px] font-bold">{c.title}</p>
+            <ul className="mt-3 space-y-2.5 text-[15px] text-fg-muted">
               {c.links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="transition-colors hover:text-fg">
+                  <Link href={l.href} className="link-grow pb-0.5 transition-colors hover:text-accent-text">
                     {l.label}
                   </Link>
                 </li>

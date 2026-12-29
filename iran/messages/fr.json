@@ -481,6 +481,30 @@
         "body": "Ce sont de vrais plats du restaurant Brielle, avec les noms et les prix affichés sur son menu de table Spotifood.",
         "cta": "Le menu complet de Brielle",
         "toman": "tomans"
+      },
+      "kicker": {
+        "steps": "Démarrer",
+        "night": "Une vraie soirée",
+        "food": "Un vrai menu",
+        "more": "Un seul abonnement",
+        "iran": "Pensé pour l'Iran",
+        "faq": "Questions"
+      },
+      "steps": {
+        "title": "Prêt en trois étapes",
+        "lead": "Aucune installation ni nouveau matériel : tout tourne sur les téléphones, tablettes et ordinateurs que vous avez déjà.",
+        "s1": {
+          "title": "Créez votre menu",
+          "body": "Ajoutez plats, prix et photos depuis le tableau de bord, aux couleurs et au logo de votre restaurant."
+        },
+        "s2": {
+          "title": "Posez les QR codes sur les tables",
+          "body": "Imprimez un QR code par table. Le client ouvre le menu avec l'appareil photo de son téléphone et commande sur place."
+        },
+        "s3": {
+          "title": "Recevez les commandes",
+          "body": "La commande arrive aussitôt en cuisine et en caisse, le paiement en ligne ou en espèces est enregistré et le rapport du soir est prêt."
+        }
       }
     }
   },

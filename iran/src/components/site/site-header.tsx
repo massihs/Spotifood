@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/logo";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
 import { Beacon } from "./beacon";
+import { Hover3D } from "./hover-3d";
 
 const NAV = "rounded-lg px-2.5 py-2 transition-colors hover:bg-surface-2 hover:text-fg";
 const NAV_ON = "bg-surface-2 font-semibold text-fg";
@@ -24,6 +25,7 @@ export async function SiteHeader({
   return (
     <header className="site-header sticky top-0 z-40 border-b border-border/70 bg-bg/85 backdrop-blur-xl">
       <Beacon />
+      <Hover3D />
       <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center gap-2 px-4 sm:h-[4.5rem] sm:gap-3 sm:px-6">
         {/* Very small phones (under 360px, under 400px in Arabic, whose labels run longer): the mark
             alone, so the bar fits. */}
@@ -97,7 +99,11 @@ export async function SiteHeader({
           </Link>
           <Link
             href="/signup"
-            className={buttonClasses("accent", "sm", "h-10 px-3 font-semibold sm:px-5 sm:text-[15px]")}
+            className={buttonClasses(
+              "accent",
+              "sm",
+              "lift-glow h-10 px-3 font-semibold sm:px-5 sm:text-[15px]",
+            )}
           >
             {/* Phones and tablets, and English everywhere (its long label would not fit): the short one. */}
             <span className="md:hidden [:lang(en)_&]:inline">{t("footer.signup")}</span>

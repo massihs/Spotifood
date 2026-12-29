@@ -1138,3 +1138,89 @@ dialog[open]::backdrop {
     animation: none !important;
   }
 }
+
+/* ── Mouse-over 3D (Hover3D, `data-tilt`) ─────────────────────────────
+   The element leans towards the pointer and a soft light follows it. */
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition:
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.4s;
+}
+[data-tilt].is-tilting {
+  transform: perspective(1100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-4px);
+  transition:
+    transform 0.15s ease-out,
+    box-shadow 0.4s;
+  box-shadow: 0 34px 60px -34px rgb(40 18 0 / 0.4);
+}
+[data-tilt]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x, 50%) var(--glare-y, 50%),
+    rgb(255 255 255 / 0.45),
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+  mix-blend-mode: soft-light;
+}
+[data-tilt].is-tilting::after {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-tilt],
+  [data-tilt].is-tilting {
+    transform: none;
+  }
+}
+
+/* Small coloured label above a section title. */
+.home-kicker {
+  color: color-mix(in oklab, var(--tint, var(--color-accent)) 80%, var(--color-fg));
+  background: color-mix(in oklab, var(--tint, var(--color-accent)) 12%, transparent);
+}
+
+/* Step numbers: big, in a warm gradient. */
+.home-num {
+  background: linear-gradient(
+    135deg,
+    var(--tint),
+    color-mix(in oklab, var(--tint) 40%, var(--color-tone-rose))
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Buttons that rise and glow under the mouse (public site). */
+@media (hover: hover) and (pointer: fine) {
+  .lift-glow {
+    transition:
+      transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.25s,
+      background-color 0.15s;
+  }
+  .lift-glow:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -14px color-mix(in oklab, var(--color-accent) 70%, transparent);
+  }
+}
+
+/* Links whose underline grows from the start under the mouse. */
+.link-grow {
+  background: linear-gradient(currentColor, currentColor) no-repeat;
+  background-size: 0% 1.5px;
+  background-position: 100% 100%;
+  transition: background-size 0.3s ease;
+}
+[dir="ltr"] .link-grow {
+  background-position: 0% 100%;
+}
+.link-grow:hover {
+  background-size: 100% 1.5px;
+}

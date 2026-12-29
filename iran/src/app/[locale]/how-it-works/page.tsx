@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageHero } from "@/components/site/page-hero";
@@ -21,6 +22,14 @@ import { HowVideo } from "./how-video";
 type Props = PageProps<"/[locale]/how-it-works">;
 
 /** Chapters of the video: start (seconds) and translation key. */
+/** One colour per chapter card. */
+const TINTS = [
+  "var(--color-accent)",
+  "var(--color-tone-teal)",
+  "var(--color-tone-violet)",
+  "var(--color-tone-rose)",
+] as const;
+
 const CHAPTERS = [
   [12, "setup", Settings],
   [55, "guests", QrCode],
@@ -63,16 +72,23 @@ export default async function HowItWorksPage({ params }: Props) {
           />
           {/* The same story in words: what each part does and how. */}
           <section className="mt-20">
-            <h2 className="text-center text-2xl font-bold tracking-tight sm:text-4xl">{t("explainTitle")}</h2>
+            <h2 className="text-center text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">
+              {t("explainTitle")}
+            </h2>
             <p className="mx-auto mt-3 max-w-2xl text-center text-fg-muted sm:text-lg">
               {t("explainSubtitle")}
             </p>
             <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {CHAPTERS.map(([, key, Icon], i) => (
-                <li key={key} className="rounded-2xl border border-border bg-surface p-5">
+                <li
+                  key={key}
+                  data-tilt=""
+                  style={{ "--tint": TINTS[i % TINTS.length] } as CSSProperties}
+                  className="home-tint relative rounded-2xl border border-border p-5"
+                >
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-2 text-fg-muted">
-                      <Icon className="size-5" aria-hidden="true" />
+                    <span className="home-bar grid size-10 shrink-0 place-items-center rounded-xl text-white shadow-[0_10px_20px_-10px_var(--tint)]">
+                      <Icon className="size-5" weight="fill" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-semibold text-fg-subtle">{t("step", { n: i + 1 })}</span>
                   </div>
@@ -84,10 +100,10 @@ export default async function HowItWorksPage({ params }: Props) {
           </section>
           <DesktopShowcase />
           <div className="mt-20 flex flex-wrap items-center justify-center gap-3">
-            <Link href="/signup" className={buttonClasses("accent", "lg")}>
+            <Link href="/signup" className={buttonClasses("accent", "lg", "home-ring lift-glow")}>
               {t("ctaSignup")}
             </Link>
-            <Link href="/demo" className={buttonClasses("secondary", "lg")}>
+            <Link href="/demo" className={buttonClasses("secondary", "lg", "lift-glow")}>
               {t("ctaDemo")}
             </Link>
           </div>
