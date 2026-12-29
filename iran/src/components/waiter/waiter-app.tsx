@@ -18,6 +18,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useState, useSyncExternalStore, useTransition } from "react";
 import { createPosOrderAction } from "@/app/[locale]/dashboard/[restaurantId]/pos/actions";
 import { CategoryIcon } from "@/components/category-icon";
+import { catStyle } from "@/lib/category-tint";
 import { OptionPicker } from "@/components/pos/pos-terminal";
 import { useMoney } from "@/components/ui/use-money";
 import { cn } from "@/lib/cn";
@@ -395,11 +396,11 @@ export function WaiterApp({
               />
             </label>
             <div className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4">
-              <CatChip on={category === "all"} onClick={() => setCategory("all")}>
+              <CatChip on={category === "all"} onClick={() => setCategory("all")} tint={0}>
                 {t("all")}
               </CatChip>
-              {menu.categories.map((c) => (
-                <CatChip key={c.id} on={category === c.id} onClick={() => setCategory(c.id)}>
+              {menu.categories.map((c, ci) => (
+                <CatChip key={c.id} on={category === c.id} onClick={() => setCategory(c.id)} tint={ci + 1}>
                   <CategoryIcon icon={c.icon} className="size-4" />
                   {c.name}
                 </CatChip>
@@ -629,16 +630,26 @@ export function WaiterApp({
   );
 }
 
-function CatChip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+function CatChip({
+  on,
+  onClick,
+  tint,
+  children,
+}: {
+  on: boolean;
+  onClick: () => void;
+  /** Position in the category list: gives the chip its colour. */
+  tint: number;
+  children: React.ReactNode;
+}) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={on}
-      className={cn(
-        "kashi-btn inline-flex h-11 shrink-0 items-center gap-2 px-4 text-base font-bold whitespace-nowrap",
-        on ? "bg-accent text-accent-fg" : "bg-surface text-fg-muted ring-1 ring-border",
-      )}
+      style={catStyle(tint)}
+      data-on={on || undefined}
+      className="kashi-btn cat-chip inline-flex h-11 shrink-0 items-center gap-2 px-4 text-base font-bold whitespace-nowrap"
     >
       {children}
     </button>

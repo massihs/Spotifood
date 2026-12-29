@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
+import { catStyle } from "@/lib/category-tint";
 
 export type NavItem = {
   href: string;
@@ -98,7 +99,7 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
   );
   return (
     <nav aria-label={label} className="space-y-px">
-      {sections(items).map((section) => {
+      {sections(items).map((section, si) => {
         const hasActive = section.items.some(isActive);
         const open = !section.label || hasActive || !collapsed.has(section.key);
         const badge = section.items.reduce((n, i) => n + (i.badge ?? 0), 0);
@@ -111,8 +112,10 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                 onClick={() => !hasActive && toggleCollapsed(section.key)}
                 aria-expanded={open}
                 aria-controls={id}
-                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-1.5 text-start text-[13px] font-semibold text-fg-subtle hover:text-fg-muted"
+                style={catStyle(si)}
+                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-1.5 text-start text-[13px] font-bold text-[color-mix(in_oklab,var(--cat)_75%,var(--fg))]"
               >
+                <span className="size-2 shrink-0 rounded-full bg-(--cat)" aria-hidden="true" />
                 <span className="flex-1">{section.label}</span>
                 {!open && badge ? <Badge n={badge} /> : null}
                 <ChevronDown
@@ -125,7 +128,7 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                 />
               </button>
             ) : null}
-            <div id={id} hidden={!open} className="space-y-px">
+            <div id={id} hidden={!open} className="space-y-px" style={catStyle(si)}>
               {section.items.map((item) => {
                 const active = isActive(item);
                 return (
@@ -136,16 +139,15 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                     className={cn(
                       "group relative flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors",
                       active
-                        ? "bg-[var(--sidebar-active)] font-semibold text-fg shadow-[0_0_0_1px_var(--sidebar-border),0_1px_2px_hsl(var(--shadow-color)/0.06)] before:absolute before:inset-y-2.5 before:start-0 before:w-[3px] before:rounded-full before:bg-accent"
+                        ? "bg-[color-mix(in_oklab,var(--cat)_13%,var(--sidebar-active))] font-semibold text-fg shadow-[0_0_0_1px_color-mix(in_oklab,var(--cat)_30%,transparent)] before:absolute before:inset-y-2.5 before:start-0 before:w-[3px] before:rounded-full before:bg-(--cat)"
                         : "font-medium text-fg-muted hover:bg-sidebar-2 hover:text-fg",
                     )}
                   >
                     <span
                       className={cn(
                         "shrink-0 transition-[color,scale] duration-200 [&_svg]:size-5",
-                        active
-                          ? "text-accent"
-                          : "text-fg-subtle group-hover:scale-110 group-hover:text-accent",
+                        "text-(--cat)",
+                        !active && "opacity-80 group-hover:scale-110 group-hover:opacity-100",
                       )}
                       aria-hidden="true"
                     >
@@ -291,10 +293,13 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
               </button>
             </div>
             <div className="space-y-4">
-              {sections(items).map((section) => (
-                <div key={section.key || "top"}>
+              {sections(items).map((section, si) => (
+                <div key={section.key || "top"} style={catStyle(si)}>
                   {section.label ? (
-                    <p className="mb-2 px-1 text-[13px] font-semibold text-fg-subtle">{section.label}</p>
+                    <p className="mb-2 flex items-center gap-2 px-1 text-[13px] font-bold text-[color-mix(in_oklab,var(--cat)_75%,var(--fg))]">
+                      <span className="size-2 rounded-full bg-(--cat)" aria-hidden="true" />
+                      {section.label}
+                    </p>
                   ) : null}
                   <div className="grid grid-cols-3 gap-2">
                     {section.items.map((item) => {
@@ -307,14 +312,13 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
                           className={cn(
                             "flex flex-col items-center gap-2 rounded-xl border px-2 py-3.5 text-center text-xs font-medium",
                             active
-                              ? "border-accent/40 bg-accent-50 text-fg"
-                              : "border-border bg-surface text-fg-muted",
+                              ? "border-[color-mix(in_oklab,var(--cat)_45%,transparent)] bg-[color-mix(in_oklab,var(--cat)_14%,var(--surface))] text-fg"
+                              : "border-border bg-[color-mix(in_oklab,var(--cat)_5%,var(--surface))] text-fg-muted",
                           )}
                         >
                           <span
                             className={cn(
-                              "relative grid size-8 place-items-center [&_svg]:size-6",
-                              active ? "text-accent" : "text-fg-subtle",
+                              "relative grid size-8 place-items-center text-(--cat) [&_svg]:size-6",
                             )}
                             aria-hidden="true"
                           >

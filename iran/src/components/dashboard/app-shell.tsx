@@ -142,7 +142,7 @@ export async function AppShell({
     <div
       data-brand={brand}
       data-kind={kind}
-      className="min-h-dvh bg-bg lg:grid lg:grid-cols-[280px_1fr] print:block print:bg-white"
+      className="dash-theme min-h-dvh bg-bg lg:grid lg:grid-cols-[280px_1fr] print:block print:bg-white"
     >
       <a
         href="#main"
@@ -152,7 +152,7 @@ export async function AppShell({
       </a>
 
       {/* Desktop sidebar */}
-      <div className="on-dark relative hidden overflow-hidden border-e border-sidebar-border bg-sidebar lg:block print:hidden">
+      <div className="dash-sidebar on-dark relative hidden overflow-hidden border-e border-sidebar-border bg-sidebar lg:block print:hidden">
         <aside className="relative flex flex-col lg:sticky lg:top-0 lg:h-dvh">
           <div className="px-5 pt-5 pb-4">
             <Link href="/dashboard" aria-label="Spotifood" className="inline-flex">

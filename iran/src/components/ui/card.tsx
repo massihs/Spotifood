@@ -24,7 +24,7 @@ export function CardHeader({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-start justify-between gap-4 border-b border-border px-5 py-4">
+    <div className="card-head flex flex-wrap items-start justify-between gap-4 rounded-t-2xl border-b border-border px-5 py-4">
       <div className="min-w-0">
         <h2 className="text-[15px] font-bold text-fg">{title}</h2>
         {description ? <p className="mt-0.5 text-sm text-fg-muted">{description}</p> : null}

@@ -39,6 +39,7 @@ import {
 } from "@/components/ui/form";
 import { SortableList } from "@/components/ui/sortable-list";
 import { CategoryIcon } from "@/components/category-icon";
+import { catStyle } from "@/lib/category-tint";
 import { IconPicker } from "@/components/dashboard/icon-picker";
 import { resolveCategoryIcon } from "@/lib/category-icons";
 import { Toast } from "@/components/ui/toast";
@@ -356,7 +357,7 @@ export function MenuBoard({
             aria-label={t("menu.categories")}
             className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 pb-1 lg:hidden"
           >
-            {categories.map((c) => (
+            {categories.map((c, ci) => (
               <Link
                 key={c.id}
                 href={`${base}?category=${c.id}`}
@@ -366,12 +367,9 @@ export function MenuBoard({
                   setFilter("all");
                 }}
                 aria-current={!wide && selected?.id === c.id ? "true" : undefined}
-                className={cn(
-                  "kashi-btn inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 text-sm font-medium whitespace-nowrap",
-                  !wide && selected?.id === c.id
-                    ? "bg-accent text-accent-fg"
-                    : "bg-surface text-fg-muted shadow-[var(--shadow-soft)]",
-                )}
+                style={catStyle(ci)}
+                data-on={(!wide && selected?.id === c.id) || undefined}
+                className="kashi-btn cat-chip inline-flex shrink-0 items-center gap-1.5 px-3.5 py-2 text-sm font-medium whitespace-nowrap"
               >
                 <CategoryIcon icon={c.icon} templateKey={c.templateKey} className="size-4" />
                 {c.name}
@@ -457,7 +455,10 @@ export function MenuBoard({
                           !c.isActive && "opacity-50",
                         )}
                       >
-                        <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-surface text-accent-text ring-1 ring-border">
+                        <span
+                          style={catStyle(categories.findIndex((x) => x.id === c.id))}
+                          className="grid size-8 shrink-0 place-items-center rounded-lg bg-[color-mix(in_oklab,var(--cat)_14%,var(--surface))] text-(--cat) ring-1 ring-[color-mix(in_oklab,var(--cat)_30%,transparent)]"
+                        >
                           <CategoryIcon icon={c.icon} templateKey={c.templateKey} className="size-4" />
                         </span>
                         <span className="truncate">{c.name}</span>

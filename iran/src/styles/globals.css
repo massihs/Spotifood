@@ -1296,3 +1296,168 @@ dialog[open]::backdrop {
     ),
     var(--surface);
 }
+
+/* ── Coloured categories (till, waiter, menu): each chip in its own colour (`--cat`). ── */
+.cat-chip {
+  background-color: color-mix(in oklab, var(--cat, var(--accent)) 11%, var(--surface));
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--cat, var(--accent)) 30%, transparent);
+  color: var(--fg);
+  transition:
+    background-color 0.15s,
+    box-shadow 0.2s,
+    scale 0.15s;
+}
+.cat-chip svg {
+  color: var(--cat, var(--accent));
+}
+.cat-chip:hover {
+  background-color: color-mix(in oklab, var(--cat, var(--accent)) 20%, var(--surface));
+}
+.cat-chip[data-on] {
+  background-color: var(--cat, var(--accent));
+  color: white;
+  box-shadow: 0 10px 20px -12px var(--cat, var(--accent));
+}
+.cat-chip[data-on] svg {
+  color: inherit;
+}
+.cat-chip:active {
+  scale: 0.97;
+}
+
+/*
+ * ── Dashboard ambiance (app shell, `.dash-theme`) ───────────────────────
+ * Day: the canvas, cards' second layer, borders and sidebar take shades of the brand colour
+ * (orange for Spotifood), with a soft glow at the top of the page.
+ * Night: deep slate blues instead of near-black, each layer a step lighter, warm glows.
+ * The hue follows the venue's brand (`--brand-h`, set on the same element by `data-brand`).
+ */
+.dash-theme {
+  --bg: oklch(0.968 0.018 var(--brand-h));
+  --surface: oklch(0.997 0.004 var(--brand-h));
+  --surface-2: oklch(0.952 0.024 var(--brand-h));
+  --surface-3: oklch(0.915 0.036 var(--brand-h));
+  --border: oklch(0.9 0.028 var(--brand-h));
+  --border-strong: oklch(0.83 0.042 var(--brand-h));
+  --sidebar: oklch(0.948 0.03 var(--brand-h));
+  --sidebar-2: oklch(0.918 0.044 var(--brand-h));
+  --sidebar-3: oklch(0.888 0.056 var(--brand-h));
+  --sidebar-active: oklch(0.995 0.006 var(--brand-h));
+  --sidebar-border: oklch(0.895 0.034 var(--brand-h));
+  --shadow-color: 30 60% 30%;
+  background-image:
+    radial-gradient(
+      55rem 28rem at 85% -6rem,
+      color-mix(in oklab, var(--accent) 13%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 26rem at 10% 105%,
+      color-mix(in oklab, var(--tone-amber) 12%, transparent),
+      transparent 70%
+    );
+  background-attachment: fixed;
+}
+.dash-sidebar {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--accent) 12%, transparent),
+    transparent 30%,
+    transparent 70%,
+    color-mix(in oklab, var(--tone-amber) 10%, transparent)
+  );
+}
+/* Card titles get a faint wash of the brand colour. */
+.dash-theme .card-head {
+  background-image: linear-gradient(
+    to left,
+    color-mix(in oklab, var(--accent) 7%, transparent),
+    transparent 75%
+  );
+}
+[dir="ltr"] .dash-theme .card-head {
+  background-image: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--accent) 7%, transparent),
+    transparent 75%
+  );
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dash-theme {
+    --bg: oklch(0.235 0.026 264);
+    --surface: oklch(0.275 0.03 264);
+    --surface-2: oklch(0.31 0.033 264);
+    --surface-3: oklch(0.35 0.036 264);
+    --border: oklch(0.35 0.032 264);
+    --border-strong: oklch(0.43 0.036 264);
+    --fg-muted: oklch(0.8 0.016 264);
+    --fg-subtle: oklch(0.68 0.02 264);
+    --ink-fg: oklch(0.235 0.026 264);
+    --sidebar: oklch(0.205 0.032 268);
+    --sidebar-2: oklch(0.27 0.036 268);
+    --sidebar-3: oklch(0.31 0.04 268);
+    --sidebar-active: oklch(0.3 0.04 268);
+    --sidebar-muted: oklch(0.77 0.016 268);
+    --sidebar-border: oklch(0.3 0.034 268);
+    --shadow-color: 250 50% 6%;
+    background-image:
+      radial-gradient(
+        55rem 28rem at 85% -6rem,
+        color-mix(in oklab, var(--accent) 16%, transparent),
+        transparent 70%
+      ),
+      radial-gradient(
+        45rem 30rem at 5% 105%,
+        color-mix(in oklab, var(--tone-violet) 26%, transparent),
+        transparent 70%
+      );
+  }
+  :root:not([data-theme="light"]) .dash-sidebar {
+    background-image: linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--tone-violet) 22%, transparent),
+      transparent 40%,
+      transparent 65%,
+      color-mix(in oklab, var(--accent) 12%, transparent)
+    );
+  }
+}
+:root[data-theme="dark"] .dash-theme {
+  --bg: oklch(0.235 0.026 264);
+  --surface: oklch(0.275 0.03 264);
+  --surface-2: oklch(0.31 0.033 264);
+  --surface-3: oklch(0.35 0.036 264);
+  --border: oklch(0.35 0.032 264);
+  --border-strong: oklch(0.43 0.036 264);
+  --fg-muted: oklch(0.8 0.016 264);
+  --fg-subtle: oklch(0.68 0.02 264);
+  --ink-fg: oklch(0.235 0.026 264);
+  --sidebar: oklch(0.205 0.032 268);
+  --sidebar-2: oklch(0.27 0.036 268);
+  --sidebar-3: oklch(0.31 0.04 268);
+  --sidebar-active: oklch(0.3 0.04 268);
+  --sidebar-muted: oklch(0.77 0.016 268);
+  --sidebar-border: oklch(0.3 0.034 268);
+  --shadow-color: 250 50% 6%;
+  background-image:
+    radial-gradient(
+      55rem 28rem at 85% -6rem,
+      color-mix(in oklab, var(--accent) 16%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      45rem 30rem at 5% 105%,
+      color-mix(in oklab, var(--tone-violet) 26%, transparent),
+      transparent 70%
+    );
+}
+:root[data-theme="dark"] .dash-sidebar {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--tone-violet) 22%, transparent),
+    transparent 40%,
+    transparent 65%,
+    color-mix(in oklab, var(--accent) 12%, transparent)
+  );
+}

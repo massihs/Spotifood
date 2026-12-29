@@ -30,6 +30,7 @@ import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import { usePref, writePref } from "@/components/ui/use-pref";
 import { CategoryIcon } from "@/components/category-icon";
+import { catStyle } from "@/lib/category-tint";
 import { useMoney } from "@/components/ui/use-money";
 import { cn } from "@/lib/cn";
 import { couponDiscount } from "@/lib/coupon";
@@ -766,22 +767,20 @@ export function PosTerminal({
           <button
             type="button"
             onClick={() => setCategory("all")}
-            className={cn(
-              "kashi-btn shrink-0 px-4 py-2.5 text-base font-bold",
-              category === "all" ? "bg-accent text-accent-fg" : "bg-surface ring-1 ring-border",
-            )}
+            className={cn("kashi-btn cat-chip shrink-0 px-4 py-2.5 text-base font-bold")}
+            style={catStyle(0)}
+            data-on={category === "all" || undefined}
           >
             {t("all")}
           </button>
-          {menu.categories.map((c) => (
+          {menu.categories.map((c, ci) => (
             <button
               key={c.id}
               type="button"
               onClick={() => setCategory(c.id)}
-              className={cn(
-                "kashi-btn inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-base font-bold whitespace-nowrap",
-                category === c.id ? "bg-accent text-accent-fg" : "bg-surface ring-1 ring-border",
-              )}
+              style={catStyle(ci + 1)}
+              data-on={category === c.id || undefined}
+              className="kashi-btn cat-chip inline-flex shrink-0 items-center gap-2 px-4 py-2.5 text-base font-bold whitespace-nowrap"
             >
               <CategoryIcon icon={c.icon} className="size-4" />
               {c.name}
