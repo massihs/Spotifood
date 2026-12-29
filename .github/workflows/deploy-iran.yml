@@ -16,7 +16,7 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     environment: iran-production
     defaults:
       run:
@@ -58,13 +58,13 @@ jobs:
           du -sh next-build dist
       - name: Deploy to Liara
         # Streams the (short) Liara build. The CLI may keep waiting once the release is live:
-        # stop after 25 min and judge the deploy by the build result it printed.
+        # stop after 50 min (uploads from GitHub to Liara are sometimes very slow) and judge the deploy by the build result it printed.
         run: |
           set +e
           # Written to a file, not a pipe: a lingering CLI child would keep a pipe open forever.
           # Liara's API is sometimes unreachable from abroad for a while: retry those attempts.
           for attempt in 1 2 3 4 5; do
-            timeout -k 20 1500 npx --yes @liara/cli@9 deploy --api-token "$LIARA_API_TOKEN" \
+            timeout -k 20 3000 npx --yes @liara/cli@9 deploy --api-token "$LIARA_API_TOKEN" \
               --liara-json liara.prebuilt.json --no-app-logs --debug > deploy.log 2>&1
             cat deploy.log
             grep -q "Timeout awaiting 'request'" deploy.log || break
