@@ -3320,7 +3320,8 @@
     "channel": {
       "qr": "QR order",
       "pos_takeaway": "Till • takeaway",
-      "pos_table": "Till • table"
+      "pos_table": "Till • table",
+      "delivery": "Delivery"
     },
     "providers": {
       "cash": "Cash",
@@ -3565,7 +3566,8 @@
         "security": "Security",
         "settings": "Settings"
       }
-    }
+    },
+    "avgPerDay": "Daily average"
   },
   "branches": {
     "title": "Branches",

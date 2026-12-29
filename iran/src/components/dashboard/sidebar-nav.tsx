@@ -136,14 +136,16 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                     className={cn(
                       "group relative flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors",
                       active
-                        ? "bg-[var(--sidebar-active)] font-semibold text-fg shadow-[0_0_0_1px_var(--sidebar-border),0_1px_2px_hsl(var(--shadow-color)/0.06)]"
+                        ? "bg-[var(--sidebar-active)] font-semibold text-fg shadow-[0_0_0_1px_var(--sidebar-border),0_1px_2px_hsl(var(--shadow-color)/0.06)] before:absolute before:inset-y-2.5 before:start-0 before:w-[3px] before:rounded-full before:bg-accent"
                         : "font-medium text-fg-muted hover:bg-sidebar-2 hover:text-fg",
                     )}
                   >
                     <span
                       className={cn(
-                        "shrink-0 transition-colors [&_svg]:size-5",
-                        active ? "text-accent" : "text-fg-subtle group-hover:text-fg-muted",
+                        "shrink-0 transition-[color,scale] duration-200 [&_svg]:size-5",
+                        active
+                          ? "text-accent"
+                          : "text-fg-subtle group-hover:scale-110 group-hover:text-accent",
                       )}
                       aria-hidden="true"
                     >
@@ -233,8 +235,8 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
               >
                 <span
                   className={cn(
-                    "relative grid h-7 w-12 place-items-center transition-colors [&_svg]:size-6",
-                    active && "text-accent",
+                    "relative grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 [&_svg]:size-6",
+                    active && "bg-accent-soft text-accent",
                   )}
                   aria-hidden="true"
                 >
@@ -256,8 +258,8 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
           >
             <span
               className={cn(
-                "grid h-7 w-12 place-items-center [&_svg]:size-6",
-                (open || moreActive) && "text-accent",
+                "grid h-7 w-12 place-items-center rounded-full transition-colors duration-200 [&_svg]:size-6",
+                (open || moreActive) && "bg-accent-soft text-accent",
               )}
               aria-hidden="true"
             >

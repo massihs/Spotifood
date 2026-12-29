@@ -3328,7 +3328,8 @@
     "channel": {
       "qr": "Commande QR",
       "pos_takeaway": "Caisse • à emporter",
-      "pos_table": "Caisse • sur table"
+      "pos_table": "Caisse • sur table",
+      "delivery": "Livraison"
     },
     "providers": {
       "cash": "Espèces",
@@ -3573,7 +3574,8 @@
         "security": "Sécurité",
         "settings": "Réglages"
       }
-    }
+    },
+    "avgPerDay": "Moyenne par jour"
   },
   "branches": {
     "title": "Succursales",

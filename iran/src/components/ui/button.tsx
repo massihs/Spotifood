@@ -5,8 +5,8 @@ export type ButtonVariant = "primary" | "accent" | "secondary" | "outline" | "gh
 export type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-accent text-accent-fg hover:bg-accent-hover",
-  accent: "bg-accent text-accent-fg hover:bg-accent-hover",
+  primary: "bg-accent text-accent-fg hover:bg-accent-hover hover:shadow-[0_10px_22px_-12px_var(--accent)]",
+  accent: "bg-accent text-accent-fg hover:bg-accent-hover hover:shadow-[0_10px_22px_-12px_var(--accent)]",
   secondary: "kashi-frame text-fg shadow-[var(--shadow-soft)]",
   outline: "kashi-frame text-fg",
   ghost: "text-fg-muted hover:text-fg hover:bg-surface-2",
@@ -27,7 +27,8 @@ export function buttonClasses(
 ) {
   return cn(
     "inline-flex items-center justify-center font-semibold whitespace-nowrap select-none",
-    "transition-[background-color,border-color,opacity] active:opacity-90",
+    // A light press under the finger or the mouse: the till is used all evening.
+    "transition-[background-color,border-color,opacity,box-shadow,scale] duration-150 active:scale-[0.97] active:opacity-90 motion-reduce:active:scale-100",
     "disabled:pointer-events-none disabled:opacity-40",
     variants[variant],
     sizes[size],

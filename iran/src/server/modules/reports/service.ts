@@ -151,11 +151,7 @@ export async function salesReport(db: DbOrTx, ctx: RestaurantContext, r: Range) 
     },
     daily,
     hourly,
-    channels: channels.map((c) => ({
-      key: c.pos ? (c.channel === "takeaway" ? "pos_takeaway" : "pos_table") : "qr",
-      orders: c.orders,
-      totalCents: c.totalCents,
-    })),
+    channels: mergeChannels(channels),
     methods,
     products,
     categories: [...byCategory.values()].sort((a, b) => b.revenueCents - a.revenueCents),
@@ -352,4 +348,31 @@ export async function listSecurityEvents(db: DbOrTx, ctx: RestaurantContext, r: 
     .limit(500);
   // POS sales only matter here when a discount was given.
   return rows.filter((e) => e.action !== "order.pos_created" || Number(e.metadata.discountCents ?? 0) > 0);
+}
+
+type ChannelKey = "qr" | "pos_table" | "pos_takeaway" | "delivery";
+
+/**
+ * Sales by channel, one row per label: guest QR orders, till orders at a table, till takeaway and
+ * deliveries. The query groups by (channel, from the till) so several groups share a label.
+ */
+export function mergeChannels(
+  rows: { channel: "dine_in" | "takeaway" | "delivery"; pos: boolean; orders: number; totalCents: number }[],
+) {
+  const by = new Map<ChannelKey, { key: ChannelKey; orders: number; totalCents: number }>();
+  for (const c of rows) {
+    const key: ChannelKey =
+      c.channel === "delivery"
+        ? "delivery"
+        : !c.pos
+          ? "qr"
+          : c.channel === "takeaway"
+            ? "pos_takeaway"
+            : "pos_table";
+    const row = by.get(key) ?? { key, orders: 0, totalCents: 0 };
+    row.orders += Number(c.orders);
+    row.totalCents += Number(c.totalCents);
+    by.set(key, row);
+  }
+  return [...by.values()].sort((a, b) => b.totalCents - a.totalCents);
 }

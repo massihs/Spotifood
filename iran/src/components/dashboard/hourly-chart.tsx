@@ -1,8 +1,9 @@
 import { cn } from "@/lib/cn";
+import { ChartTip, tipEdge } from "@/components/ui/chart-tip";
 
 /**
  * Sales per hour: today in the brand colour, the same weekday last week as a grey shadow behind
- * (what usually comes next). Server-rendered bars, a native tooltip per hour.
+ * (what usually comes next). Server-rendered bars, a bubble per hour under the mouse.
  */
 export function HourlyChart({
   today,
@@ -45,7 +46,7 @@ export function HourlyChart({
     <figure>
       <figcaption className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-fg-muted">
         <span className="inline-flex items-center gap-1.5">
-          <span className="size-2.5 rounded-sm bg-accent" aria-hidden="true" />
+          <span className="chart-bar size-2.5 rounded-sm" aria-hidden="true" />
           {todayLabel}
         </span>
         <span className="inline-flex items-center gap-1.5">
@@ -59,7 +60,7 @@ export function HourlyChart({
         </p>
       ) : null}
       <div
-        className={cn("mt-3 flex h-32 items-end gap-1 sm:h-40 sm:gap-1.5", empty && "hidden")}
+        className={cn("chart-grid mt-3 flex h-32 items-end gap-1 sm:h-40 sm:gap-1.5", empty && "hidden")}
         role="img"
         aria-label={summary}
       >
@@ -69,9 +70,20 @@ export function HourlyChart({
           return (
             <div
               key={h}
-              className="group relative flex h-full flex-1 flex-col items-center justify-end"
-              title={`${hourLabel(h)}:00 • ${todayLabel}: ${money(today[h] ?? 0)} • ${lastWeekLabel}: ${money(lastWeek[h] ?? 0)}`}
+              tabIndex={0}
+              className="group relative flex h-full flex-1 flex-col items-center justify-end outline-none"
             >
+              <ChartTip edge={tipEdge(i, hours.length)}>
+                <span className="block font-bold tabular-nums">{hourLabel(h)}:00</span>
+                <span className="flex items-center gap-1.5">
+                  <span className="chart-bar size-2 rounded-sm" aria-hidden="true" />
+                  {todayLabel}: <b className="tabular-nums">{past ? money(today[h] ?? 0) : "—"}</b>
+                </span>
+                <span className="flex items-center gap-1.5 text-bg/70">
+                  <span className="size-2 rounded-sm bg-bg/40" aria-hidden="true" />
+                  {lastWeekLabel}: <span className="tabular-nums">{money(lastWeek[h] ?? 0)}</span>
+                </span>
+              </ChartTip>
               <div className="relative flex h-full w-full items-end justify-center">
                 <div
                   className="absolute inset-x-0 bottom-0 rounded-t-[4px] bg-fg/7 transition-colors group-hover:bg-fg/12"
@@ -81,7 +93,7 @@ export function HourlyChart({
                   <div
                     className={cn(
                       "relative w-[62%] origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-t-[4px]",
-                      now ? "bg-accent-700" : "bg-accent group-hover:bg-accent-600",
+                      now ? "chart-bar chart-bar-hot" : "chart-bar",
                     )}
                     style={{
                       height: `${Math.max((today[h] ?? 0) > 0 ? 3 : 0, ((today[h] ?? 0) / max) * 100)}%`,

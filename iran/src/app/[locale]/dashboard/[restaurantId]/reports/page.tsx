@@ -28,7 +28,7 @@ import {
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { CustomPeriod, DeleteExpense, NewExpenseButton } from "@/components/reports/reports-ui";
-import { Bars, DailyChart, Kpi, Row } from "@/components/reports/report-parts";
+import { Bars, DailyChart, fillDays, Kpi, Row } from "@/components/reports/report-parts";
 import { Card } from "@/components/ui/card";
 import { Link } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
@@ -248,10 +248,20 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
                   hint={t("marginPct", { pct: Math.round(pnl.marginPct * 10) / 10 })}
                 />
               </div>
-              <div className="grid gap-4 lg:grid-cols-[3fr_2fr]">
+              <div className="grid gap-4 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
                 <Card className="p-4">
                   <p className="mb-3 font-semibold">{t("dailySales")}</p>
-                  <DailyChart rows={sales.daily} money={money} day={day} />
+                  <DailyChart
+                    rows={fillDays(sales.daily, period.first, period.days, (d) => ({
+                      day: d,
+                      orders: 0,
+                      totalCents: 0,
+                    }))}
+                    money={money}
+                    day={day}
+                    orders={(count) => t("ordersN", { count: n(count) })}
+                    average={t("avgPerDay")}
+                  />
                 </Card>
                 <Card>
                   <p className="border-b border-border px-4 py-3 font-semibold">{t("pnl")}</p>

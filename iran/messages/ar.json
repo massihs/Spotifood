@@ -3320,7 +3320,8 @@
     "channel": {
       "qr": "طلب QR",
       "pos_takeaway": "الصندوق • سفري",
-      "pos_table": "الصندوق • طاولة"
+      "pos_table": "الصندوق • طاولة",
+      "delivery": "توصيل"
     },
     "providers": {
       "cash": "نقداً",
@@ -3565,7 +3566,8 @@
         "security": "الأمان",
         "settings": "الإعدادات"
       }
-    }
+    },
+    "avgPerDay": "المتوسط اليومي"
   },
   "branches": {
     "title": "الفروع",

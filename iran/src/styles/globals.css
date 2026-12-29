@@ -1224,3 +1224,75 @@ dialog[open]::backdrop {
 .link-grow:hover {
   background-size: 100% 1.5px;
 }
+
+/* ── Charts (dashboard and reports) ───────────────────────────────── */
+/* Bars in a gradient of the brand colour; the highlighted one (today, best day, peak hour) deeper. */
+.chart-bar {
+  background: linear-gradient(to top, var(--accent), color-mix(in oklab, var(--accent) 62%, white));
+  transition:
+    filter 0.2s,
+    transform 0.2s;
+}
+.chart-bar-hot {
+  background: linear-gradient(to top, var(--accent-700), var(--accent));
+}
+.group:hover > .chart-bar,
+.group:hover .chart-bar {
+  filter: brightness(1.08) saturate(1.1);
+}
+/* Horizontal bars, one colour per row. */
+.chart-hbar {
+  background: linear-gradient(
+    to right,
+    color-mix(in oklab, var(--bar, var(--accent)) 70%, white),
+    var(--bar, var(--accent))
+  );
+  transform-origin: left;
+  animation: bar-grow-x 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+[dir="rtl"] .chart-hbar {
+  background: linear-gradient(
+    to left,
+    color-mix(in oklab, var(--bar, var(--accent)) 70%, white),
+    var(--bar, var(--accent))
+  );
+  transform-origin: right;
+}
+@keyframes bar-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+/* Faint horizontal guide lines behind column charts (25 / 50 / 75 / 100 %). */
+.chart-grid {
+  background-image: linear-gradient(to top, var(--border) 1px, transparent 1px);
+  background-size: 100% 25%;
+  background-position: bottom;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chart-hbar {
+    animation: none;
+  }
+}
+
+/* The dashboard's "today" card: a faint warm light behind the day's revenue. */
+.dash-glow {
+  background:
+    radial-gradient(70% 90% at 0% 0%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(
+      50% 70% at 100% 100%,
+      color-mix(in oklab, var(--color-tone-amber) 7%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+}
+[dir="rtl"] .dash-glow {
+  background:
+    radial-gradient(70% 90% at 100% 0%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%),
+    radial-gradient(
+      50% 70% at 0% 100%,
+      color-mix(in oklab, var(--color-tone-amber) 7%, transparent),
+      transparent 70%
+    ),
+    var(--surface);
+}

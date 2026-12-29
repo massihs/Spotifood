@@ -1,3 +1,6 @@
+import { cn } from "@/lib/cn";
+import { ChartTip, tipEdge } from "@/components/ui/chart-tip";
+
 /** A small column chart of daily values (last N days), labels every few days. */
 export function DayBars({
   data,
@@ -13,19 +16,20 @@ export function DayBars({
   return (
     <div>
       <div
-        className="flex h-40 items-end gap-1"
+        className="chart-grid flex h-40 items-end gap-1"
         role="img"
         aria-label={data.map((d) => `${d.day}: ${label(d.value)}`).join(", ")}
       >
-        {data.map((d) => (
-          <div key={d.day} className="group relative flex h-full flex-1 items-end">
+        {data.map((d, i) => (
+          <div key={d.day} tabIndex={0} className="group relative flex h-full flex-1 items-end outline-none">
             <div
-              className="w-full rounded-t-md bg-accent/80 transition-colors group-hover:bg-accent"
-              style={{ height: `${Math.max(2, (d.value / max) * 100)}%` }}
+              className={cn("w-full rounded-t-md", d.value ? "chart-bar" : "bg-fg/10")}
+              style={{ height: d.value ? `${Math.max(2, (d.value / max) * 100)}%` : "2px" }}
             />
-            <span className="pointer-events-none absolute start-1/2 -top-7 z-10 hidden -translate-x-1/2 rounded-md bg-fg px-2 py-0.5 text-xs whitespace-nowrap text-bg group-hover:block">
-              {label(d.value)}
-            </span>
+            <ChartTip edge={tipEdge(i, data.length)}>
+              <span className="block text-bg/70">{fmt.format(new Date(d.day))}</span>
+              <span className="block font-bold tabular-nums">{label(d.value)}</span>
+            </ChartTip>
           </div>
         ))}
       </div>

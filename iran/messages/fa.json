@@ -3320,7 +3320,8 @@
     "channel": {
       "qr": "سفارش QR",
       "pos_takeaway": "صندوق، بیرون‌بر",
-      "pos_table": "صندوق، سر میز"
+      "pos_table": "صندوق، سر میز",
+      "delivery": "ارسال با پیک"
     },
     "providers": {
       "cash": "نقدی",
@@ -3565,7 +3566,8 @@
         "security": "امنیت",
         "settings": "تنظیمات"
       }
-    }
+    },
+    "avgPerDay": "میانگین روزانه"
   },
   "branches": {
     "title": "شعبه‌ها",

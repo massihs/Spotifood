@@ -90,12 +90,12 @@ export function CommandPalette({ entries }: { entries: SearchEntry[] }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label={t("search")}
-        className="flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-fg-subtle transition-colors hover:text-fg max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:hover:bg-surface-2 sm:w-56 sm:border sm:border-border sm:bg-surface sm:hover:border-border-strong lg:w-72"
+        className="flex h-9 items-center gap-2 rounded-lg px-3 text-sm text-fg-subtle transition-colors hover:text-fg max-sm:w-9 max-sm:justify-center max-sm:px-0 max-sm:hover:bg-surface-2 sm:w-56 sm:border sm:border-border sm:bg-surface sm:hover:border-border-strong lg:w-44 xl:w-72"
       >
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate text-start max-sm:hidden">{t("searchPlaceholder")}</span>
         <kbd
-          className="rounded-md bg-surface px-1.5 py-0.5 font-sans text-[11px] text-fg-subtle ring-1 ring-border max-lg:hidden"
+          className="rounded-md bg-surface px-1.5 py-0.5 font-sans text-[11px] text-fg-subtle ring-1 ring-border max-xl:hidden"
           dir="ltr"
         >
           Ctrl K

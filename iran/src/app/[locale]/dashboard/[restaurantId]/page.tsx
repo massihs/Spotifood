@@ -32,6 +32,7 @@ import { PageHeader } from "@/components/dashboard/app-shell";
 import { hotelToday } from "@/server/modules/hotel/requests";
 import { HotelOverview } from "@/components/hotel/hotel-overview";
 import { HourlyChart } from "@/components/dashboard/hourly-chart";
+import { ChartTip, tipEdge } from "@/components/ui/chart-tip";
 import { KpiCard } from "@/components/dashboard/kpi-card";
 import { OnlinePause } from "@/components/dashboard/online-pause";
 import { QuickAvailability } from "@/components/dashboard/quick-availability";
@@ -397,7 +398,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
           </div>
         ) : (
           /* Today: revenue, its trend at this time of day, and the day's rhythm hour by hour */
-          <Card className="p-5 sm:p-6 lg:col-span-2">
+          <Card className="dash-glow p-5 sm:p-6 lg:col-span-2">
             <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-4">
               <div className="min-w-0">
                 <p className="text-sm font-medium text-fg-muted">{t("revenueToday")}</p>
@@ -534,7 +535,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     key={key}
                     href={`${base}/orders?view=${view}`}
                     className={cn(
-                      "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-4 text-center transition-opacity hover:opacity-80",
+                      "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-4 text-center transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-16px_rgb(0_0_0/0.35)]",
                       n ? tone : "bg-surface-2 text-fg-muted",
                     )}
                   >
@@ -558,13 +559,21 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
               {days.map((d, i) => (
                 <div
                   key={d.key}
-                  className="group flex h-36 flex-1 flex-col items-center justify-end gap-1.5"
-                  title={money(d.cents)}
+                  tabIndex={0}
+                  className="group relative flex h-36 flex-1 flex-col items-center justify-end gap-1.5 outline-none"
                 >
+                  <ChartTip edge={tipEdge(i, days.length)}>
+                    <span className="block text-bg/70">{d.label}</span>
+                    <span className="block text-sm font-bold tabular-nums">{money(d.cents)}</span>
+                  </ChartTip>
                   <div
                     className={cn(
-                      "w-full origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-t-[5px] rounded-b-[2px]",
-                      i === 6 ? "bg-accent" : "bg-fg/10 group-hover:bg-fg/16",
+                      "w-full origin-bottom animate-[bar-grow_0.6s_cubic-bezier(0.2,0.7,0.2,1)_both] rounded-t-[5px] rounded-b-[2px] transition-colors",
+                      i === 6
+                        ? "chart-bar chart-bar-hot"
+                        : d.cents
+                          ? "chart-bar opacity-45 group-hover:opacity-80"
+                          : "bg-fg/10",
                     )}
                     style={{
                       height: `${Math.max(4, (d.cents / max) * 100)}%`,

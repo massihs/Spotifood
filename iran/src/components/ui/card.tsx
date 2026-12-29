@@ -1,6 +1,6 @@
 import { cn } from "@/lib/cn";
 import { Amount } from "./amount";
-import type { HTMLAttributes, ReactNode } from "react";
+import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 
 export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
@@ -34,7 +34,7 @@ export function CardHeader({
   );
 }
 
-/** The tile palette's names, still accepted by StatCard's `tone` (they render as the default card). */
+/** The tile palette's names, accepted by StatCard's `tone`: they colour the card's icon tile. */
 export type Tone =
   "violet" | "sky" | "amber" | "rose" | "teal" | "orange" | "emerald" | "fuchsia" | "indigo" | "lime";
 
@@ -54,19 +54,26 @@ export function StatCard({
   tone?: "default" | "ink" | "accent" | "gradient" | Tone;
 }) {
   const solid = tone === "ink" || tone === "accent" || tone === "gradient";
+  // Palette tones colour the icon tile; the default card uses the brand colour.
+  const tint = solid || tone === "default" ? "var(--accent)" : `var(--color-tone-${tone})`;
   return (
     <Card
+      style={{ "--tint": tint } as CSSProperties}
       className={cn(
         "p-5",
         tone === "ink" && "border-transparent bg-ink text-ink-fg shadow-none",
-        (tone === "accent" || tone === "gradient") &&
-          "border-transparent bg-accent text-accent-fg shadow-none",
+        tone === "accent" && "border-transparent bg-accent text-accent-fg shadow-none",
+        tone === "gradient" &&
+          "border-transparent bg-[linear-gradient(135deg,var(--accent),color-mix(in_oklab,var(--accent)_55%,var(--color-tone-rose)))] text-accent-fg shadow-[0_18px_36px_-22px_var(--accent)]",
       )}
     >
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2.5">
         {icon ? (
           <span
-            className={cn("shrink-0 [&_svg]:size-[18px]", solid ? "opacity-75" : "text-fg-subtle")}
+            className={cn(
+              "grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-[18px]",
+              solid ? "bg-white/15" : "bg-[color-mix(in_oklab,var(--tint)_13%,transparent)] text-(--tint)",
+            )}
             aria-hidden="true"
           >
             {icon}
