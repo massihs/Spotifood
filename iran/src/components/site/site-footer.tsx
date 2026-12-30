@@ -1,4 +1,7 @@
+import type { CSSProperties } from "react";
 import { getTranslations } from "next-intl/server";
+import { ArrowLeft, CircleUser, Heart, Layers, Store } from "@/components/icons";
+import { buttonClasses } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/ui/logo";
 import { Shapes3D } from "@/components/site/shapes-3d";
@@ -17,6 +20,8 @@ export async function SiteFooter() {
   const columns = [
     {
       title: t("footer.product"),
+      Icon: Layers,
+      tint: "var(--color-accent)",
       links: [
         { href: "/#features", label: t("nav.features") },
         { href: "/pricing", label: t("nav.pricing") },
@@ -26,6 +31,8 @@ export async function SiteFooter() {
     },
     {
       title: t("footer.explore"),
+      Icon: Store,
+      tint: "var(--color-tone-teal)",
       links: [
         { href: "/restaurants", label: t("nav.restaurants") },
         { href: "/help", label: t("nav.help") },
@@ -36,6 +43,8 @@ export async function SiteFooter() {
     },
     {
       title: t("footer.account"),
+      Icon: CircleUser,
+      tint: "var(--color-tone-violet)",
       links: [
         { href: "/login", label: t("footer.login") },
         { href: "/signup", label: t("footer.signup") },
@@ -44,24 +53,30 @@ export async function SiteFooter() {
     },
   ];
   return (
-    <footer className="relative isolate overflow-hidden border-t border-border bg-surface">
+    <footer className="site-footer relative isolate overflow-hidden font-display">
       <Shapes3D set="footer" />
-      <div
-        aria-hidden="true"
-        className="home-bar absolute inset-x-0 top-0 h-[3px] [--tint:var(--color-accent)]"
-      />
-      <div className="mx-auto grid max-w-6xl grid-cols-3 gap-x-6 gap-y-8 px-4 py-10 sm:px-6 sm:py-12 md:grid-cols-[1.4fr_repeat(3,minmax(0,1fr))] md:gap-10">
-        <div className="col-span-3 max-w-xs md:col-span-1">
-          <Logo />
-          <p className="mt-4 text-sm leading-6 text-fg-muted">{t("footer.tagline")}</p>
+      <div className="mx-auto grid max-w-6xl grid-cols-3 gap-x-4 gap-y-10 px-4 pt-14 pb-12 sm:gap-x-6 sm:px-6 md:grid-cols-[1.5fr_repeat(3,minmax(0,1fr))] md:gap-10">
+        <div className="col-span-3 max-w-sm md:col-span-1">
+          <Logo className="[&>span]:text-[22px] [&>svg]:size-9" />
+          <p className="mt-4 text-base leading-8 text-fg-muted">{t("footer.tagline")}</p>
+          <Link href="/signup" className={buttonClasses("accent", "md", "btn-3d mt-6 gap-2 px-5 font-bold")}>
+            {t("ctaPrimary")}
+            <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
+          </Link>
         </div>
-        {columns.map((c) => (
-          <nav key={c.title} aria-label={c.title}>
-            <p className="text-[15px] font-bold">{c.title}</p>
-            <ul className="mt-3 space-y-2.5 text-[15px] text-fg-muted">
-              {c.links.map((l) => (
+        {columns.map(({ title, Icon, tint, links }) => (
+          <nav key={title} aria-label={title} style={{ "--tint": tint } as CSSProperties}>
+            <p className="flex flex-col items-start gap-2 text-[15px] font-extrabold whitespace-nowrap sm:flex-row sm:items-center sm:gap-2.5 sm:text-[17px]">
+              <span className="icon-3d grid size-8 shrink-0 place-items-center rounded-xl sm:size-9">
+                <Icon className="size-[18px]" weight="fill" aria-hidden="true" />
+              </span>
+              {title}
+            </p>
+            <ul className="mt-5 space-y-3 text-[15px] text-fg-muted sm:text-base">
+              {links.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="link-grow pb-0.5 transition-colors hover:text-accent-text">
+                  <Link href={l.href} className="ft-link group inline-flex items-center gap-2 sm:gap-2.5">
+                    <span aria-hidden="true" className="ft-dot size-1.5 rounded-full" />
                     {l.label}
                   </Link>
                 </li>
@@ -70,9 +85,12 @@ export async function SiteFooter() {
           </nav>
         ))}
       </div>
-      <div className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-sm text-fg-muted sm:px-6">
-          <p>{t("footer.rights")}</p>
+      <div className="ft-bottom">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-5 text-[15px] sm:px-6">
+          <p className="flex items-center gap-2">
+            <Heart className="size-4 text-(--color-tone-rose)" weight="fill" aria-hidden="true" />
+            {t("footer.rights")}
+          </p>
           {edition.edition === "iran" ? (
             <a referrerPolicy="origin" target="_blank" href={ENAMAD.href} className="shrink-0">
               <img
@@ -88,7 +106,7 @@ export async function SiteFooter() {
               />
             </a>
           ) : null}
-          <LanguageSwitcher />
+          <LanguageSwitcher className="hdr-chip h-10 px-3 font-semibold [--tint:var(--color-tone-teal)]" />
         </div>
       </div>
     </footer>

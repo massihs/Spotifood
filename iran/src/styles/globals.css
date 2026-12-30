@@ -1787,3 +1787,65 @@ html:has(.site-page) {
     --hl: 0.12;
   }
 }
+
+/* ── Public site footer: warm wash, tilework line, coloured columns, slate bottom band ── */
+.site-footer {
+  background:
+    radial-gradient(
+      50rem 22rem at 100% 0%,
+      color-mix(in oklab, var(--color-accent) 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40rem 22rem at 0% 100%,
+      color-mix(in oklab, var(--color-tone-violet) 10%, transparent),
+      transparent 70%
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklab, var(--color-accent) 4%, var(--surface)),
+      color-mix(in oklab, var(--color-accent) 9%, var(--bg))
+    );
+}
+.site-footer::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-tone-amber),
+    var(--color-accent) 30%,
+    var(--color-tone-rose) 55%,
+    var(--color-tone-violet) 80%,
+    var(--color-tone-teal)
+  );
+}
+.ft-link {
+  transition:
+    color 0.2s,
+    translate 0.2s;
+}
+.ft-link:hover {
+  color: color-mix(in oklab, var(--tint) 80%, var(--color-fg));
+  translate: -4px 0;
+}
+[dir="ltr"] .ft-link:hover {
+  translate: 4px 0;
+}
+.ft-dot {
+  background: color-mix(in oklab, var(--tint) 55%, transparent);
+  transition:
+    background-color 0.2s,
+    scale 0.2s;
+}
+.ft-link:hover .ft-dot {
+  background: var(--tint);
+  scale: 1.6;
+}
+.ft-bottom {
+  color: rgb(255 255 255 / 0.82);
+  background: linear-gradient(90deg, #1b2133, #232a3f 50%, #2a2238);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
