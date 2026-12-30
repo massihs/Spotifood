@@ -22,6 +22,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Tilt3D } from "@/components/site/tilt-3d";
 import { Shapes3D } from "@/components/site/shapes-3d";
+import { HomeEffects } from "@/components/site/home-effects";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -98,6 +99,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         <SiteJsonLd locale={locale} description={t("metaDescription")} />
       </Suspense>
       <SiteHeader home />
+      <HomeEffects />
 
       <main>
         {/* ── Opening: warm, appetising, real (the guest menu and real dishes) ── */}
