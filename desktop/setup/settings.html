@@ -37,6 +37,17 @@
   .check { display: flex; align-items: center; justify-content: space-between; gap: 16px; font-weight: 700; cursor: pointer; }
   .zoom { font-variant-numeric: tabular-nums; min-width: 60px; text-align: center; font-weight: 900; }
   .ok { color: var(--success); font-weight: 800; display: inline-flex; align-items: center; gap: 6px; }
+  /* 1.4: each section its own colour, icons in raised tiles, hero in slate blue. */
+  .hero { background: linear-gradient(150deg, var(--slate-3), var(--slate) 60%, #141826); box-shadow: 0 5px 0 #0e1220, var(--shadow-lg); }
+  .hero .mark { transform: perspective(400px) rotateX(10deg); box-shadow: 0 5px 0 #0e1220, 0 16px 24px -12px rgb(240 106 12 / 0.7); }
+  .hero h1 { font-size: 24px; }
+  .hero .btn { background: rgb(255 255 255 / 0.12) !important; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.15), 0 3px 0 rgb(0 0 0 / 0.35) !important; color: #fff; }
+  .si { color: #fff; background: linear-gradient(150deg, color-mix(in oklab, var(--tile) 55%, white), var(--tile) 50%, color-mix(in oklab, var(--tile) 70%, black)); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.5), inset 0 -3px 0 rgb(0 0 0 / 0.15), 0 4px 0 color-mix(in oklab, var(--tile) 55%, black), 0 12px 20px -12px var(--tile); transform: perspective(300px) rotateX(10deg); }
+  section.card { border-top: 4px solid var(--tile); }
+  h2 { font-size: 18px; }
+  nav.side a .ic { color: var(--tile); }
+  nav.side a.on { background: color-mix(in oklab, var(--tile) 14%, var(--surface)); color: color-mix(in oklab, var(--tile) 75%, var(--fg)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--tile) 30%, transparent), 0 2px 0 color-mix(in oklab, var(--tile) 30%, transparent); }
+  .code { background: linear-gradient(180deg, var(--slate-3), var(--slate)); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 5px 0 #0e1220; }
   @media (max-width: 860px) { .layout { grid-template-columns: 1fr; } nav.side { display: none; } }
 </style>
 </head>

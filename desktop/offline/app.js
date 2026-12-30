@@ -119,15 +119,35 @@ function beep() {
 
 // ─── Pairing (phones and tablets) ────────────────────────────────────────────
 
+/** Floating 3D shapes behind the pairing card (styles in app.css). */
+const SHAPES = `<div aria-hidden="true">
+  <span class="s3d" style="--c:#f06a0c;--s:54px;inset-inline-start:8%;top:12%"><span class="s3d-sphere"></span></span>
+  <span class="s3d" style="--c:#7c3aed;--s:84px;inset-inline-end:6%;top:8%;animation-delay:-3s"><span class="s3d-ring"></span></span>
+  <span class="s3d" style="--c:#0d9488;--s:34px;inset-inline-end:12%;bottom:12%;animation-delay:-5s"><span class="s3d-cube"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+</div>`;
+
+/** Language before pairing: Persian unless this phone chose another one. */
+const PAIR_LANGS = { fa: "فارسی", en: "English", fr: "Français" };
+
 function renderPair() {
-  const lang = navigator.language?.slice(0, 2);
-  t = translator(["fr", "en", "ar"].includes(lang) ? lang : "fa");
-  document.documentElement.dir = lang === "fr" || lang === "en" ? "ltr" : "rtl";
-  app.innerHTML = `<div class="pair"><form class="card" id="pair">
+  const lang = PAIR_LANGS[pref("lang")] ? pref("lang") : "fa";
+  t = translator(lang);
+  document.documentElement.dir = isRtl(lang) ? "rtl" : "ltr";
+  document.documentElement.lang = lang;
+  const langs = Object.entries(PAIR_LANGS)
+    .map(([k, v]) => `<button type="button" data-lang="${k}" aria-pressed="${k === lang}">${v}</button>`)
+    .join("");
+  app.innerHTML = `<div class="pair">${SHAPES}<form class="card" id="pair">
     <img class="logo-mark" src="/brand/mark.svg" alt="">
     <h2>${t("pairTitle")}</h2><p class="muted" style="margin:0">${t("pairBody")}</p>
     <input class="field" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" dir="ltr" autofocus>
-    <button class="btn primary lg">${t("pairGo")}</button><p class="muted" id="perr"></p></form></div>`;
+    <button class="btn primary lg">${t("pairGo")}</button><p class="muted" id="perr"></p>
+    <div class="langs" style="justify-self:center">${langs}</div></form></div>`;
+  for (const btn of app.querySelectorAll("[data-lang]"))
+    btn.onclick = () => {
+      pref("lang", btn.dataset.lang);
+      renderPair();
+    };
   document.getElementById("pair").onsubmit = async (e) => {
     e.preventDefault();
     try {
@@ -228,7 +248,7 @@ function orderScreen() {
       </div>
       <div class="scroll">
         <button class="chip" data-cat="all" aria-pressed="${category === "all"}">${t("all")}</button>
-        ${cats.map((c) => `<button class="chip" data-cat="${esc(c.id)}" aria-pressed="${category === c.id}">${esc(c.name)}</button>`).join("")}
+        ${cats.map((c) => `<button class="chip" style="--tone:${toneOf(c.id)}" data-cat="${esc(c.id)}" aria-pressed="${category === c.id}">${esc(c.name)}</button>`).join("")}
       </div>
       <div class="grid">
         ${list

@@ -63,8 +63,11 @@ for (const [id, key] of Object.entries({
 // Section icons and the side menu that jumps to each section.
 for (const el of document.querySelectorAll(".si[data-icon]")) el.innerHTML = icon(el.dataset.icon);
 const sections = [...document.querySelectorAll("section[id^='sec-']")];
+// One colour per section (its tile, top edge and menu entry).
+const TILES = ["#f06a0c", "#2563eb", "#7c3aed", "#0d9488", "#db2777", "#ca8a04", "#0891b2", "#4f46e5", "#15924a"];
+sections.forEach((sec, i) => sec.style.setProperty("--tile", TILES[i % TILES.length]));
 $("nav").innerHTML = sections
-  .map((sec) => `<a href="#${sec.id}" data-for="${sec.id}">${icon(sec.dataset.icon)}<span>${sec.querySelector("h2").textContent}</span></a>`)
+  .map((sec, i) => `<a href="#${sec.id}" data-for="${sec.id}" style="--tile:${TILES[i % TILES.length]}">${icon(sec.dataset.icon)}<span>${sec.querySelector("h2").textContent}</span></a>`)
   .join("");
 const spy = new IntersectionObserver(
   (entries) => {
