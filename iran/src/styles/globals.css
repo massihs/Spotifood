@@ -1662,3 +1662,128 @@ html:has(.site-page) {
 .site-page:lang(fa) .tabular-nums {
   font-family: var(--font-fa-digits), var(--font-fa-loaded), sans-serif;
 }
+
+/* ── Public site header: warm glass bar, raised chips, coloured mode button ── */
+.hdr-bar {
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--color-accent) 9%, var(--bg)),
+    color-mix(in oklab, color-mix(in oklab, var(--color-accent) 4%, var(--bg)) 86%, transparent)
+  );
+  box-shadow: 0 14px 30px -26px color-mix(in oklab, var(--color-accent) 70%, black);
+}
+/* A line of the tilework colours under the bar. */
+.hdr-bar::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    var(--color-tone-amber),
+    var(--color-accent) 30%,
+    var(--color-tone-rose) 55%,
+    var(--color-tone-violet) 80%,
+    var(--color-tone-teal)
+  );
+  opacity: 0.75;
+}
+.hdr-logo {
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.4s;
+}
+.hdr-logo:hover {
+  transform: perspective(500px) rotateY(-14deg) rotateX(8deg) translateY(-1px);
+  filter: drop-shadow(0 8px 10px color-mix(in oklab, var(--color-accent) 35%, transparent));
+}
+.hdr-link {
+  position: relative;
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    translate 0.2s,
+    box-shadow 0.2s;
+}
+.hdr-link:hover {
+  color: var(--color-fg);
+  background: color-mix(in oklab, var(--color-accent) 10%, transparent);
+  translate: 0 -1px;
+  box-shadow: inset 0 -2px 0 color-mix(in oklab, var(--color-accent) 45%, transparent);
+}
+.hdr-on,
+.hdr-on:hover {
+  color: color-mix(in oklab, var(--color-accent) 75%, var(--color-fg));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--color-accent) 10%, var(--surface)),
+    color-mix(in oklab, var(--color-accent) 22%, var(--surface))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--hl, 0.6)),
+    0 3px 0 color-mix(in oklab, var(--color-accent) 35%, transparent),
+    0 10px 18px -12px var(--color-accent);
+  translate: 0 -2px;
+}
+/* Icon buttons: small raised tiles, each in its own colour (`--tint`). */
+.hdr-chip {
+  --t: var(--tint, var(--color-accent));
+  border-radius: 0.8rem;
+  color: color-mix(in oklab, var(--t) 70%, var(--color-fg));
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklab, var(--t) 6%, var(--surface)),
+    color-mix(in oklab, var(--t) 14%, var(--surface))
+  );
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--hl, 0.7)),
+    inset 0 0 0 1px color-mix(in oklab, var(--t) 22%, transparent),
+    0 2px 0 color-mix(in oklab, var(--t) 30%, transparent),
+    0 8px 14px -10px color-mix(in oklab, var(--t) 80%, black);
+  transition:
+    translate 0.2s,
+    box-shadow 0.2s,
+    color 0.2s;
+}
+.hdr-chip:hover {
+  translate: 0 -2px;
+  color: var(--t);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / var(--hl, 0.7)),
+    inset 0 0 0 1px color-mix(in oklab, var(--t) 40%, transparent),
+    0 4px 0 color-mix(in oklab, var(--t) 35%, transparent),
+    0 12px 18px -10px color-mix(in oklab, var(--t) 80%, black);
+}
+.hdr-chip:active {
+  translate: 0 1px;
+}
+.hdr-chip svg {
+  transition: rotate 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Day / night button: a sun in amber by day, a moon in violet by night; it turns on hover. */
+.hdr-theme {
+  --t: var(--color-tone-amber);
+}
+.hdr-theme:hover svg {
+  rotate: 40deg;
+}
+:root[data-theme="dark"] .hdr-theme {
+  --t: var(--color-tone-violet);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hdr-theme {
+    --t: var(--color-tone-violet);
+  }
+}
+/* Dark mode: a faint top edge instead of a white one. */
+:root[data-theme="dark"] :is(.hdr-chip, .hdr-on) {
+  --hl: 0.12;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.hdr-chip, .hdr-on) {
+    --hl: 0.12;
+  }
+}
