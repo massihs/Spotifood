@@ -405,7 +405,7 @@ function GuestPreview({
       <div className="flex gap-3">
         <div className="min-w-0 flex-1">
           {p.isFeatured ? (
-            <span className="kashi-btn mb-1 inline-flex items-center gap-1 bg-accent px-2 py-0.5 text-[11px] font-bold text-accent-fg [--cut:5px]">
+            <span className="kashi-btn mb-1 inline-flex items-center gap-1 bg-accent px-2 py-0.5 text-xs font-bold text-accent-fg [--cut:5px]">
               <Star className="size-3 fill-current" aria-hidden="true" />
               {t("menu.featured")}
             </span>
@@ -417,7 +417,7 @@ function GuestPreview({
           {p.tags.length ? (
             <p className="mt-1 flex flex-wrap gap-1">
               {p.tags.slice(0, 3).map((tag) => (
-                <span key={tag} className="kashi-btn bg-surface-2 px-2 py-0.5 text-[11px] [--cut:5px]">
+                <span key={tag} className="kashi-btn bg-surface-2 px-2 py-0.5 text-xs [--cut:5px]">
                   {t(`tags.${tag}`)}
                 </span>
               ))}

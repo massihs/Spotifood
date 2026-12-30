@@ -94,7 +94,7 @@ async function Desktop({ params }: Props) {
                 <ol className="mt-3 space-y-2.5">
                   {o.steps.map((s, i) => (
                     <li key={i} className="flex gap-3 text-sm leading-7 text-fg-muted">
-                      <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-surface-2 text-[11px] font-semibold text-fg-muted ring-1 ring-border">
+                      <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full bg-surface-2 text-xs font-semibold text-fg-muted ring-1 ring-border">
                         {i + 1}
                       </span>
                       <span className="min-w-0 [overflow-wrap:anywhere]">{s}</span>

@@ -111,7 +111,9 @@ describe("dashboard overview", () => {
       { channel: "takeaway", orders: 1, cents: 2_000 },
       { channel: "delivery", orders: 1, cents: 4_000 },
     ]);
-    expect(pulse.steps).toEqual({ received: 0, preparing: 1, ready: 0 });
+    expect(pulse.steps).toEqual({ received: 0, queue: 0, preparing: 1, ready: 0 });
+    // Nothing was sold yesterday: the comparison with yesterday stays empty.
+    expect(pulse.yesterdaySoFar).toEqual({ orders: 0, salesCents: 0, revenueCents: 0 });
 
     const b = await createOwnerWithRestaurant("Pulse B");
     const other = await getTodayPulse(db, b.ctx, at(today, "12:00"));

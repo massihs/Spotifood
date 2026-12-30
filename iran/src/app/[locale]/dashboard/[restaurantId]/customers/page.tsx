@@ -18,6 +18,7 @@ import { db } from "@/server/db/client";
 import {
   AUDIENCES,
   countAudience,
+  countCustomers,
   customerStats,
   listCampaigns,
   listCoupons,
@@ -27,6 +28,7 @@ import {
 } from "@/server/modules/customers/service";
 import { can } from "@/server/tenancy";
 import { EmptyState } from "@/components/ui/empty-state";
+import { ListPager, PAGE_SIZE, pageOf } from "@/components/ui/list-pager";
 import { AnnounceDish, AutomationsForm } from "@/components/customers/automations-ui";
 import {
   automationResults,
@@ -92,6 +94,7 @@ async function Customers({ params, searchParams }: Pick<Props, "params" | "searc
           rid={rid}
           q={typeof sp.q === "string" ? sp.q : ""}
           segment={(AUDIENCES as readonly string[]).includes(String(sp.s)) ? (sp.s as Audience) : "all"}
+          page={pageOf(sp.page)}
           money={money}
           date={(d) => format.relativeTime(d)}
           ctx={ctx}
@@ -176,6 +179,7 @@ async function CustomerTab({
   rid,
   q,
   segment,
+  page,
   money,
   date,
   ctx,
@@ -183,12 +187,17 @@ async function CustomerTab({
   rid: string;
   q: string;
   segment: Audience;
+  page: number;
   money: (c: number) => string;
   date: (d: Date) => string;
   ctx: Awaited<ReturnType<typeof requireRestaurant>>;
 }) {
   const [t, locale] = await Promise.all([getTranslations("customers"), getLocale()]);
-  const [stats, rows] = await Promise.all([customerStats(db, ctx), listCustomers(db, ctx, { q, segment })]);
+  const [stats, rows, total] = await Promise.all([
+    customerStats(db, ctx),
+    listCustomers(db, ctx, { q, segment, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }),
+    countCustomers(db, ctx, { q, segment }),
+  ]);
   const base = `/dashboard/${rid}/customers`;
   const num = (v: number) => new Intl.NumberFormat(locale).format(v);
   const monthAgo = since(30);
@@ -318,6 +327,12 @@ async function CustomerTab({
           </ul>
         </div>
       )}
+      <ListPager
+        base={base}
+        query={{ q: q || undefined, s: segment === "all" ? undefined : segment }}
+        page={page}
+        total={total}
+      />
     </>
   );
 }
@@ -345,7 +360,7 @@ function initials(name: string) {
 
 function Chip({ tone, children }: { tone: string; children: React.ReactNode }) {
   return (
-    <span className={cn("kashi-btn px-2 py-0.5 text-[11px] font-bold whitespace-nowrap [--cut:5px]", tone)}>
+    <span className={cn("kashi-btn px-2 py-0.5 text-xs font-bold whitespace-nowrap [--cut:5px]", tone)}>
       {children}
     </span>
   );

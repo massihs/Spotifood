@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { Fragment, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link, usePathname } from "@/i18n/navigation";
 import { cn } from "@/lib/cn";
-import { catStyle } from "@/lib/category-tint";
+import { catStyle, categoryTint } from "@/lib/category-tint";
 
 export type NavItem = {
   href: string;
@@ -36,34 +36,45 @@ function sections(items: NavItem[]): Section[] {
   return out;
 }
 
-/** Collapsed sidebar sections, remembered on this device. */
-const COLLAPSE_KEY = "sf-nav-collapsed";
-const COLLAPSE_EVENT = "sf-nav-collapsed-change";
-function readCollapsed() {
+/**
+ * Open and closed sidebar sections, remembered on this device ("sales:o,finance:c").
+ * By default only the first section and the one holding the current page are open, so the
+ * menu fits on screen; a section someone opened or closed stays that way.
+ */
+const GROUPS_KEY = "sf-nav-groups";
+const GROUPS_EVENT = "sf-nav-groups-change";
+function readGroups() {
   try {
-    return localStorage.getItem(COLLAPSE_KEY) ?? "";
+    return localStorage.getItem(GROUPS_KEY) ?? "";
   } catch {
     return "";
   }
 }
-function subscribeCollapsed(cb: () => void) {
-  window.addEventListener(COLLAPSE_EVENT, cb);
+function subscribeGroups(cb: () => void) {
+  window.addEventListener(GROUPS_EVENT, cb);
   window.addEventListener("storage", cb);
   return () => {
-    window.removeEventListener(COLLAPSE_EVENT, cb);
+    window.removeEventListener(GROUPS_EVENT, cb);
     window.removeEventListener("storage", cb);
   };
 }
-function toggleCollapsed(key: string) {
-  const set = new Set(readCollapsed().split(",").filter(Boolean));
-  if (set.has(key)) set.delete(key);
-  else set.add(key);
+function parseGroups(raw: string) {
+  return new Map(
+    raw
+      .split(",")
+      .map((x) => x.split(":"))
+      .filter((x): x is [string, string] => x.length === 2 && (x[1] === "o" || x[1] === "c")),
+  );
+}
+function setGroup(key: string, open: boolean) {
+  const map = parseGroups(readGroups());
+  map.set(key, open ? "o" : "c");
   try {
-    localStorage.setItem(COLLAPSE_KEY, [...set].join(","));
+    localStorage.setItem(GROUPS_KEY, [...map].map(([k, v]) => `${k}:${v}`).join(","));
   } catch {
     /* ignore */
   }
-  window.dispatchEvent(new Event(COLLAPSE_EVENT));
+  window.dispatchEvent(new Event(GROUPS_EVENT));
 }
 
 /** Icons stay quiet (grey line icons); the page you are on gets its solid icon in the brand colour. */
@@ -74,7 +85,7 @@ function Badge({ n, className }: { n?: number; className?: string }) {
   return (
     <span
       className={cn(
-        "grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1.5 text-[11px] leading-none font-bold text-white tabular-nums",
+        "grid h-5 min-w-5 place-items-center rounded-full bg-danger px-1.5 text-xs leading-none font-bold text-white tabular-nums",
         className,
       )}
     >
@@ -92,16 +103,23 @@ function useActive() {
 /** Desktop sidebar navigation: grey icons and labels, collapsible sections, the current page a white row. */
 export function SidebarNav({ items, label }: { items: NavItem[]; label: string }) {
   const isActive = useActive();
-  const collapsed = new Set(
-    useSyncExternalStore(subscribeCollapsed, readCollapsed, () => "")
-      .split(",")
-      .filter(Boolean),
-  );
+  const saved = parseGroups(useSyncExternalStore(subscribeGroups, readGroups, () => ""));
+  const all = sections(items);
+  const first = all.findIndex((x) => x.label);
+  // The current section's colour also marks the page title (`--section`).
+  const current = all.findIndex((x) => x.items.some(isActive));
+  useEffect(() => {
+    // On the themed shell, where the tone variables are defined.
+    const root = (document.querySelector<HTMLElement>(".dash-theme") ?? document.documentElement).style;
+    if (current > 0) root.setProperty("--section", categoryTint(current));
+    else root.removeProperty("--section");
+  }, [current]);
   return (
     <nav aria-label={label} className="space-y-px">
-      {sections(items).map((section, si) => {
+      {all.map((section, si) => {
         const hasActive = section.items.some(isActive);
-        const open = !section.label || hasActive || !collapsed.has(section.key);
+        const choice = saved.get(section.key);
+        const open = !section.label || hasActive || (choice ? choice === "o" : si === first);
         const badge = section.items.reduce((n, i) => n + (i.badge ?? 0), 0);
         const id = `nav-${section.key}`;
         return (
@@ -109,20 +127,21 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
             {section.label ? (
               <button
                 type="button"
-                onClick={() => !hasActive && toggleCollapsed(section.key)}
+                onClick={() => !hasActive && setGroup(section.key, !open)}
+                title={section.label}
                 aria-expanded={open}
                 aria-controls={id}
                 style={catStyle(si)}
-                className="group/h flex w-full items-center gap-2 rounded-lg px-3 pt-5 pb-1.5 text-start text-[13px] font-bold text-[color-mix(in_oklab,var(--cat)_75%,var(--fg))]"
+                className="nav-head group/h mt-1 flex w-full items-center gap-2 rounded-lg px-3 py-2 text-start text-[13px] font-bold text-[color-mix(in_oklab,var(--cat)_75%,var(--fg))] transition-colors hover:bg-sidebar-2"
               >
-                <span className="size-2 shrink-0 rounded-full bg-(--cat)" aria-hidden="true" />
-                <span className="flex-1">{section.label}</span>
-                {!open && badge ? <Badge n={badge} /> : null}
+                <span className="nav-dot size-2 shrink-0 rounded-full bg-(--cat)" aria-hidden="true" />
+                <span className="nav-label flex-1">{section.label}</span>
+                {!open && badge ? <Badge n={badge} className="nav-badge" /> : null}
                 <ChevronDown
                   className={cn(
-                    "size-4 opacity-0 transition-[transform,opacity] group-hover/h:opacity-100",
-                    !open && "-rotate-90 opacity-100 rtl:rotate-90",
-                    hasActive && "hidden",
+                    "nav-chev size-4 opacity-60 transition-[transform,opacity] group-hover/h:opacity-100",
+                    !open && "-rotate-90 rtl:rotate-90",
+                    hasActive && "invisible",
                   )}
                   aria-hidden="true"
                 />
@@ -135,9 +154,10 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                   <Link
                     key={item.href}
                     href={item.href}
+                    title={item.label}
                     aria-current={active ? "page" : undefined}
                     className={cn(
-                      "group relative flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors",
+                      "nav-item group relative flex h-10 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors",
                       active
                         ? "bg-[color-mix(in_oklab,var(--cat)_13%,var(--sidebar-active))] font-semibold text-fg shadow-[0_0_0_1px_color-mix(in_oklab,var(--cat)_30%,transparent)] before:absolute before:inset-y-2.5 before:start-0 before:w-[3px] before:rounded-full before:bg-(--cat)"
                         : "font-medium text-fg-muted hover:bg-sidebar-2 hover:text-fg",
@@ -153,8 +173,8 @@ export function SidebarNav({ items, label }: { items: NavItem[]; label: string }
                     >
                       {iconOf(item, active)}
                     </span>
-                    <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                    <Badge n={item.badge} className="animate-pop-in" />
+                    <span className="nav-label min-w-0 flex-1 truncate">{item.label}</span>
+                    <Badge n={item.badge} className="nav-badge" />
                   </Link>
                 );
               })}
@@ -231,7 +251,7 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "flex h-16 flex-col items-center justify-center gap-1 text-[11px]",
+                  "flex h-16 flex-col items-center justify-center gap-1 text-xs",
                   active ? "font-semibold text-fg" : "font-medium text-fg-subtle",
                 )}
               >
@@ -254,7 +274,7 @@ export function MobileTabBar({ items, sheet }: { items: NavItem[]; sheet: ReactN
             onClick={() => setOpen(true)}
             aria-expanded={open}
             className={cn(
-              "flex h-16 flex-col items-center justify-center gap-1 text-[11px]",
+              "flex h-16 flex-col items-center justify-center gap-1 text-xs",
               open || moreActive ? "font-semibold text-fg" : "font-medium text-fg-subtle",
             )}
           >

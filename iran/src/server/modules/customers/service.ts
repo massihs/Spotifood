@@ -287,18 +287,37 @@ function segmentWhere(rid: string, segment: Audience): SQL {
 export async function listCustomers(
   db: DbOrTx,
   ctx: RestaurantContext,
-  opts: { q?: string; segment?: Audience; limit?: number } = {},
+  opts: { q?: string; segment?: Audience; limit?: number; offset?: number } = {},
 ) {
   assertCan(ctx, "customers.view");
-  const conds: SQL[] = [segmentWhere(ctx.restaurant.id, opts.segment ?? "all")];
-  const q = asciiDigits(opts.q ?? "").trim();
-  if (q) conds.push(or(ilike(customers.phone, `%${q}%`), ilike(customers.name, `%${q}%`))!);
   return db
     .select()
     .from(customers)
-    .where(and(...conds))
-    .orderBy(desc(customers.lastOrderAt), desc(customers.createdAt))
-    .limit(opts.limit ?? 200);
+    .where(customerWhere(ctx, opts))
+    .orderBy(desc(customers.lastOrderAt), desc(customers.createdAt), desc(customers.id))
+    .limit(opts.limit ?? 200)
+    .offset(opts.offset ?? 0);
+}
+
+/** How many customers match the same search and segment (for the list's pages). */
+export async function countCustomers(
+  db: DbOrTx,
+  ctx: RestaurantContext,
+  opts: { q?: string; segment?: Audience } = {},
+) {
+  assertCan(ctx, "customers.view");
+  const [row] = await db
+    .select({ n: sql<number>`count(*)`.mapWith(Number) })
+    .from(customers)
+    .where(customerWhere(ctx, opts));
+  return row?.n ?? 0;
+}
+
+function customerWhere(ctx: RestaurantContext, opts: { q?: string; segment?: Audience }) {
+  const conds: SQL[] = [segmentWhere(ctx.restaurant.id, opts.segment ?? "all")];
+  const q = asciiDigits(opts.q ?? "").trim();
+  if (q) conds.push(or(ilike(customers.phone, `%${q}%`), ilike(customers.name, `%${q}%`))!);
+  return and(...conds);
 }
 
 export async function customerStats(db: DbOrTx, ctx: RestaurantContext) {

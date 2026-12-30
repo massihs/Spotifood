@@ -140,7 +140,7 @@ async function Reservations({ params, searchParams }: Pick<Props, "params" | "se
                           : "bg-surface ring-1 ring-border hover:ring-border-strong",
                       )}
                     >
-                      <span className={cn("text-[11px]", selected ? "opacity-80" : "text-fg-muted")}>
+                      <span className={cn("text-xs", selected ? "opacity-80" : "text-fg-muted")}>
                         {d === today
                           ? t("today")
                           : format.dateTime(date, { weekday: "short", timeZone: "UTC" })}
@@ -150,7 +150,7 @@ async function Reservations({ params, searchParams }: Pick<Props, "params" | "se
                       </span>
                       <span
                         className={cn(
-                          "mt-0.5 rounded-full px-1.5 text-[10px] font-bold tabular-nums",
+                          "mt-0.5 rounded-full px-1.5 text-xs font-bold tabular-nums",
                           c?.bookings
                             ? selected
                               ? "bg-bg/20"

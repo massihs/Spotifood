@@ -61,6 +61,7 @@ import { getKioskSettings, getOnlineSettings } from "@/server/modules/online/ser
 import { listZones } from "@/server/modules/delivery/service";
 import { getPayoutAccount } from "@/server/modules/payouts/service";
 import { BankPanel } from "./bank-panel";
+import { SettingsNav, SettingsPanels } from "./settings-tabs";
 
 type Params = PageProps<"/[locale]/dashboard/[restaurantId]/settings">["params"];
 
@@ -122,22 +123,21 @@ async function Settings({ params }: { params: Params }) {
     <>
       <PageHeader title={t("title")} description={t("subtitle")} />
       <div className="grid items-start gap-6 lg:grid-cols-[13rem_minmax(0,1fr)] xl:max-w-6xl">
-        <nav
-          aria-label={t("title")}
-          className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 lg:sticky lg:top-24 lg:mx-0 lg:flex-col lg:px-0"
+        <SettingsNav
+          label={t("title")}
+          items={SECTIONS.map(({ key, icon }, i) => ({
+            id: key === "desktopTitle" ? "desktop" : key,
+            label: t(key),
+            icon,
+            tint: TILES[i % TILES.length]!,
+          }))}
+        />
+        <SettingsPanels
+          sections={SECTIONS.map(({ key }, i) => ({
+            id: key === "desktopTitle" ? "desktop" : key,
+            tint: TILES[i % TILES.length]!,
+          }))}
         >
-          {SECTIONS.map(({ key, icon }) => (
-            <a
-              key={key}
-              href={`#${key === "desktopTitle" ? "desktop" : key}`}
-              className="kashi-btn flex shrink-0 items-center gap-2.5 bg-surface px-4 py-2 text-sm font-bold whitespace-nowrap text-fg-muted shadow-[var(--shadow-soft)] hover:text-fg lg:rounded-2xl lg:bg-transparent lg:py-2.5 lg:shadow-none lg:hover:bg-surface [&_svg]:size-4 [&_svg]:shrink-0"
-            >
-              {icon}
-              {t(key)}
-            </a>
-          ))}
-        </nav>
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-6">
           <Card id="profile" className="scroll-mt-24">
             <CardHeader
               title={<SectionTitle icon={<Building2 />}>{t("profile")}</SectionTitle>}
@@ -416,11 +416,23 @@ async function Settings({ params }: { params: Params }) {
               />
             </div>
           </Card>
-        </div>
+        </SettingsPanels>
       </div>
     </>
   );
 }
+
+/** One colour per section: its tab, the tile in its title and the line on top of its card. */
+const TILES = [
+  "var(--color-accent)",
+  "var(--color-tone-violet)",
+  "var(--color-tone-teal)",
+  "var(--color-tone-sky)",
+  "var(--color-tone-amber)",
+  "var(--color-tone-rose)",
+  "var(--color-tone-emerald)",
+  "var(--color-tone-indigo)",
+] as const;
 
 const SECTIONS = [
   { key: "profile", icon: <Building2 aria-hidden="true" /> },
@@ -443,7 +455,7 @@ function SectionTitle({ icon, children }: { icon: ReactNode; children: ReactNode
   return (
     <span className="flex items-center gap-2.5">
       <span
-        className="grid size-9 place-items-center rounded-lg bg-surface-2 text-fg-muted [&_svg]:size-4"
+        className="set-title-tile grid size-9 place-items-center rounded-lg bg-surface-2 text-fg-muted [&_svg]:size-4"
         aria-hidden="true"
       >
         {icon}

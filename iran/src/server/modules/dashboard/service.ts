@@ -260,7 +260,7 @@ export type Channel = "dine_in" | "takeaway" | "delivery";
 /**
  * The day's rhythm for the overview: sales per hour today and on the same weekday last week, the
  * comparison at the same time of day (a morning is not judged against last week's whole day), the
- * mix of channels and how many orders wait at each step. Online orders still waiting for their
+ * same comparison against yesterday, the mix of channels and how many orders wait at each step. Online orders still waiting for their
  * payment are not sales yet.
  */
 export async function getTodayPulse(db: DbOrTx, ctx: RestaurantContext, asOf = new Date()) {
@@ -275,7 +275,7 @@ export async function getTodayPulse(db: DbOrTx, ctx: RestaurantContext, asOf = n
     notInArray(orders.status, ["cancelled", "pending_payment"]),
   );
 
-  const [hours, [orderSoFar], [paidSoFar], steps] = await Promise.all([
+  const [hours, [orderSoFar], [paidSoFar], steps, [yesterdaySoFar], [paidYesterday]] = await Promise.all([
     db
       .select({
         today: sql<boolean>`${orders.placedAt} >= ${dayStart}`,
@@ -320,6 +320,27 @@ export async function getTodayPulse(db: DbOrTx, ctx: RestaurantContext, asOf = n
         ),
       )
       .groupBy(orders.status),
+    db
+      .select({ n: count(), cents: sql<string>`coalesce(sum(${orders.totalCents}), 0)` })
+      .from(orders)
+      .where(
+        and(
+          sales,
+          gte(orders.placedAt, sql`${dayStart} - interval '1 day'`),
+          lt(orders.placedAt, sql`${at} - interval '1 day'`),
+        ),
+      ),
+    db
+      .select({ cents: sql<string>`coalesce(sum(${payments.amountCents} - ${payments.refundedCents}), 0)` })
+      .from(payments)
+      .where(
+        and(
+          eq(payments.restaurantId, rid),
+          inArray(payments.status, ["succeeded", "partially_refunded"]),
+          gte(payments.succeededAt, sql`${dayStart} - interval '1 day'`),
+          lt(payments.succeededAt, sql`${at} - interval '1 day'`),
+        ),
+      ),
   ]);
 
   const today = Array.from({ length: 24 }, () => 0);
@@ -343,12 +364,19 @@ export async function getTodayPulse(db: DbOrTx, ctx: RestaurantContext, asOf = n
       salesCents: Number(orderSoFar?.cents ?? 0),
       revenueCents: Number(paidSoFar?.cents ?? 0),
     },
+    /** Yesterday, up to the same time of day. */
+    yesterdaySoFar: {
+      orders: yesterdaySoFar?.n ?? 0,
+      salesCents: Number(yesterdaySoFar?.cents ?? 0),
+      revenueCents: Number(paidYesterday?.cents ?? 0),
+    },
     channels: (["dine_in", "takeaway", "delivery"] as const)
       .map((channel) => ({ channel, ...(channels.get(channel) ?? { orders: 0, cents: 0 }) }))
       .filter((c) => c.orders > 0),
     steps: {
       received: stepCount("received"),
-      preparing: stepCount("accepted", "preparing"),
+      queue: stepCount("accepted"),
+      preparing: stepCount("preparing"),
       ready: stepCount("ready"),
     },
   };

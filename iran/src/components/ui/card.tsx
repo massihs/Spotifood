@@ -6,7 +6,7 @@ export function Card({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
   return (
     <div
       className={cn(
-        "relative rounded-2xl border border-border bg-surface shadow-[var(--shadow-soft)]",
+        "ui-card relative rounded-2xl border border-border bg-surface shadow-[var(--shadow-soft)]",
         className,
       )}
       {...props}
@@ -71,7 +71,7 @@ export function StatCard({
         {icon ? (
           <span
             className={cn(
-              "grid size-8 shrink-0 place-items-center rounded-lg [&_svg]:size-[18px]",
+              "stat-tile grid size-9 shrink-0 place-items-center rounded-xl [&_svg]:size-[18px]",
               solid ? "bg-white/15" : "bg-[color-mix(in_oklab,var(--tint)_13%,transparent)] text-(--tint)",
             )}
             aria-hidden="true"

@@ -26,7 +26,19 @@
     "disabled": "Disabled",
     "selectAll": "Select all",
     "selectNone": "Select none",
-    "clear": "Clear"
+    "clear": "Clear",
+    "pager": {
+      "prev": "Previous",
+      "next": "Next",
+      "range": "{from}–{to} of {total}",
+      "label": "Pages"
+    },
+    "range": {
+      "from": "From",
+      "to": "To",
+      "apply": "Apply",
+      "reset": "Clear"
+    }
   },
   "landing": {
     "metaTitle": "Spotifood — QR menus, table ordering and payment for restaurants",
@@ -626,7 +638,7 @@
     "pos": "Till",
     "inventory": "Stock",
     "customers": "Customer club",
-    "reports": "Reports & accounting",
+    "reports": "Reports",
     "branches": "Branches",
     "groups": {
       "sales": "Sales & service",
@@ -664,7 +676,10 @@
     "adminHelp": "Help center",
     "adminTeam": "Team",
     "adminDashboards": "Restaurant dashboards",
-    "desktop": "Desktop app"
+    "desktop": "Desktop app",
+    "railCollapse": "Collapse menu",
+    "railExpand": "Expand menu",
+    "accountMenu": "Account and display"
   },
   "dashboard": {
     "welcome": "Hello {name}",
@@ -758,6 +773,7 @@
       "noWaiting": "No request waiting."
     },
     "vsSameTime": "vs last {day} at this time",
+    "vsYesterday": "vs yesterday at this time",
     "chart": {
       "today": "Today",
       "lastWeek": "Last {day}",
@@ -790,6 +806,7 @@
     "pipeline": {
       "title": "Kitchen right now",
       "received": "New",
+      "queue": "To start",
       "preparing": "Preparing",
       "ready": "Ready"
     },
@@ -2633,7 +2650,7 @@
       "failed": "failed"
     },
     "statNet": "Collected (net)",
-    "statHint": "For the payments shown",
+    "statHint": "For every payment in this filter",
     "statRefunded": "Refunded",
     "statCount": "Payments",
     "view": {
@@ -2713,7 +2730,8 @@
       "stripe": "Stripe",
       "pay_later": "Pay at the table"
     },
-    "discount": "Discount"
+    "discount": "Discount",
+    "search": "Invoice number or buyer…"
   },
   "kinds": {
     "label": "Type of venue",
@@ -3050,7 +3068,9 @@
       "thanks": "Thank you!",
       "change": "Your change:",
       "order": "Order"
-    }
+    },
+    "focusOn": "Full screen",
+    "focusOff": "Exit full screen"
   },
   "inventory": {
     "title": "Stock",
@@ -3264,7 +3284,7 @@
     "birthDateHint": "For the birthday text (the year is optional: pick any)."
   },
   "reports": {
-    "title": "Reports & accounting",
+    "title": "Reports",
     "periodLabel": "{from} – {to} • {days} days",
     "exportCsv": "Export CSV",
     "presets": {

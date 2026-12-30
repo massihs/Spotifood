@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, ilike, inArray, lt, or, sql, type SQL } from "drizzle-orm";
 import { z } from "zod";
 import type { Database, DbOrTx } from "@/server/db/client";
 import {
@@ -19,6 +19,7 @@ import { recordAudit } from "@/server/audit";
 import { conflict, notFound } from "@/server/errors";
 import { assertCan, type RestaurantContext } from "@/server/tenancy";
 import { isUuid, randomToken } from "@/lib/ids";
+import { asciiDigits } from "@/lib/phone";
 import { jalaliYear } from "@/lib/jalali";
 import { taxFromGross, taxFromNet } from "@/lib/money";
 import type { GuestContext } from "@/server/modules/guest/sessions";
@@ -321,7 +322,39 @@ export async function getInvoiceByToken(db: Database, token: string) {
   return row ?? null;
 }
 
-export async function listInvoices(db: Database, ctx: RestaurantContext, opts: { limit?: number } = {}) {
+/** Filters of the invoice list: number or buyer, and issue dates [from, to). */
+export type InvoiceFilter = { q?: string; from?: Date; to?: Date };
+
+function invoiceWhere(ctx: RestaurantContext, f: InvoiceFilter) {
+  const conds: (SQL | undefined)[] = [eq(invoices.restaurantId, ctx.restaurant.id)];
+  const q = asciiDigits(f.q ?? "")
+    .trim()
+    .slice(0, 80);
+  if (q) {
+    conds.push(
+      or(ilike(invoices.number, `%${q}%`), sql`${invoices.snapshot}->'buyer'->>'name' ilike ${`%${q}%`}`),
+    );
+  }
+  if (f.from) conds.push(gte(invoices.issuedAt, f.from));
+  if (f.to) conds.push(lt(invoices.issuedAt, f.to));
+  return and(...conds);
+}
+
+/** How many invoices match the filter (for the list's pages). */
+export async function countInvoices(db: Database, ctx: RestaurantContext, f: InvoiceFilter = {}) {
+  assertCan(ctx, "invoices.view");
+  const [row] = await db
+    .select({ n: sql<number>`count(*)`.mapWith(Number) })
+    .from(invoices)
+    .where(invoiceWhere(ctx, f));
+  return row?.n ?? 0;
+}
+
+export async function listInvoices(
+  db: Database,
+  ctx: RestaurantContext,
+  opts: InvoiceFilter & { limit?: number; offset?: number } = {},
+) {
   assertCan(ctx, "invoices.view");
   return db
     .select({
@@ -337,9 +370,10 @@ export async function listInvoices(db: Database, ctx: RestaurantContext, opts: {
       buyerName: sql<string | null>`${invoices.snapshot}->'buyer'->>'name'`,
     })
     .from(invoices)
-    .where(eq(invoices.restaurantId, ctx.restaurant.id))
-    .orderBy(desc(invoices.issuedAt))
-    .limit(Math.min(opts.limit ?? 100, 500));
+    .where(invoiceWhere(ctx, opts))
+    .orderBy(desc(invoices.issuedAt), desc(invoices.id))
+    .limit(Math.min(opts.limit ?? 100, 500))
+    .offset(opts.offset ?? 0);
 }
 
 /** Invoice numbers already issued for a set of payments (payments page). */

@@ -26,7 +26,19 @@
     "disabled": "Désactivé",
     "selectAll": "Tout sélectionner",
     "selectNone": "Tout désélectionner",
-    "clear": "Effacer"
+    "clear": "Effacer",
+    "pager": {
+      "prev": "Précédent",
+      "next": "Suivant",
+      "range": "{from}–{to} sur {total}",
+      "label": "Pages"
+    },
+    "range": {
+      "from": "Du",
+      "to": "Au",
+      "apply": "Appliquer",
+      "reset": "Effacer"
+    }
   },
   "landing": {
     "metaTitle": "Spotifood — Commande à table par QR code pour restaurants",
@@ -623,7 +635,7 @@
     "pos": "Caisse",
     "inventory": "Stocks",
     "customers": "Club clients",
-    "reports": "Rapports & compta",
+    "reports": "Rapports",
     "branches": "Succursales",
     "groups": {
       "sales": "Ventes & service",
@@ -664,7 +676,10 @@
     "adminHelp": "Centre d’aide",
     "adminTeam": "Équipe",
     "adminDashboards": "Tableaux de bord des restaurants",
-    "desktop": "Logiciel de caisse"
+    "desktop": "Logiciel de caisse",
+    "railCollapse": "Réduire le menu",
+    "railExpand": "Déplier le menu",
+    "accountMenu": "Compte et affichage"
   },
   "dashboard": {
     "welcome": "Bonjour {name}",
@@ -758,6 +773,7 @@
       "noWaiting": "Aucune demande en attente."
     },
     "vsSameTime": "vs {day} dernier à la même heure",
+    "vsYesterday": "vs hier à la même heure",
     "chart": {
       "today": "Aujourd'hui",
       "lastWeek": "{day} dernier",
@@ -790,6 +806,7 @@
     "pipeline": {
       "title": "La cuisine en ce moment",
       "received": "Nouvelles",
+      "queue": "À lancer",
       "preparing": "En préparation",
       "ready": "Prêtes"
     },
@@ -2633,7 +2650,7 @@
       "failed": "échoué"
     },
     "statNet": "Encaissé (net)",
-    "statHint": "Sur les paiements affichés",
+    "statHint": "Sur tous les paiements de ce filtre",
     "statRefunded": "Remboursé",
     "statCount": "Paiements",
     "view": {
@@ -2713,7 +2730,8 @@
       "stripe": "Stripe",
       "pay_later": "Payer à table"
     },
-    "discount": "Remise"
+    "discount": "Remise",
+    "search": "N° de facture ou acheteur…"
   },
   "kinds": {
     "label": "Type d'établissement",
@@ -3058,7 +3076,9 @@
       "thanks": "Merci !",
       "change": "Monnaie à rendre :",
       "order": "Commande"
-    }
+    },
+    "focusOn": "Plein écran",
+    "focusOff": "Quitter le plein écran"
   },
   "inventory": {
     "title": "Stocks",
@@ -3272,7 +3292,7 @@
     "birthDateHint": "Pour le SMS d'anniversaire (l'année n'est pas obligatoire : mettez-en une au hasard)."
   },
   "reports": {
-    "title": "Rapports & comptabilité",
+    "title": "Rapports",
     "periodLabel": "{from} – {to} • {days} jours",
     "exportCsv": "Exporter CSV",
     "presets": {

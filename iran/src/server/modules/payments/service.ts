@@ -1,7 +1,7 @@
 import { MAX_AMOUNT_CENTS } from "@/lib/money";
 import { notifyTeam } from "@/server/modules/team/sections";
 import { onOrdersPaid } from "@/server/modules/customers/service";
-import { and, asc, desc, eq, inArray, lt, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gte, inArray, lt, sql } from "drizzle-orm";
 import { z } from "zod";
 import type { Database, DbOrTx } from "@/server/db/client";
 import {
@@ -1301,7 +1301,49 @@ export const listPaymentsSchema = z.object({
   statuses: z.array(z.enum(PAYMENT_STATUSES)).optional(),
   provider: z.string().max(32).optional(),
   limit: z.coerce.number().int().min(1).max(200).default(50),
+  offset: z.coerce.number().int().min(0).max(1_000_000).default(0),
+  /** Creation dates [from, to). */
+  from: z.date().optional(),
+  to: z.date().optional(),
 });
+
+function paymentWhere(ctx: RestaurantContext, input: z.output<typeof listPaymentsSchema>) {
+  return and(
+    eq(payments.restaurantId, ctx.restaurant.id),
+    input.statuses?.length ? inArray(payments.status, input.statuses) : undefined,
+    input.provider ? eq(payments.provider, input.provider) : undefined,
+    input.from ? gte(payments.createdAt, input.from) : undefined,
+    input.to ? lt(payments.createdAt, input.to) : undefined,
+  );
+}
+
+/**
+ * Totals over every payment matching the filter, not only the page on screen: how many rows,
+ * how many were settled, what they brought in after refunds and what was refunded.
+ */
+export async function paymentSummary(
+  db: Database,
+  ctx: RestaurantContext,
+  raw: z.input<typeof listPaymentsSchema> = {},
+) {
+  assertCan(ctx, "payments.view");
+  const input = listPaymentsSchema.parse(raw);
+  const settled = sql`${payments.status} in ('succeeded', 'partially_refunded', 'refunded')`;
+  const [row] = await db
+    .select({
+      rows: sql<number>`count(*)`.mapWith(Number),
+      settled: sql<number>`count(*) filter (where ${settled})`.mapWith(Number),
+      net: sql<number>`coalesce(sum(${payments.amountCents} - ${payments.refundedCents}) filter (where ${settled}), 0)`.mapWith(
+        Number,
+      ),
+      refunded: sql<number>`coalesce(sum(${payments.refundedCents}) filter (where ${settled}), 0)`.mapWith(
+        Number,
+      ),
+    })
+    .from(payments)
+    .where(paymentWhere(ctx, input));
+  return row ?? { rows: 0, settled: 0, net: 0, refunded: 0 };
+}
 
 export async function listPayments(
   db: Database,
@@ -1330,15 +1372,10 @@ export async function listPayments(
     .leftJoin(sessionParticipants, eq(sessionParticipants.id, payments.participantId))
     .leftJoin(tableSessions, eq(tableSessions.id, payments.tableSessionId))
     .leftJoin(diningTables, eq(diningTables.id, tableSessions.tableId))
-    .where(
-      and(
-        eq(payments.restaurantId, ctx.restaurant.id),
-        input.statuses?.length ? inArray(payments.status, input.statuses) : undefined,
-        input.provider ? eq(payments.provider, input.provider) : undefined,
-      ),
-    )
-    .orderBy(desc(payments.createdAt))
-    .limit(input.limit);
+    .where(paymentWhere(ctx, input))
+    .orderBy(desc(payments.createdAt), desc(payments.id))
+    .limit(input.limit)
+    .offset(input.offset);
   if (list.length === 0) return [];
   const ids = list.map((p) => p.id);
   const [allocs, refundRows] = await Promise.all([

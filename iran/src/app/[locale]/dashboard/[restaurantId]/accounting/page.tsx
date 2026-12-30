@@ -328,7 +328,7 @@ async function Ledger({ params, searchParams }: Props) {
                 <span className="font-mono text-xs text-fg-muted">#{e.number}</span>
                 <span className="font-semibold">{day(e.date)}</span>
                 <span className="min-w-0 flex-1 truncate">{e.memo}</span>
-                <span className="rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-fg-muted uppercase">
+                <span className="rounded bg-surface-2 px-1.5 py-0.5 text-xs font-semibold text-fg-muted uppercase">
                   {t.has(`source.${e.sourceType}`) ? t(`source.${e.sourceType}`) : e.sourceType}
                 </span>
                 {e.sourceType === "manual" ? <ReverseButton restaurantId={rid} entryId={e.id} /> : null}
@@ -615,7 +615,7 @@ async function Ledger({ params, searchParams }: Props) {
                     {a.name}
                   </Link>
                   {a.isBusiness ? (
-                    <span className="ms-2 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] font-semibold text-fg-muted">
+                    <span className="ms-2 rounded bg-surface-2 px-1.5 py-0.5 text-xs font-semibold text-fg-muted">
                       B2B
                     </span>
                   ) : null}
@@ -930,7 +930,7 @@ async function Ledger({ params, searchParams }: Props) {
                 <td className={td}>
                   {a.name}
                   {a.systemKey ? (
-                    <span className="ms-2 rounded bg-surface-2 px-1.5 py-0.5 text-[10px] text-fg-muted">
+                    <span className="ms-2 rounded bg-surface-2 px-1.5 py-0.5 text-xs text-fg-muted">
                       {t("auto")}
                     </span>
                   ) : null}

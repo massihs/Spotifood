@@ -9,6 +9,7 @@ import {
   CalendarClock,
   ChartColumn,
   Check,
+  ChevronLeft,
   CheckCheck,
   ChefHat,
   ChevronRight,
@@ -26,7 +27,7 @@ import {
   Smartphone,
 } from "@/components/icons";
 import { PhoneSettings } from "@/components/dashboard/phone-settings";
-import { Suspense, type ReactNode } from "react";
+import { Suspense, type CSSProperties, type ReactNode } from "react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { PageHeader } from "@/components/dashboard/app-shell";
 import { hotelToday } from "@/server/modules/hotel/requests";
@@ -183,6 +184,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
     then > 0 && now > 0 ? Math.round(((now - then) / then) * 100) : null;
   const revenueDelta = pct(today.revenueTodayCents, pulse.lastWeekSoFar.revenueCents);
   const ordersDelta = pct(today.ordersToday, pulse.lastWeekSoFar.orders);
+  const revenueVsYesterday = pct(today.revenueTodayCents, pulse.yesterdaySoFar.revenueCents);
   const weekday = new Intl.DateTimeFormat(locale, { weekday: "long", timeZone: tz }).format(now);
   const dateLabel = new Intl.DateTimeFormat(locale, {
     weekday: "long",
@@ -379,13 +381,16 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
         {!hotel && overview.products > 0 && (can(ctx, "menu.manage") || can(ctx, "orders.update_status")) ? (
           <QuickAvailability restaurantId={ctx.restaurant.id} variant="chip" />
         ) : null}
-        {quick.map(({ href, label, Icon }) => (
+        {quick.map(({ href, label, Icon }, i) => (
           <Link
             key={href}
             href={href}
-            className="inline-flex h-9 shrink-0 items-center gap-2 rounded-lg border border-border bg-surface ps-3 pe-3.5 text-sm font-medium whitespace-nowrap transition-colors hover:border-border-strong hover:bg-surface-2"
+            style={{ "--tile": QUICK_TINTS[i % QUICK_TINTS.length] } as CSSProperties}
+            className="quick-chip inline-flex h-11 shrink-0 items-center gap-2.5 rounded-xl bg-surface ps-1.5 pe-4 text-sm font-semibold whitespace-nowrap"
           >
-            <Icon className="size-[18px] text-fg-subtle" aria-hidden="true" />
+            <span className="quick-ico grid size-8 place-items-center rounded-lg" aria-hidden="true">
+              <Icon className="size-[18px]" weight="fill" />
+            </span>
             {label}
           </Link>
         ))}
@@ -405,7 +410,10 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                 <p className="mt-1.5 text-3xl font-bold tracking-tight tabular-nums sm:text-[2.5rem] sm:leading-tight">
                   {money(today.revenueTodayCents)}
                 </p>
-                <Trend delta={revenueDelta} label={t("vsSameTime", { day: weekday })} />
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                  <Trend delta={revenueVsYesterday} label={t("vsYesterday")} />
+                  <Trend delta={revenueDelta} label={t("vsSameTime", { day: weekday })} />
+                </div>
               </div>
               <dl className="grid grid-cols-3 gap-x-5 gap-y-1 sm:gap-x-8">
                 <Mini label={t("ordersToday")} delta={ordersDelta}>
@@ -523,10 +531,11 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                 title={t("pipeline.title")}
                 action={on("kitchen") ? seeAll(`${base}/kitchen`) : undefined}
               />
-              <div className="grid flex-1 grid-cols-3 gap-2 p-5">
+              <div className="grid flex-1 grid-cols-2 gap-2 p-5">
                 {(
                   [
                     ["received", pulse.steps.received, "new", "bg-danger-soft text-danger"],
+                    ["queue", pulse.steps.queue, "progress", "bg-accent-soft text-accent-text"],
                     ["preparing", pulse.steps.preparing, "progress", "bg-warning-soft text-warning"],
                     ["ready", pulse.steps.ready, "ready", "bg-success-soft text-success"],
                   ] as const
@@ -535,7 +544,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     key={key}
                     href={`${base}/orders?view=${view}`}
                     className={cn(
-                      "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-4 text-center transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-16px_rgb(0_0_0/0.35)]",
+                      "flex flex-col items-center justify-center gap-1 rounded-xl px-2 py-3 text-center transition-[translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_-16px_rgb(0_0_0/0.35)]",
                       n ? tone : "bg-surface-2 text-fg-muted",
                     )}
                   >
@@ -580,9 +589,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                       animationDelay: `${i * 40}ms`,
                     }}
                   />
-                  <span className={cn("text-[11px]", i === 6 ? "font-bold" : "text-fg-muted")}>
-                    {d.label}
-                  </span>
+                  <span className={cn("text-xs", i === 6 ? "font-bold" : "text-fg-muted")}>{d.label}</span>
                 </div>
               ))}
             </div>
@@ -601,31 +608,42 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
               </span>
             }
           />
-          <ol className="grid gap-1 p-3 sm:grid-cols-2 xl:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.key}>
-                <Link
-                  href={s.href}
-                  className={cn(
-                    "flex items-center gap-3 rounded-xl px-3 py-3 hover:bg-surface-2",
-                    !s.done && "font-medium",
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold",
-                      s.done ? "bg-success-soft text-success" : "text-fg-muted ring-1 ring-border-strong",
-                    )}
-                    aria-hidden="true"
+          {/* Done steps are only counted: the card shows what is left, as buttons. */}
+          <div className="px-5 pt-4">
+            <div
+              className="h-2.5 overflow-hidden rounded-full bg-surface-2"
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={steps.length}
+              aria-valuenow={doneCount}
+              aria-label={t("setupTitle")}
+            >
+              <div
+                className="h-full rounded-full bg-[linear-gradient(90deg,var(--color-tone-amber),var(--color-accent))] shadow-[inset_0_1px_0_rgb(255_255_255/0.35)] transition-[width]"
+                style={{ width: `${Math.round((doneCount / steps.length) * 100)}%` }}
+              />
+            </div>
+          </div>
+          <ol className="flex flex-wrap gap-2 p-4">
+            {steps.map((s, i) =>
+              s.done ? null : (
+                <li key={s.key}>
+                  <Link
+                    href={s.href}
+                    className="setup-step inline-flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-semibold"
                   >
-                    {s.done ? <Check className="size-4" weight="bold" /> : i + 1}
-                  </span>
-                  <span className={cn("text-sm", s.done && "text-fg-muted line-through")}>
+                    <span
+                      className="grid size-7 shrink-0 place-items-center rounded-lg text-xs font-bold text-white"
+                      aria-hidden="true"
+                    >
+                      {i + 1}
+                    </span>
                     {t(`setup.${s.key}`)}
-                  </span>
-                </Link>
-              </li>
-            ))}
+                    <ChevronLeft className="size-4 text-fg-subtle ltr:rotate-180" aria-hidden="true" />
+                  </Link>
+                </li>
+              ),
+            )}
           </ol>
         </Card>
       ) : null}
@@ -667,7 +685,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                             </bdi>
                             <span
                               className={cn(
-                                "rounded-md px-2 py-0.5 text-[11px] font-semibold",
+                                "rounded-md px-2 py-0.5 text-xs font-semibold",
                                 STATUS_CHIP[o.status],
                               )}
                             >
@@ -718,7 +736,7 @@ async function Overview({ params }: { params: PageProps<"/[locale]/dashboard/[re
                     </span>
                     <span
                       className={cn(
-                        "shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold",
+                        "shrink-0 rounded-md px-2 py-0.5 text-xs font-semibold",
                         b.status === "pending"
                           ? "bg-warning-soft text-warning"
                           : "bg-surface-2 text-fg-muted",
@@ -828,3 +846,15 @@ function Empty({ icon, text }: { icon: ReactNode; text: string }) {
     </div>
   );
 }
+
+/** The shortcut chips on the overview, each in its own colour. */
+const QUICK_TINTS = [
+  "var(--color-tone-sky)",
+  "var(--color-tone-violet)",
+  "var(--color-tone-teal)",
+  "var(--color-tone-amber)",
+  "var(--color-tone-rose)",
+  "var(--color-tone-indigo)",
+  "var(--color-tone-emerald)",
+  "var(--color-accent)",
+];

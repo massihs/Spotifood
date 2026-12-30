@@ -1,4 +1,4 @@
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import {
   Banknote,
   BarChart3,
@@ -55,6 +55,13 @@ const GROUPS: { key: string; tabs: Tab[] }[] = [
   { key: "guests", tabs: ["upcoming", "walkins", "occupancy"] },
   { key: "finance", tabs: ["bank", "expenses", "full", "security", "anomalies", "settings"] },
 ];
+/** Each group of reports has its colour (picker and charts' accents). */
+const GROUP_TINT: Record<string, string> = {
+  sales: "var(--color-accent)",
+  accounts: "var(--color-tone-violet)",
+  guests: "var(--color-tone-teal)",
+  finance: "var(--color-tone-sky)",
+};
 const ICONS: Record<Tab, LucideIcon> = {
   overview: Gauge,
   sales: CalendarDays,
@@ -167,69 +174,68 @@ async function Reports({ params, searchParams }: Pick<Props, "params" | "searchP
           />
         </div>
       )}
-      {/* Phones: every report in one scrolling row. */}
-      <nav
-        className="-mx-4 mb-5 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 lg:hidden"
-        aria-label={t("title")}
-      >
-        {GROUPS.flatMap((g) => g.tabs)
-          .filter((k) => !AUDIT_TABS.includes(k) || can(ctx, "audit.view"))
-          .map((k) => (
-            <Link
-              key={k}
-              href={tabHref(k)}
-              aria-current={tab === k ? "page" : undefined}
-              className={cn(
-                "kashi-btn shrink-0 px-4 py-2 text-sm font-medium whitespace-nowrap",
-                tab === k ? "bg-accent text-accent-fg" : "bg-surface text-fg-muted ring-1 ring-border",
-              )}
+      {/* The report picker: the four groups, then the reports of the open group. */}
+      {(() => {
+        const allowed = (k: Tab) => !AUDIT_TABS.includes(k) || can(ctx, "audit.view");
+        const current = GROUPS.find((g) => g.tabs.includes(tab)) ?? GROUPS[0]!;
+        return (
+          <div className="rep-picker mb-6 space-y-3 print:hidden">
+            <nav
+              aria-label={t("title")}
+              className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4"
             >
-              {t(`tabs.${k}`)}
-            </Link>
-          ))}
-      </nav>
-      <div className="lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:items-start lg:gap-6">
-        {/* Desktop: the reports menu in groups, like the reports of a till software. */}
-        <aside className="hidden space-y-4 rounded-2xl border border-border bg-surface p-3 lg:sticky lg:top-20 lg:block print:hidden">
-          {GROUPS.map((g) => (
-            <div key={g.key}>
-              <p className="mb-1 px-2 text-[11px] font-bold tracking-wide text-fg-subtle uppercase">
-                {t(`groups.${g.key}`)}
-              </p>
-              <ul className="space-y-0.5">
-                {g.tabs
-                  .filter((k) => !AUDIT_TABS.includes(k) || can(ctx, "audit.view"))
-                  .map((k) => {
-                    const Icon = ICONS[k];
-                    return (
-                      <li key={k}>
-                        <Link
-                          href={tabHref(k)}
-                          aria-current={tab === k ? "page" : undefined}
-                          className={cn(
-                            "flex h-9 items-center gap-2.5 rounded-lg px-2.5 text-sm",
-                            tab === k
-                              ? "bg-surface-2 font-semibold text-fg"
-                              : "text-fg-muted hover:bg-surface-2 hover:text-fg",
-                          )}
-                        >
-                          <Icon
-                            className={cn(
-                              "size-[18px] shrink-0",
-                              tab === k ? "text-accent" : "text-fg-subtle",
-                            )}
-                            weight={tab === k ? "fill" : "regular"}
-                            aria-hidden="true"
-                          />
-                          <span className="truncate">{t(`tabs.${k}`)}</span>
-                        </Link>
-                      </li>
-                    );
-                  })}
-              </ul>
-            </div>
-          ))}
-        </aside>
+              {GROUPS.map((g) => {
+                const on = g.key === current.key;
+                const first = g.tabs.find(allowed);
+                if (!first) return null;
+                return (
+                  <Link
+                    key={g.key}
+                    href={tabHref(first)}
+                    aria-current={on ? "true" : undefined}
+                    style={{ "--tile": GROUP_TINT[g.key] } as CSSProperties}
+                    className={cn(
+                      "rep-group kashi-btn shrink-0 px-4 py-2.5 text-sm font-bold whitespace-nowrap",
+                      on && "rep-group-on",
+                    )}
+                  >
+                    {t(`groups.${g.key}`)}
+                  </Link>
+                );
+              })}
+            </nav>
+            <nav
+              aria-label={t(`groups.${current.key}`)}
+              style={{ "--tile": GROUP_TINT[current.key] } as CSSProperties}
+              className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4 sm:flex-wrap"
+            >
+              {current.tabs.filter(allowed).map((k) => {
+                const Icon = ICONS[k];
+                const on = tab === k;
+                return (
+                  <Link
+                    key={k}
+                    href={tabHref(k)}
+                    aria-current={on ? "page" : undefined}
+                    className={cn(
+                      "rep-tab kashi-btn inline-flex shrink-0 items-center gap-2 px-3.5 py-2 text-sm font-semibold whitespace-nowrap",
+                      on ? "rep-tab-on" : "text-fg-muted hover:text-fg",
+                    )}
+                  >
+                    <Icon
+                      className="size-[18px] shrink-0"
+                      weight={on ? "fill" : "regular"}
+                      aria-hidden="true"
+                    />
+                    {t(`tabs.${k}`)}
+                  </Link>
+                );
+              })}
+            </nav>
+          </div>
+        );
+      })()}
+      <div>
         <div className="min-w-0">
           {tab === "overview" ? (
             <div className="space-y-4">

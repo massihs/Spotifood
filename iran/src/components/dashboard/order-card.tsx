@@ -6,7 +6,19 @@ import { useTranslations, useLocale } from "next-intl";
 import { TimeAgo } from "@/components/ui/time-ago";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
-import { ArrowRight, Ban, Check, Clock, MessageSquareText, Phone, Timer, Undo2, X } from "@/components/icons";
+import {
+  ArrowRight,
+  Ban,
+  Bike,
+  Check,
+  Clock,
+  MessageSquareText,
+  Phone,
+  ShoppingBag,
+  Timer,
+  Undo2,
+  X,
+} from "@/components/icons";
 import { useTicks } from "@/lib/kds-ticks";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -291,7 +303,12 @@ export function OrderCard({
         <div className="flex min-w-0 items-center gap-3">
           <span
             className={cn(
-              "grid shrink-0 place-items-center overflow-hidden rounded-2xl bg-accent-soft px-1 font-extrabold text-accent-text tabular-nums ring-1 ring-accent/10",
+              "grid shrink-0 place-items-center overflow-hidden rounded-2xl px-1 font-extrabold tabular-nums ring-1",
+              o.tableLabel
+                ? "bg-accent-soft text-accent-text ring-accent/10"
+                : o.channel === "delivery"
+                  ? "bg-tone-sky/12 text-tone-sky ring-tone-sky/15"
+                  : "bg-tone-amber/15 text-tone-amber ring-tone-amber/20",
               kitchen ? "size-14" : "size-12",
               (o.tableLabel?.length ?? 0) > 3
                 ? "text-[10px] leading-tight break-all"
@@ -301,22 +318,33 @@ export function OrderCard({
             )}
             aria-hidden="true"
           >
-            {o.tableLabel ?? "—"}
+            {o.tableLabel ??
+              (o.channel === "delivery" ? (
+                <Bike className={kitchen ? "size-7" : "size-6"} />
+              ) : (
+                <ShoppingBag className={kitchen ? "size-7" : "size-6"} />
+              ))}
           </span>
           <div className="min-w-0">
             <p className="text-lg leading-tight font-extrabold tracking-tight whitespace-nowrap tabular-nums">
               <bdi dir="ltr">#{o.number}</bdi>
             </p>
             <p className="truncate text-xs text-fg-muted">
-              {o.tableLabel
-                ? t(o.placeKind === "room" ? "orders.tableRoom" : "orders.table", { label: o.tableLabel })
-                : "—"}
-              {who ? ` • ${who}` : ""}
+              {[
+                o.tableLabel
+                  ? t(o.placeKind === "room" ? "orders.tableRoom" : "orders.table", { label: o.tableLabel })
+                  : o.channel === "delivery" || o.channel === "takeaway"
+                    ? t(`kitchen.channel.${o.channel}`)
+                    : null,
+                who,
+              ]
+                .filter(Boolean)
+                .join(" • ")}
             </p>
           </div>
         </div>
         <div className="flex shrink-0 flex-col items-end gap-1">
-          {compact ? null : (
+          {compact || ((isNew || fresh) && o.status === "received") ? null : (
             <span
               className={cn(
                 "kashi-btn inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-bold [--cut:5px]",
@@ -328,7 +356,7 @@ export function OrderCard({
             </span>
           )}
           {isNew || fresh ? (
-            <span className="kashi-btn inline-flex items-center gap-1.5 bg-danger px-2.5 py-0.5 text-[11px] font-bold text-white [--cut:5px]">
+            <span className="kashi-btn inline-flex items-center gap-1.5 bg-danger px-2.5 py-0.5 text-xs font-bold text-white [--cut:5px]">
               <span className="size-1.5 animate-ping rounded-full bg-white" aria-hidden="true" />
               {t("orders.new")}
             </span>

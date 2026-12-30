@@ -72,7 +72,7 @@ export function QuickCreate({ items }: { items: QuickCreateItem[] }) {
                   </span>
                   <span>
                     <span className="block text-sm font-semibold">{i.label}</span>
-                    <span className="block text-[11px] leading-4 text-fg-muted">{i.hint}</span>
+                    <span className="block text-xs leading-4 text-fg-muted">{i.hint}</span>
                   </span>
                 </Link>
               </li>

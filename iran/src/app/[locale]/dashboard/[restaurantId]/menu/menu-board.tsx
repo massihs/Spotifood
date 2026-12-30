@@ -468,7 +468,7 @@ export function MenuBoard({
                         {c.tradeOnly ? <Badge tone="accent">B2B</Badge> : null}
                         {soldOut ? (
                           <span
-                            className="rounded-full bg-warning-soft px-1.5 text-[11px] font-bold text-warning tabular-nums"
+                            className="rounded-full bg-warning-soft px-1.5 text-xs font-bold text-warning tabular-nums"
                             title={t("menu.stats.soldOut")}
                           >
                             {soldOut}

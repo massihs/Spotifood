@@ -47,13 +47,13 @@ export function QuickAvailability({
           aria-haspopup="dialog"
           className={
             variant === "chip"
-              ? "kashi-btn kashi-frame inline-flex h-10 shrink-0 items-center gap-2 ps-2.5 pe-3.5 text-sm font-semibold whitespace-nowrap transition-transform [--kashi-fill-hover:var(--accent-soft)] [--kashi-frame-color:var(--border)] active:scale-[0.97]"
+              ? "quick-chip inline-flex h-11 shrink-0 items-center gap-2.5 rounded-xl bg-surface ps-1.5 pe-4 text-sm font-semibold whitespace-nowrap [--tile:var(--color-danger)]"
               : buttonClasses("secondary")
           }
         >
           {variant === "chip" ? (
-            <span className="grid size-6 place-items-center text-danger">
-              <Ban className="size-4" aria-hidden="true" />
+            <span className="quick-ico grid size-8 place-items-center rounded-lg" aria-hidden="true">
+              <Ban className="size-[18px]" weight="bold" />
             </span>
           ) : (
             <Ban className="size-4" aria-hidden="true" />

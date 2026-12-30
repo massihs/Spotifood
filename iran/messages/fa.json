@@ -26,7 +26,19 @@
     "disabled": "غیرفعال",
     "selectAll": "انتخاب همه",
     "selectNone": "لغو انتخاب همه",
-    "clear": "پاک کردن"
+    "clear": "پاک کردن",
+    "pager": {
+      "prev": "قبلی",
+      "next": "بعدی",
+      "range": "{from}–{to} از {total}",
+      "label": "صفحه‌بندی"
+    },
+    "range": {
+      "from": "از تاریخ",
+      "to": "تا تاریخ",
+      "apply": "اعمال",
+      "reset": "پاک کردن"
+    }
   },
   "landing": {
     "metaTitle": "Spotifood | منوی QR، سفارش و پرداخت سر میز برای رستوران‌ها",
@@ -626,7 +638,7 @@
     "pos": "صندوق",
     "inventory": "انبار",
     "customers": "باشگاه مشتریان",
-    "reports": "گزارش و حسابداری",
+    "reports": "گزارش‌ها",
     "branches": "شعبه‌ها",
     "groups": {
       "sales": "فروش و سرویس",
@@ -664,7 +676,10 @@
     "adminHelp": "مرکز راهنما",
     "adminTeam": "تیم",
     "adminDashboards": "داشبورد رستوران‌ها",
-    "desktop": "نرم‌افزار صندوق"
+    "desktop": "نرم‌افزار صندوق",
+    "railCollapse": "جمع کردن منو",
+    "railExpand": "باز کردن منو",
+    "accountMenu": "حساب و نمایش"
   },
   "dashboard": {
     "welcome": "سلام {name}",
@@ -758,6 +773,7 @@
       "noWaiting": "درخواستی در انتظار نیست."
     },
     "vsSameTime": "نسبت به {day} گذشته در همین ساعت",
+    "vsYesterday": "نسبت به دیروز در همین ساعت",
     "chart": {
       "today": "امروز",
       "lastWeek": "{day} گذشته",
@@ -790,6 +806,7 @@
     "pipeline": {
       "title": "آشپزخانه در این لحظه",
       "received": "جدید",
+      "queue": "در صف",
       "preparing": "در حال آماده‌سازی",
       "ready": "آماده"
     },
@@ -2633,7 +2650,7 @@
       "failed": "ناموفق"
     },
     "statNet": "دریافتی (خالص)",
-    "statHint": "برای پرداخت‌های نمایش‌داده‌شده",
+    "statHint": "برای همهٔ پرداخت‌های این فیلتر",
     "statRefunded": "بازپرداخت‌شده",
     "statCount": "پرداخت‌ها",
     "view": {
@@ -2713,7 +2730,8 @@
       "stripe": "Stripe",
       "pay_later": "پرداخت سر میز"
     },
-    "discount": "تخفیف"
+    "discount": "تخفیف",
+    "search": "شماره فاکتور یا نام خریدار…"
   },
   "kinds": {
     "label": "نوع کسب‌وکار",
@@ -3050,7 +3068,9 @@
       "thanks": "سپاس!",
       "change": "باقی‌ماندهٔ پول شما:",
       "order": "سفارش"
-    }
+    },
+    "focusOn": "تمام‌صفحه",
+    "focusOff": "خروج از تمام‌صفحه"
   },
   "inventory": {
     "title": "انبار",
@@ -3264,7 +3284,7 @@
     "birthDateHint": "برای پیامک تبریک تولد (سال اجباری نیست؛ هر سالی بگذارید)."
   },
   "reports": {
-    "title": "گزارش و حسابداری",
+    "title": "گزارش‌ها",
     "periodLabel": "{from} تا {to}، {days} روز",
     "exportCsv": "خروجی اکسل (CSV)",
     "presets": {

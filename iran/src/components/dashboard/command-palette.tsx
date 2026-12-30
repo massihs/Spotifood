@@ -95,7 +95,7 @@ export function CommandPalette({ entries }: { entries: SearchEntry[] }) {
         <Search className="size-4 shrink-0" aria-hidden="true" />
         <span className="flex-1 truncate text-start max-sm:hidden">{t("searchPlaceholder")}</span>
         <kbd
-          className="rounded-md bg-surface px-1.5 py-0.5 font-sans text-[11px] text-fg-subtle ring-1 ring-border max-xl:hidden"
+          className="rounded-md bg-surface px-1.5 py-0.5 font-sans text-xs text-fg-subtle ring-1 ring-border max-xl:hidden"
           dir="ltr"
         >
           Ctrl K

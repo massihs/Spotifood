@@ -1849,3 +1849,280 @@ html:has(.site-page) {
   background: linear-gradient(90deg, #1b2133, #232a3f 50%, #2a2238);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
 }
+
+/* ── Settings: one section at a time, each with its own colour (--tile) ── */
+.set-tab-icon {
+  background: color-mix(in oklab, var(--tile) 14%, var(--surface));
+  color: var(--tile);
+}
+.set-tab:not(.set-tab-on):hover {
+  background: var(--surface);
+}
+.set-tab-on {
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tile) 35%, transparent),
+    0 3px 0 color-mix(in oklab, var(--tile) 45%, transparent);
+}
+.set-tab-on .set-tab-icon {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--tile) 75%, white), var(--tile));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 2px 0 color-mix(in oklab, var(--tile) 60%, black);
+}
+@media (max-width: 63.99rem) {
+  .set-tab {
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+}
+.settings-panels > [id] {
+  border-top: 4px solid var(--tile);
+}
+.settings-panels .set-title-tile {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--tile) 75%, white), var(--tile));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 3px 0 color-mix(in oklab, var(--tile) 60%, black);
+}
+
+/* ── Dashboard sidebar: narrow "rail" mode (icons only), chosen with the toggle by the logo ── */
+.rail-only {
+  display: none;
+}
+@media (min-width: 64rem) {
+  html[data-nav="rail"] .dash-theme {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  html[data-nav="rail"] .dash-sidebar .rail-hide,
+  html[data-nav="rail"] .dash-sidebar .nav-label,
+  html[data-nav="rail"] .dash-sidebar .nav-chev {
+    display: none;
+  }
+  html[data-nav="rail"] .dash-sidebar .rail-only {
+    display: block;
+  }
+  html[data-nav="rail"] .dash-sidebar .nav-top {
+    flex-direction: column;
+    padding-inline: 0.5rem;
+  }
+  html[data-nav="rail"] .dash-sidebar .nav-head {
+    justify-content: center;
+    padding-block: 0.6rem;
+  }
+  html[data-nav="rail"] .dash-sidebar .nav-head .nav-dot {
+    width: 1.5rem;
+    height: 3px;
+  }
+  html[data-nav="rail"] .dash-sidebar .nav-item {
+    justify-content: center;
+    padding-inline: 0;
+    height: 2.75rem;
+  }
+  html[data-nav="rail"] .dash-sidebar .nav-badge {
+    position: absolute;
+    top: 0.15rem;
+    inset-inline-end: 0.3rem;
+    height: 1.05rem;
+    min-width: 1.05rem;
+    padding-inline: 0.25rem;
+    font-size: 10px;
+  }
+  html[data-nav="rail"] .dash-sidebar .acct-menu summary {
+    justify-content: center;
+  }
+}
+
+/* ── Reports: group pills, then the reports of the open group ── */
+.rep-group {
+  background: var(--surface);
+  color: var(--fg-muted);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 3px 0 var(--border-strong);
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s,
+    color 0.15s;
+}
+.rep-group:hover {
+  color: var(--fg);
+  translate: 0 -1px;
+}
+.rep-group-on {
+  color: #fff;
+  background: linear-gradient(145deg, color-mix(in oklab, var(--tile) 78%, white), var(--tile));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.3),
+    0 3px 0 color-mix(in oklab, var(--tile) 55%, black);
+}
+.rep-tab {
+  background: color-mix(in oklab, var(--tile) 6%, var(--surface));
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--tile) 16%, var(--border));
+}
+.rep-tab svg {
+  color: var(--tile);
+}
+.rep-tab-on {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--tile) 16%, var(--surface));
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklab, var(--tile) 55%, transparent),
+    0 3px 0 color-mix(in oklab, var(--tile) 40%, transparent);
+}
+
+/* ── Dashboard: relief and colour, in step with the site and the desktop app ──
+   Buttons stand on a darker edge and sink when pressed, cards catch light on their top edge,
+   the top bar takes the tile line, titles get a short brand bar, small print grows to 12px. */
+.dash-theme {
+  --hl: rgb(255 255 255 / 0.75);
+}
+:root[data-theme="dark"] .dash-theme {
+  --hl: rgb(255 255 255 / 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dash-theme {
+    --hl: rgb(255 255 255 / 0.06);
+  }
+}
+.dash-top {
+  background-image: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--accent) 7%, transparent),
+    transparent
+  );
+}
+.dash-top::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: -1px;
+  height: 2px;
+  opacity: 0.75;
+  background: linear-gradient(
+    90deg,
+    var(--tone-amber),
+    var(--accent) 30%,
+    var(--tone-rose) 55%,
+    var(--tone-violet) 80%,
+    var(--tone-teal)
+  );
+}
+.dash-theme .page-title::after {
+  content: "";
+  display: block;
+  width: 2.75rem;
+  height: 4px;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    var(--section, var(--accent)),
+    color-mix(in oklab, var(--section, var(--accent)) 45%, var(--tone-amber))
+  );
+  box-shadow: 0 2px 6px -1px color-mix(in oklab, var(--section, var(--accent)) 55%, transparent);
+}
+.dash-theme .ui-card {
+  box-shadow:
+    inset 0 1px 0 var(--hl),
+    0 1px 0 var(--border),
+    0 12px 26px -20px hsl(var(--shadow-color) / 0.45);
+}
+.dash-theme .btn-raise {
+  background-image: linear-gradient(to bottom, color-mix(in oklab, var(--accent) 86%, white), var(--accent));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 3px 0 color-mix(in oklab, var(--accent) 58%, black),
+    0 8px 18px -10px color-mix(in oklab, var(--accent) 70%, transparent);
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s,
+    filter 0.15s;
+}
+.dash-theme .btn-raise:hover {
+  filter: brightness(1.05);
+}
+.dash-theme .btn-raise:active:not(:disabled) {
+  translate: 0 2px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.2),
+    0 1px 0 color-mix(in oklab, var(--accent) 58%, black);
+}
+.dash-theme .btn-soft {
+  box-shadow:
+    inset 0 1px 0 var(--hl),
+    0 2px 0 var(--border-strong);
+  transition:
+    translate 0.12s,
+    box-shadow 0.12s;
+}
+.dash-theme .btn-soft:active:not(:disabled) {
+  translate: 0 1px;
+  box-shadow: 0 1px 0 var(--border-strong);
+}
+.dash-theme .stat-tile:not(.bg-white\/15) {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--tint) 72%, white), var(--tint));
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 3px 0 color-mix(in oklab, var(--tint) 60%, black);
+}
+/* Overview shortcuts: a coloured 3D tile and a raised chip. */
+.quick-chip {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tile) 22%, var(--border)),
+    0 3px 0 color-mix(in oklab, var(--tile) 30%, var(--border-strong));
+  transition:
+    translate 0.15s,
+    box-shadow 0.15s;
+}
+.quick-chip:hover {
+  translate: 0 -2px;
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--tile) 40%, var(--border)),
+    0 5px 0 color-mix(in oklab, var(--tile) 40%, var(--border-strong));
+}
+.quick-chip:active {
+  translate: 0 1px;
+  box-shadow: 0 0 0 1px color-mix(in oklab, var(--tile) 40%, var(--border));
+}
+.quick-ico {
+  color: #fff;
+  background: linear-gradient(145deg, color-mix(in oklab, var(--tile) 72%, white), var(--tile));
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    0 2px 0 color-mix(in oklab, var(--tile) 60%, black);
+}
+/* Setup steps left to do: raised buttons with a numbered tile. */
+.setup-step {
+  background: var(--surface);
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 3px 0 var(--border-strong);
+  transition: translate 0.15s;
+}
+.setup-step:hover {
+  translate: 0 -2px;
+}
+.setup-step > span:first-child {
+  background: linear-gradient(145deg, color-mix(in oklab, var(--accent) 75%, white), var(--accent));
+  box-shadow: 0 2px 0 color-mix(in oklab, var(--accent) 60%, black);
+}
+/* The current page in the sidebar stands out as a raised pill. */
+.dash-sidebar .nav-item[aria-current="page"] {
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--cat) 30%, transparent),
+    0 3px 0 color-mix(in oklab, var(--cat) 28%, transparent),
+    inset 0 1px 0 var(--hl);
+}
+@media (prefers-reduced-motion: reduce) {
+  .quick-chip,
+  .setup-step,
+  .dash-theme .btn-raise,
+  .dash-theme .btn-soft {
+    transition: none;
+  }
+}

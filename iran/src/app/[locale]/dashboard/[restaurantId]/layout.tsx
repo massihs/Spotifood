@@ -515,17 +515,6 @@ async function RestaurantShell({
         user={ctx.user}
         headerExtra={
           <>
-            {/* Super admins reach the platform admin from every page, not only the sidebar's end. */}
-            {isAnyAdmin(ctx.user) ? (
-              <Link
-                href={adminHome(ctx.user)}
-                title={t("nav.admin")}
-                aria-label={t("nav.admin")}
-                className="grid size-9 place-items-center rounded-lg text-fg-muted transition-colors hover:bg-surface-2 hover:text-fg"
-              >
-                <Shield className="size-5" aria-hidden="true" />
-              </Link>
-            ) : null}
             {clock ? (
               <ClockButton rid={ctx.restaurant.id} since={clock.since?.toISOString() ?? null} />
             ) : null}

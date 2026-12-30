@@ -9,7 +9,7 @@ const BAR = { light: "#ffffff", dark: "#0a0a0a" } as const;
  * Runs in <head> before the first paint, so a forced theme never flashes the other one.
  * Kept as a string: it must not depend on the bundle.
  */
-export const THEME_BOOT_SCRIPT = `(function(){try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;var c=t==="dark"?${JSON.stringify(BAR.dark)}:${JSON.stringify(BAR.light)};document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",c)})}}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{if(localStorage.getItem("sf-nav-rail")==="1")document.documentElement.dataset.nav="rail"}catch(e){}try{var t=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(t==="light"||t==="dark"){document.documentElement.dataset.theme=t;var c=t==="dark"?${JSON.stringify(BAR.dark)}:${JSON.stringify(BAR.light)};document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.setAttribute("content",c)})}}catch(e){}})();`;
 
 export function applyTheme(choice: ThemeChoice) {
   const root = document.documentElement;

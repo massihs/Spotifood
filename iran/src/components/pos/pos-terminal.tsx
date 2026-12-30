@@ -25,6 +25,8 @@ import {
   X,
   Zap,
   MonitorSmartphone,
+  Maximize2,
+  Minimize2,
 } from "@/components/icons";
 import { useTranslations } from "next-intl";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
@@ -135,6 +137,13 @@ export function PosTerminal({
   const [error, setError] = useState<string | null>(null);
   const [pending, start] = useTransition();
   const density = usePref("sf-pos-density", "photos") === "compact" ? "compact" : "photos";
+  // Full screen: the till covers the dashboard's menus (and the browser's, where allowed).
+  const focus = usePref("sf-pos-focus", "off") === "on";
+  const toggleFocus = () => {
+    writePref("sf-pos-focus", focus ? "off" : "on");
+    if (!focus) document.documentElement.requestFullscreen?.().catch(() => {});
+    else if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+  };
   const searchRef = useRef<HTMLInputElement>(null);
   /** Typed before a tap: "3" then a coffee rings up three coffees. */
   const [mult, setMult] = useState("");
@@ -704,7 +713,12 @@ export function PosTerminal({
   );
 
   return (
-    <div className="grid min-h-0 gap-4 lg:h-[calc(100dvh-12rem)] lg:grid-cols-[minmax(0,1fr)_380px]">
+    <div
+      className={cn(
+        "grid min-h-0 gap-4 lg:h-[calc(100dvh-12rem)] lg:grid-cols-[minmax(0,1fr)_380px]",
+        focus && "fixed inset-0 z-50 overflow-y-auto bg-bg p-3 sm:p-4 lg:h-dvh lg:overflow-hidden",
+      )}
+    >
       <section className="flex min-h-0 flex-col">
         <div className="flex gap-2">
           <label className="relative min-w-0 flex-1">
@@ -740,6 +754,25 @@ export function PosTerminal({
           >
             <MonitorSmartphone className="size-5" aria-hidden="true" />
           </a>
+          <button
+            type="button"
+            onClick={toggleFocus}
+            aria-pressed={focus}
+            title={t(focus ? "focusOff" : "focusOn")}
+            aria-label={t(focus ? "focusOff" : "focusOn")}
+            className={cn(
+              "kashi-tile grid size-11 shrink-0 place-items-center border",
+              focus
+                ? "border-accent bg-accent text-accent-fg"
+                : "border-border bg-surface text-fg-muted hover:text-fg",
+            )}
+          >
+            {focus ? (
+              <Minimize2 className="size-5" aria-hidden="true" />
+            ) : (
+              <Maximize2 className="size-5" aria-hidden="true" />
+            )}
+          </button>
           <div className="flex shrink-0 rounded-xl border border-border bg-surface p-1" role="group">
             {(["photos", "compact"] as const).map((d) => (
               <button

@@ -234,7 +234,7 @@ function VenueCard({ v, t, tw, locale }: { v: WorkspaceVenue; t: T; tw: TW; loca
 
       <dl className="mt-4 grid grid-cols-3 gap-px overflow-hidden border-y border-border bg-border text-center">
         <div className="bg-surface px-2 py-3">
-          <dt className="text-[11px] text-fg-muted">{tw("today")}</dt>
+          <dt className="text-xs text-fg-muted">{tw("today")}</dt>
           <dd
             className="mt-0.5 truncate text-sm font-bold tabular-nums"
             title={v.revenueCents != null ? money(v.revenueCents) : undefined}
@@ -243,13 +243,13 @@ function VenueCard({ v, t, tw, locale }: { v: WorkspaceVenue; t: T; tw: TW; loca
           </dd>
         </div>
         <div className="bg-surface px-2 py-3">
-          <dt className="text-[11px] text-fg-muted">{tw("live")}</dt>
+          <dt className="text-xs text-fg-muted">{tw("live")}</dt>
           <dd className={cn("mt-0.5 text-sm font-bold tabular-nums", v.liveOrders > 0 && "text-accent-text")}>
             {v.liveOrders}
           </dd>
         </div>
         <div className="bg-surface px-2 py-3">
-          <dt className="text-[11px] text-fg-muted">{tw("tables")}</dt>
+          <dt className="text-xs text-fg-muted">{tw("tables")}</dt>
           <dd className="mt-0.5 text-sm font-bold tabular-nums">{v.openTables}</dd>
         </div>
       </dl>
@@ -261,7 +261,7 @@ function VenueCard({ v, t, tw, locale }: { v: WorkspaceVenue; t: T; tw: TW; loca
               <Link
                 key={s.screen}
                 href={s.href}
-                className="flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-[11px] font-semibold text-fg-muted transition-colors hover:bg-accent-soft hover:text-accent-text"
+                className="flex flex-col items-center gap-1 rounded-xl px-1 py-2 text-xs font-semibold text-fg-muted transition-colors hover:bg-accent-soft hover:text-accent-text"
               >
                 <s.icon className="size-5" aria-hidden="true" />
                 <span className="w-full truncate text-center">{s.label}</span>

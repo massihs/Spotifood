@@ -218,7 +218,7 @@ export function RoutingBoard({
                             {own ? (
                               <span
                                 className={cn(
-                                  "kashi-btn ms-2 px-2 py-0.5 text-[11px] font-bold [--cut:5px]",
+                                  "kashi-btn ms-2 px-2 py-0.5 text-xs font-bold [--cut:5px]",
                                   STATION_TONE[own.color]?.soft,
                                 )}
                               >

@@ -145,7 +145,7 @@ async function NutritionDatabase({ params, searchParams }: Props) {
                       <p className="text-xs text-fg-muted" dir="ltr">
                         {[f.nameFr, f.nameEn].filter(Boolean).join(" • ")}
                       </p>
-                      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px]">
+                      <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
                         {src ? (
                           <span className={cn("kashi-btn px-2 py-0.5 font-bold [--cut:5px]", src.cls)}>
                             {src.label}

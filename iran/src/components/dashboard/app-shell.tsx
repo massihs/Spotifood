@@ -1,4 +1,5 @@
-import { LogOut } from "@/components/icons";
+import { LogOut, MoreHorizontal } from "@/components/icons";
+import { AccountMenu, NavRailToggle } from "./nav-rail";
 import { ChangePassword } from "./change-password";
 import { PhoneSettings } from "./phone-settings";
 import { cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
@@ -60,7 +61,7 @@ export async function AppShell({
           ([...title.trim()][0] ?? "S")
         )}
       </span>
-      <div className="min-w-0">
+      <div className="rail-hide min-w-0">
         <p className="truncate text-sm font-semibold">{title}</p>
         {subtitle ? (
           <p className="mt-0.5 inline-flex items-center gap-1 text-xs text-fg-muted">
@@ -109,40 +110,36 @@ export async function AppShell({
     </div>
   );
 
-  // Desktop sidebar: one compact row so the navigation keeps the height.
+  // Desktop sidebar: one compact row that opens the account panel (language, theme, phone…).
   const accountRow = (
-    <div className="flex items-center gap-2.5 rounded-xl p-2">
-      <span
-        className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold text-white"
-        style={{ background: "var(--brand-gradient)" }}
-        aria-hidden="true"
-      >
-        {initials || "•"}
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold">{user.fullName}</p>
-        <p className="truncate text-xs text-fg-muted">{user.email}</p>
-      </div>
-      <PhoneSettings phone={user.phone ?? null} verified={!!user.phoneVerifiedAt} compact />
-      <ChangePassword compact />
-      <form action={logoutAction}>
-        <button
-          type="submit"
-          title={t("common.logout")}
-          aria-label={t("common.logout")}
-          className="grid size-9 place-items-center rounded-lg text-fg-muted hover:bg-sidebar-2 hover:text-fg"
-        >
-          <LogOut className="size-4" aria-hidden="true" />
-        </button>
-      </form>
-    </div>
+    <AccountMenu
+      label={t("nav.accountMenu")}
+      trigger={
+        <>
+          <span
+            className="grid size-9 shrink-0 place-items-center rounded-full text-sm font-bold text-white shadow-[inset_0_1px_0_rgb(255_255_255/0.3),0_2px_0_rgb(0_0_0/0.18)]"
+            style={{ background: "var(--brand-gradient)" }}
+            aria-hidden="true"
+          >
+            {initials || "•"}
+          </span>
+          <span className="rail-hide min-w-0 flex-1">
+            <span className="block truncate text-sm font-semibold">{user.fullName}</span>
+            <span className="block truncate text-xs text-fg-muted">{user.email}</span>
+          </span>
+          <MoreHorizontal className="rail-hide size-5 shrink-0 text-fg-muted" aria-hidden="true" />
+        </>
+      }
+    >
+      {account}
+    </AccountMenu>
   );
 
   return (
     <div
       data-brand={brand}
       data-kind={kind}
-      className="dash-theme min-h-dvh bg-bg lg:grid lg:grid-cols-[280px_1fr] print:block print:bg-white"
+      className="dash-theme min-h-dvh bg-bg lg:grid lg:grid-cols-[280px_minmax(0,1fr)] print:block print:bg-white"
     >
       <a
         href="#main"
@@ -154,10 +151,12 @@ export async function AppShell({
       {/* Desktop sidebar */}
       <div className="dash-sidebar on-dark relative hidden overflow-hidden border-e border-sidebar-border bg-sidebar lg:block print:hidden">
         <aside className="relative flex flex-col lg:sticky lg:top-0 lg:h-dvh">
-          <div className="px-5 pt-5 pb-4">
+          <div className="nav-top flex items-center justify-between gap-2 ps-5 pe-3 pt-5 pb-4">
             <Link href="/dashboard" aria-label="Spotifood" className="inline-flex">
-              <Logo />
+              <Logo className="rail-hide" />
+              <LogoMark className="rail-only size-9" />
             </Link>
+            <NavRailToggle collapse={t("nav.railCollapse")} expand={t("nav.railExpand")} />
           </div>
           <div className="mx-3 rounded-xl bg-[var(--sidebar-active)] p-2.5 shadow-[0_0_0_1px_var(--sidebar-border)]">
             {identity}
@@ -165,7 +164,7 @@ export async function AppShell({
           <div className="relative min-h-0 flex-1">
             <div className="h-full [scrollbar-width:thin] overflow-y-auto px-3 pt-2 pb-8">
               <SidebarNav items={nav} label={title} />
-              {footer ? <div className="mt-4 border-t border-border pt-4">{footer}</div> : null}
+              {footer ? <div className="rail-hide mt-4 border-t border-border pt-4">{footer}</div> : null}
             </div>
             {/* Fades the list out above the account row instead of cutting a label in half. */}
             <div
@@ -179,7 +178,7 @@ export async function AppShell({
 
       <div className="relative min-w-0">
         {/* Top bar */}
-        <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur-xl print:hidden">
+        <header className="dash-top sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur-xl print:hidden">
           <div className="flex h-16 items-center gap-2 px-3 sm:gap-3 sm:px-8">
             {/* Phones: the header buttons leave little room, so the venue name takes the logo's place
                 (it still leads to the venue list). */}
@@ -192,8 +191,6 @@ export async function AppShell({
             </Link>
             <NavTrail items={nav} />
             <div className="ms-auto flex items-center gap-1 sm:gap-1.5">
-              <LanguageSwitcher className="hidden lg:inline-flex" />
-              <ThemeToggle className="max-lg:hidden" />
               <CommandPalette
                 entries={[
                   ...nav.map((n) => ({ href: n.href, label: n.label, hint: n.group, icon: n.icon })),
@@ -237,9 +234,11 @@ export function PageHeader({
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3 sm:gap-4 lg:mb-8">
       <div className="min-w-0">
-        <h1 className="text-[22px] leading-tight font-bold tracking-tight sm:text-[28px]">{title}</h1>
+        <h1 className="page-title text-[24px] leading-tight font-extrabold tracking-tight sm:text-[30px]">
+          {title}
+        </h1>
         {description ? (
-          <p className="mt-1 line-clamp-2 max-w-3xl text-[13px] leading-5 text-fg-muted sm:mt-1.5 sm:line-clamp-none sm:text-sm sm:leading-6">
+          <p className="mt-2 line-clamp-2 max-w-3xl text-sm leading-6 text-fg-muted sm:mt-2.5 sm:line-clamp-none sm:text-[15px]">
             {description}
           </p>
         ) : null}

@@ -33,7 +33,7 @@ export function DayBars({
           </div>
         ))}
       </div>
-      <div className="mt-2 flex justify-between text-[11px] text-fg-subtle">
+      <div className="mt-2 flex justify-between text-xs text-fg-subtle">
         <span>{data[0] ? fmt.format(new Date(data[0].day)) : ""}</span>
         <span>{data.at(-1) ? fmt.format(new Date(data.at(-1)!.day)) : ""}</span>
       </div>

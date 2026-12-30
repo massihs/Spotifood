@@ -12,7 +12,16 @@ import { cn } from "@/lib/cn";
 import { requireRestaurant } from "@/server/auth/current";
 import { db } from "@/server/db/client";
 import { can } from "@/server/tenancy";
-import { listPayments, paymentConfig, type PAYMENT_STATUSES } from "@/server/modules/payments/service";
+import {
+  listPayments,
+  paymentConfig,
+  paymentSummary,
+  type PAYMENT_STATUSES,
+} from "@/server/modules/payments/service";
+import { ListFilters } from "@/components/dashboard/list-filters";
+import { ListPager, PAGE_SIZE, pageOf } from "@/components/ui/list-pager";
+import { addDays, isDay } from "@/lib/days";
+import { dayStart } from "@/lib/period";
 import { getRestaurantPayouts } from "@/server/modules/payouts/service";
 import { Landmark } from "@/components/icons";
 
@@ -50,10 +59,20 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
   const ctx = await requireRestaurant(restaurantId, "payments.view", "payments");
   const sp = await searchParams;
   const view = typeof sp.view === "string" && sp.view in VIEWS ? sp.view : "all";
-  const [t, format, list, payouts, config] = await Promise.all([
+  const tz = ctx.restaurant.timezone;
+  const fromDay = isDay(sp.from) ? sp.from : "";
+  const toDay = isDay(sp.to) ? sp.to : "";
+  const page = pageOf(sp.page);
+  const filter = {
+    statuses: VIEWS[view],
+    from: fromDay ? dayStart(fromDay, tz) : undefined,
+    to: toDay ? dayStart(addDays(toDay, 1), tz) : undefined,
+  };
+  const [t, format, list, summary, payouts, config] = await Promise.all([
     getTranslations(),
     getFormatter(),
-    listPayments(db, ctx, { statuses: VIEWS[view], limit: 100 }),
+    listPayments(db, ctx, { ...filter, limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE }),
+    paymentSummary(db, ctx, filter),
     getRestaurantPayouts(db, ctx),
     paymentConfig(db, ctx.restaurant.id),
   ]);
@@ -67,11 +86,17 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
       )
     : new Map();
   const money = (c: number) => formatMoney(c, ctx.restaurant.currency, locale);
-  const settled = list.filter((p) => ["succeeded", "partially_refunded", "refunded"].includes(p.status));
-  const net = settled.reduce((s, p) => s + p.amountCents - p.refundedCents, 0);
-  const refunded = settled.reduce((s, p) => s + p.refundedCents, 0);
   const canRefund = can(ctx, "payments.refund");
   const base = `/dashboard/${ctx.restaurant.id}/payments`;
+  const dates = { from: fromDay || undefined, to: toDay || undefined };
+  const viewHref = (key: string) => {
+    const q = new URLSearchParams(
+      Object.entries({ view: key === "all" ? undefined : key, ...dates }).filter((e): e is [string, string] =>
+        Boolean(e[1]),
+      ),
+    ).toString();
+    return q ? `${base}?${q}` : base;
+  };
 
   return (
     <>
@@ -137,15 +162,15 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
         </Card>
       ) : null}
       <div className="mb-5 grid gap-4 sm:grid-cols-3">
-        <StatCard label={t("payments.statNet")} value={money(net)} hint={t("payments.statHint")} />
-        <StatCard label={t("payments.statRefunded")} value={money(refunded)} />
-        <StatCard label={t("payments.statCount")} value={format.number(settled.length)} />
+        <StatCard label={t("payments.statNet")} value={money(summary.net)} hint={t("payments.statHint")} />
+        <StatCard label={t("payments.statRefunded")} value={money(summary.refunded)} />
+        <StatCard label={t("payments.statCount")} value={format.number(summary.settled)} />
       </div>
       <nav className="mb-5 flex flex-wrap gap-2" aria-label={t("payments.title")}>
         {Object.keys(VIEWS).map((key) => (
           <Link
             key={key}
-            href={key === "all" ? base : `${base}?view=${key}`}
+            href={viewHref(key)}
             aria-current={view === key ? "page" : undefined}
             className={cn(
               "kashi-btn px-4 py-2 text-sm font-medium",
@@ -156,6 +181,12 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
           </Link>
         ))}
       </nav>
+      <ListFilters
+        base={base}
+        from={fromDay}
+        to={toDay}
+        hidden={{ view: view === "all" ? undefined : view }}
+      />
       {list.length === 0 ? (
         <Card className="px-6 py-14 text-center">
           <h2 className="text-lg font-semibold">{t("payments.empty")}</h2>
@@ -253,6 +284,12 @@ async function Payments({ params, searchParams }: Pick<Props, "params" | "search
           </table>
         </Card>
       )}
+      <ListPager
+        base={base}
+        query={{ view: view === "all" ? undefined : view, ...dates }}
+        page={page}
+        total={summary.rows}
+      />
     </>
   );
 }

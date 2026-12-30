@@ -26,7 +26,19 @@
     "disabled": "معطّل",
     "selectAll": "تحديد الكل",
     "selectNone": "إلغاء تحديد الكل",
-    "clear": "مسح"
+    "clear": "مسح",
+    "pager": {
+      "prev": "السابق",
+      "next": "التالي",
+      "range": "{from}–{to} من {total}",
+      "label": "الصفحات"
+    },
+    "range": {
+      "from": "من تاريخ",
+      "to": "إلى تاريخ",
+      "apply": "تطبيق",
+      "reset": "مسح"
+    }
   },
   "landing": {
     "metaTitle": "Spotifood — قوائم QR والطلب والدفع على الطاولة للمطاعم",
@@ -626,7 +638,7 @@
     "pos": "الصندوق",
     "inventory": "المخزون",
     "customers": "نادي العملاء",
-    "reports": "التقارير والمحاسبة",
+    "reports": "التقارير",
     "branches": "الفروع",
     "groups": {
       "sales": "المبيعات والخدمة",
@@ -664,7 +676,10 @@
     "adminHelp": "مركز المساعدة",
     "adminTeam": "الفريق",
     "adminDashboards": "لوحات تحكم المطاعم",
-    "desktop": "برنامج الصندوق"
+    "desktop": "برنامج الصندوق",
+    "railCollapse": "طي القائمة",
+    "railExpand": "توسيع القائمة",
+    "accountMenu": "الحساب والعرض"
   },
   "dashboard": {
     "welcome": "مرحبًا {name}",
@@ -758,6 +773,7 @@
       "noWaiting": "لا طلبات في الانتظار."
     },
     "vsSameTime": "مقارنة بـ{day} الماضي في نفس الوقت",
+    "vsYesterday": "مقارنة بالأمس في الوقت نفسه",
     "chart": {
       "today": "اليوم",
       "lastWeek": "{day} الماضي",
@@ -790,6 +806,7 @@
     "pipeline": {
       "title": "المطبخ الآن",
       "received": "جديد",
+      "queue": "بالانتظار",
       "preparing": "قيد التحضير",
       "ready": "جاهز"
     },
@@ -2633,7 +2650,7 @@
       "failed": "فشل"
     },
     "statNet": "المحصّل (الصافي)",
-    "statHint": "للمدفوعات المعروضة",
+    "statHint": "لكل المدفوعات ضمن هذا الفلتر",
     "statRefunded": "المسترد",
     "statCount": "المدفوعات",
     "view": {
@@ -2713,7 +2730,8 @@
       "stripe": "Stripe",
       "pay_later": "الدفع على الطاولة"
     },
-    "discount": "خصم"
+    "discount": "خصم",
+    "search": "رقم الفاتورة أو اسم المشتري…"
   },
   "kinds": {
     "label": "نوع النشاط",
@@ -3050,7 +3068,9 @@
       "thanks": "شكراً!",
       "change": "الباقي:",
       "order": "الطلب"
-    }
+    },
+    "focusOn": "ملء الشاشة",
+    "focusOff": "الخروج من ملء الشاشة"
   },
   "inventory": {
     "title": "المخزون",
@@ -3264,7 +3284,7 @@
     "birthDateHint": "لرسالة عيد الميلاد (السنة اختيارية)."
   },
   "reports": {
-    "title": "التقارير والمحاسبة",
+    "title": "التقارير",
     "periodLabel": "{from} – {to} • {days} يوماً",
     "exportCsv": "تصدير CSV",
     "presets": {

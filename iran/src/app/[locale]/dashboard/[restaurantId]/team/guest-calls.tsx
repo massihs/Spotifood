@@ -193,7 +193,7 @@ export function GuestCallsPanel({
                   aria-pressed={current}
                   title={t(`icons.${ic}`)}
                   className={cn(
-                    "flex flex-col items-center gap-1 rounded-xl p-2 text-[11px] transition-colors",
+                    "flex flex-col items-center gap-1 rounded-xl p-2 text-xs transition-colors",
                     current ? "bg-accent text-accent-fg" : "bg-surface-2 text-fg-muted hover:text-fg",
                   )}
                 >

@@ -248,7 +248,7 @@ async function Orders({ params, searchParams }: Pick<Props, "params" | "searchPa
                 {t(`views.${key}`)}
                 <span
                   className={cn(
-                    "grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-[11px] font-bold tabular-nums",
+                    "grid h-5 min-w-5 place-items-center rounded-full px-1.5 text-xs font-bold tabular-nums",
                     view === key
                       ? "bg-white/25"
                       : key === "new" && n > 0
