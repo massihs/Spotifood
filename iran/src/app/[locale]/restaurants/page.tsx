@@ -38,7 +38,7 @@ export default async function RestaurantsPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("directory");
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="site-page min-h-dvh bg-bg">
       <SiteHeader active="restaurants" />
       <main>
         <PageHero title={t("title")} subtitle={t("subtitle")} plate="pepperoni" compact />

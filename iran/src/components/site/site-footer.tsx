@@ -1,6 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Logo } from "@/components/ui/logo";
+import { Shapes3D } from "@/components/site/shapes-3d";
 import { Link } from "@/i18n/navigation";
 import { edition } from "@/config/edition";
 
@@ -43,7 +44,8 @@ export async function SiteFooter() {
     },
   ];
   return (
-    <footer className="relative overflow-hidden border-t border-border bg-surface">
+    <footer className="relative isolate overflow-hidden border-t border-border bg-surface">
+      <Shapes3D set="footer" />
       <div
         aria-hidden="true"
         className="home-bar absolute inset-x-0 top-0 h-[3px] [--tint:var(--color-accent)]"

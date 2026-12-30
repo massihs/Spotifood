@@ -3,6 +3,7 @@ import type { CSSProperties } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageHero } from "@/components/site/page-hero";
+import { Shapes3D } from "@/components/site/shapes-3d";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
@@ -58,7 +59,7 @@ export default async function HowItWorksPage({ params }: Props) {
   const t = await getTranslations("landing.howPage");
   const chapters = CHAPTERS.map(([at, key]) => ({ at, label: t(`chapters.${key}`) }));
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="site-page min-h-dvh bg-bg">
       <SiteHeader active="how" />
       <main>
         <PageHero title={t("title")} subtitle={t("subtitle")} plate="chickenpizza" />
@@ -71,7 +72,8 @@ export default async function HowItWorksPage({ params }: Props) {
             note={locale === "fa" ? null : t("persianNote")}
           />
           {/* The same story in words: what each part does and how. */}
-          <section className="mt-20">
+          <section className="relative isolate mt-20">
+            <Shapes3D set="section" className="-inset-x-4 sm:-inset-x-6" />
             <h2 className="text-center text-3xl font-bold tracking-tight sm:text-[2.75rem] sm:leading-tight">
               {t("explainTitle")}
             </h2>
@@ -87,7 +89,7 @@ export default async function HowItWorksPage({ params }: Props) {
                   className="home-tint relative rounded-2xl border border-border p-5"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="home-bar grid size-10 shrink-0 place-items-center rounded-xl text-white shadow-[0_10px_20px_-10px_var(--tint)]">
+                    <span className="icon-3d grid size-10 shrink-0 place-items-center rounded-xl">
                       <Icon className="size-5" weight="fill" aria-hidden="true" />
                     </span>
                     <span className="text-xs font-semibold text-fg-subtle">{t("step", { n: i + 1 })}</span>

@@ -99,11 +99,7 @@ export async function SiteHeader({
           </Link>
           <Link
             href="/signup"
-            className={buttonClasses(
-              "accent",
-              "sm",
-              "lift-glow h-10 px-3 font-semibold sm:px-5 sm:text-[15px]",
-            )}
+            className={buttonClasses("accent", "sm", "btn-3d h-10 px-3 font-semibold sm:px-5 sm:text-[15px]")}
           >
             {/* Phones and tablets, and English everywhere (its long label would not fit): the short one. */}
             <span className="md:hidden [:lang(en)_&]:inline">{t("footer.signup")}</span>

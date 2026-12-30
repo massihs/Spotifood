@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { Shapes3D } from "@/components/site/shapes-3d";
 
 /**
  * The public pages' header: a band in a slow warm gradient, the title in a gradient, a plain
@@ -30,6 +31,7 @@ export function PageHero({
       className={cn("relative isolate overflow-hidden border-b border-border bg-surface-2", className)}
     >
       <div aria-hidden="true" className="home-mesh pointer-events-none absolute inset-0 -z-10" />
+      <Shapes3D set="page" />
       {plate ? (
         <img
           src={`/landing/home/plate-${plate}.webp`}

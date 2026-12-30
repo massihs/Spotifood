@@ -5,6 +5,7 @@ import { Suspense, type CSSProperties } from "react";
 import { getLocale, getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { PageHero } from "@/components/site/page-hero";
+import { Shapes3D } from "@/components/site/shapes-3d";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { edition } from "@/config/edition";
@@ -28,11 +29,12 @@ export default async function PricingPage({ params, searchParams }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations("pricing");
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="site-page min-h-dvh bg-bg">
       <SiteHeader active="pricing" />
       <main>
         <PageHero title={t("title")} subtitle={t("subtitle")} plate="margherita" />
-        <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+        <div className="relative isolate mx-auto max-w-6xl px-4 pb-20 sm:px-6">
+          <Shapes3D set="side" />
           <Suspense fallback={<div className="mt-12 h-96 animate-pulse rounded-3xl bg-surface-2" />}>
             <Plans searchParams={searchParams} />
           </Suspense>
@@ -162,7 +164,11 @@ async function Plans({ searchParams }: { searchParams: Props["searchParams"] }) 
               </ul>
               <Link
                 href={custom ? "/#contact" : "/signup"}
-                className={cn(buttonClasses(hot ? "accent" : "secondary", "lg"), "mt-7 w-full")}
+                className={cn(
+                  buttonClasses(hot ? "accent" : "secondary", "lg"),
+                  "mt-7 w-full",
+                  hot && "btn-3d",
+                )}
               >
                 {custom ? t("contact") : t("start")}
               </Link>
@@ -290,6 +296,8 @@ async function Faq() {
   );
 }
 
+const TRUST_TINTS = ["var(--color-tone-teal)", "var(--color-accent)", "var(--color-tone-violet)"];
+
 async function TrustStrip() {
   const t = await getTranslations("landing");
   const items = [
@@ -299,12 +307,16 @@ async function TrustStrip() {
   ];
   return (
     <ul className="mx-auto mt-12 grid max-w-3xl gap-3 sm:grid-cols-3">
-      {items.map(({ Icon, text }) => (
+      {items.map(({ Icon, text }, i) => (
         <li
           key={text}
-          className="flex items-center gap-3 rounded-xl bg-surface p-4 text-sm font-medium ring-1 ring-border"
+          data-tilt=""
+          style={{ "--tint": TRUST_TINTS[i] } as CSSProperties}
+          className="group relative flex items-center gap-3 rounded-2xl bg-surface p-4 text-sm font-semibold ring-1 ring-border"
         >
-          <Icon className="size-5 shrink-0 text-fg-subtle" aria-hidden="true" />
+          <span className="icon-3d grid size-9 shrink-0 place-items-center rounded-xl">
+            <Icon className="size-5" weight="fill" aria-hidden="true" />
+          </span>
           {text}
         </li>
       ))}

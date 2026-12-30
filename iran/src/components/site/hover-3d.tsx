@@ -21,10 +21,14 @@ export function Hover3D() {
       el.style.removeProperty("--tilt-x");
       el.style.removeProperty("--tilt-y");
     };
+    const root = document.documentElement;
     const apply = () => {
       frame = 0;
       const e = last;
       if (!e) return;
+      // The floating 3D objects (Shapes3D) follow the mouse a little: -1…1 across the window.
+      root.style.setProperty("--mx", ((e.clientX / innerWidth) * 2 - 1).toFixed(3));
+      root.style.setProperty("--my", ((e.clientY / innerHeight) * 2 - 1).toFixed(3));
       const el = (e.target as Element | null)?.closest?.<HTMLElement>("[data-tilt]") ?? null;
       if (current && current !== el) reset(current);
       current = el;

@@ -21,6 +21,7 @@ import { connection } from "next/server";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { SiteFooter } from "@/components/site/site-footer";
 import { Tilt3D } from "@/components/site/tilt-3d";
+import { Shapes3D } from "@/components/site/shapes-3d";
 import { SiteHeader } from "@/components/site/site-header";
 import { buttonClasses } from "@/components/ui/button";
 import { getPathname, Link } from "@/i18n/navigation";
@@ -92,7 +93,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
   const nf = new Intl.NumberFormat(locale === "fa" ? "fa-IR" : locale === "ar" ? "ar" : "en-US");
 
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="site-page min-h-dvh bg-bg">
       <Suspense fallback={null}>
         <SiteJsonLd locale={locale} description={t("metaDescription")} />
       </Suspense>
@@ -102,6 +103,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         {/* ── Opening: warm, appetising, real (the guest menu and real dishes) ── */}
         <section className="relative isolate overflow-hidden bg-bg">
           <div aria-hidden="true" className="home-mesh pointer-events-none absolute inset-0 -z-10" />
+          <Shapes3D set="hero" />
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-12 pb-16 sm:px-6 lg:grid-cols-12 lg:pt-20 lg:pb-24">
             <div className="lg:col-span-6">
               <h1 className="home-rise home-gradient-text pb-1 text-[2.5rem] leading-[1.15] font-bold tracking-tight text-balance text-fg sm:text-[3.5rem]">
@@ -117,7 +119,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 className="home-rise mt-9 flex flex-wrap items-center gap-3"
                 style={{ "--i": 2 } as CSSProperties}
               >
-                <Link href="/signup" className={buttonClasses("accent", "lg", "home-ring lift-glow px-7")}>
+                <Link href="/signup" className={buttonClasses("accent", "lg", "home-ring btn-3d px-7")}>
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />
                 </Link>
@@ -157,7 +159,8 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </Suspense>
 
         {/* ── How to start, in three steps ── */}
-        <section className="mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+        <section className="relative isolate mx-auto max-w-6xl px-4 pt-16 sm:px-6 sm:pt-24">
+          <Shapes3D set="section" />
           <div className="home-reveal max-w-2xl">
             <Kicker icon={Rocket} tint={TINTS[0]}>
               {h("kicker.steps")}
@@ -179,7 +182,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
                 >
                   {nf.format(i + 1)}
                 </span>
-                <span className="home-bar grid size-12 place-items-center rounded-2xl text-white shadow-[0_12px_24px_-12px_var(--tint)]">
+                <span className="icon-3d grid size-12 place-items-center rounded-2xl">
                   <Icon className="size-6" weight="fill" aria-hidden="true" />
                 </span>
                 <h3 className="mt-5 text-xl font-bold tracking-tight">
@@ -193,7 +196,11 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── A working night, from the first table to closing time ── */}
-        <section id="how" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+        <section
+          id="how"
+          className="relative isolate mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24"
+        >
+          <Shapes3D set="side" />
           <div className="home-reveal max-w-2xl">
             <Kicker icon={MoonStars} tint={TINTS[2]}>
               {h("kicker.night")}
@@ -291,7 +298,11 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── Everything else in the same subscription, grouped by where it is used ── */}
-        <section id="features" className="mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24">
+        <section
+          id="features"
+          className="relative isolate mx-auto max-w-6xl scroll-mt-20 px-4 py-16 sm:px-6 sm:py-24"
+        >
+          <Shapes3D set="section" />
           <div className="home-reveal max-w-2xl">
             <Kicker icon={Layers} tint={TINTS[1]}>
               {h("kicker.more")}
@@ -376,7 +387,8 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── Made for Iran ── */}
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+        <section className="relative isolate mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+          <Shapes3D set="side" />
           <div className="home-reveal max-w-2xl">
             <Kicker icon={Flag} tint={TINTS[0]}>
               {h("kicker.iran")}
@@ -400,7 +412,11 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
         </section>
 
         {/* ── FAQ ─────────────────────────────────────────── */}
-        <section id="faq" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
+        <section
+          id="faq"
+          className="relative isolate mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24"
+        >
+          <Shapes3D set="section" />
           <div className="grid gap-8 lg:grid-cols-12">
             <div className="lg:col-span-4">
               <Kicker icon={CircleHelp} tint={TINTS[2]}>
@@ -429,7 +445,8 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
 
         {/* ── Last word + contact (phone and address appear once real ones are set) ── */}
         <section id="contact" className="scroll-mt-20 px-4 pb-16 sm:px-6 sm:pb-24">
-          <div className="home-reveal home-cta-grad relative mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 pt-12 pb-48 text-accent-fg sm:px-12 md:py-16">
+          <div className="home-reveal home-cta-grad relative isolate mx-auto max-w-6xl overflow-hidden rounded-3xl px-6 pt-12 pb-48 text-accent-fg sm:px-12 md:py-16">
+            <Shapes3D set="cta" className="z-0" />
             <div className="home-sway pointer-events-none absolute -end-16 -bottom-32 w-72 drop-shadow-xl md:-end-24 md:-bottom-28 md:w-[26rem]">
               <img
                 src="/landing/home/plate-margherita.webp"
@@ -448,7 +465,7 @@ export default async function LandingPage({ params }: PageProps<"/[locale]">) {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/signup"
-                  className="inline-flex h-12 items-center gap-2 rounded-[11px] bg-white px-7 font-semibold text-[#1b1714] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-14px_rgb(0_0_0/0.45)]"
+                  className="btn-3d inline-flex h-12 items-center gap-2 rounded-[11px] bg-white px-7 font-semibold text-[#1b1714] [--depth:rgb(0_0_0/0.28)]"
                 >
                   {t("ctaPrimary")}
                   <ArrowLeft className="size-4 ltr:rotate-180" aria-hidden="true" />

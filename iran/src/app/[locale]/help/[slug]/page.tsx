@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default function HelpArticlePage({ params }: Props) {
   return (
-    <div className="min-h-dvh bg-bg">
+    <div className="site-page min-h-dvh bg-bg">
       <Suspense
         fallback={<div className="mx-auto mt-24 h-60 max-w-2xl animate-pulse rounded-3xl bg-surface-2" />}
       >
