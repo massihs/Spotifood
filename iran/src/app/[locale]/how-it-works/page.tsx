@@ -65,7 +65,7 @@ export default async function HowItWorksPage({ params }: Props) {
         <PageHero title={t("title")} subtitle={t("subtitle")} plate="chickenpizza" />
         <div className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <HowVideo
-            src="/videos/spotifood-how-it-works.mp4"
+            src="/videos/spotifood-how-it-works-fa.mp4"
             poster="/videos/spotifood-how-it-works.jpg"
             chapters={chapters}
             chaptersTitle={t("chaptersTitle")}
