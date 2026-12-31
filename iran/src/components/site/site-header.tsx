@@ -29,7 +29,9 @@ export async function SiteHeader({
       <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center gap-2 px-4 sm:h-[4.5rem] sm:gap-3 sm:px-6">
         {/* Very small phones (under 360px, under 400px in Arabic, whose labels run longer): the mark
             alone, so the bar fits. */}
-        <Logo className="hdr-logo max-[359px]:[&>span]:hidden sm:[&>span]:text-[22px] sm:[&>svg]:size-9 max-[399px]:[:lang(ar)_&>span]:hidden" />
+        <Link href="/" aria-label="Spotifood" className="shrink-0 rounded-lg">
+          <Logo className="hdr-logo max-[359px]:[&>span]:hidden sm:[&>span]:text-[22px] sm:[&>svg]:size-9 max-[399px]:[:lang(ar)_&>span]:hidden" />
+        </Link>
         {/* Larger screens: the bigger labels leave room for the last three links from 1280px on. */}
         <nav className="ms-4 hidden items-center gap-1 text-[15px] font-semibold whitespace-nowrap text-fg-muted lg:flex xl:ms-6 xl:text-base">
           <Link href="/restaurants" className={cn(NAV, active === "restaurants" && NAV_ON)}>

@@ -57,7 +57,9 @@ export async function SiteFooter() {
       <Shapes3D set="footer" />
       <div className="mx-auto grid max-w-6xl grid-cols-3 gap-x-4 gap-y-10 px-4 pt-14 pb-12 sm:gap-x-6 sm:px-6 md:grid-cols-[1.5fr_repeat(3,minmax(0,1fr))] md:gap-10">
         <div className="col-span-3 max-w-sm md:col-span-1">
-          <Logo className="[&>span]:text-[22px] [&>svg]:size-9" />
+          <Link href="/" aria-label="Spotifood" className="inline-flex rounded-lg">
+            <Logo className="[&>span]:text-[22px] [&>svg]:size-9" />
+          </Link>
           <p className="mt-4 text-base leading-8 text-fg-muted">{t("footer.tagline")}</p>
           <Link href="/signup" className={buttonClasses("accent", "md", "btn-3d mt-6 gap-2 px-5 font-bold")}>
             {t("ctaPrimary")}
